@@ -53,7 +53,7 @@ routes.forEach(route => {
     app.get(route.url, (req, res) => {
         res.sendFile(path.join(__dirname, 'public', route.file), err => {
             if (err) {
-                console.error(`Error serving file ${route.file}:`, err);
+                console.error(`Error serving file ${route.file}:`, err.message);
                 res.status(500).send('Internal Server Error');
             }
         });
@@ -79,7 +79,7 @@ blogPosts.forEach(post => {
         const filePath = path.join(__dirname, 'public', 'blogs', post.file);
         res.sendFile(filePath, err => {
             if (err) {
-                console.error(`Error serving file ${filePath}:`, err);
+                console.error(`Error serving blog file ${filePath}:`, err.message);
                 res.status(500).send('Internal Server Error');
             }
         });
