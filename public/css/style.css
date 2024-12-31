@@ -1951,7 +1951,6 @@ textarea {
   padding: 10px 20px;
   font-size: 16px;
   margin: 0;
-  /* Adjust spacing as needed */
   display: flex;
   justify-content: left;
   align-items: center;
@@ -1963,11 +1962,12 @@ textarea {
 .breadcrumbs {
   display: flex;
   flex-wrap: wrap;
-  /* Ensure breadcrumbs wrap on smaller screens */
   list-style: none;
   padding: 0;
   margin: 0;
   gap: 10px;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .breadcrumbs li {
@@ -1975,18 +1975,18 @@ textarea {
   align-items: center;
   color: #a3a3a3;
   font-weight: 500;
+  white-space: normal; /* Allow wrapping of text */
+  word-wrap: break-word; /* Break long words */
 }
 
 .breadcrumbs li a {
   text-decoration: none;
   color: #007bff;
-  /* Link color */
   transition: color 0.3s;
 }
 
 .breadcrumbs li a:hover {
   color: #0056b3;
-  /* Darker shade for hover effect */
 }
 
 /* Separator styles (add slash or caret) */
@@ -2001,16 +2001,19 @@ textarea {
   .breadcrumb-container {
     font-size: 14px;
     top: 111px;
-    /* Adjust font size for smaller screens */
+  }
+
+  .breadcrumbs {
+    flex-direction: column; /* Stack breadcrumbs vertically */
+    gap: 5px;
   }
 
   .breadcrumbs li {
     max-width: 100%;
-    /* Ensure no overflow */
-    white-space: nowrap;
-    overflow: hidden;
+    white-space: normal; /* Ensure wrapping on smaller screens */
+    overflow-wrap: break-word;
+    word-break: break-word;
     text-overflow: ellipsis;
-    /* Truncate if needed */
   }
 
   .breadcrumbs li a {
