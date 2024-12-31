@@ -36,7 +36,7 @@ getDocs(stockCollection).then((querySnapshot) => {
             "ADANIENT": "images/company logo/ADANIENT.png",
             "ADANIPORTS": "images/company logo/ADANIPORTS.png",
             "APOLLOHOSP": "images/company logo/APOLLOHOSP.png",
-            "ASIANPAINT": "images/company logo/ASIANPAINT.PNG",
+            "ASIANPAINT": "images/company logo/ASIANPAINT.png",
             "AXISBANK": "images/company logo/AXISBANK.png",
             "BAJAJ-AUTO": "images/company logo/BAJAJ-AUTO.png",
             "BAJAJFINSV": "images/company logo/BAJAJFINSV.png",
