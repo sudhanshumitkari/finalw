@@ -3,14 +3,16 @@
     { "src": "app.js", "use": "@vercel/node" },
     { "src": "public/**/*", "use": "@vercel/static" }
   ],
-  "routes": [
-    { "src": "/api/(.*)", "dest": "app.js" },
-    { "src": "/index.html", "headers": { "Location": "/home" }, "status": 301 },
-    { "src": "/howtoplay.html", "headers": { "Location": "/how-to-play" }, "status": 301 },
-    { "src": "/blogs.html", "headers": { "Location": "/blogs" }, "status": 301 },
-    { "src": "/aboutus.html", "headers": { "Location": "/about" }, "status": 301 },
-    { "src": "/contact.html", "headers": { "Location": "/contact" }, "status": 301 },
-    { "src": "/winners.html", "headers": { "Location": "/winners" }, "status": 301 }
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/app.js" }
+  ],
+  "redirects": [
+    { "source": "/index.html", "destination": "/home", "statusCode": 301 },
+    { "source": "/howtoplay.html", "destination": "/how-to-play", "statusCode": 301 },
+    { "source": "/blogs.html", "destination": "/blogs", "statusCode": 301 },
+    { "source": "/aboutus.html", "destination": "/about", "statusCode": 301 },
+    { "source": "/contact.html", "destination": "/contact", "statusCode": 301 },
+    { "source": "/winners.html", "destination": "/winners", "statusCode": 301 }
   ],
   "headers": [
     {
