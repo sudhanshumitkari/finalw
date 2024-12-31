@@ -1707,7 +1707,7 @@ p {
 .contact-info {
   flex: 1;
   padding: 20px;
-  background: linear-gradient(to bottom, #ff7f50, #ff4500);
+  background: linear-gradient(to bottom, #252322, #49403c);
   color: #fff;
   display: flex;
   flex-direction: column;
