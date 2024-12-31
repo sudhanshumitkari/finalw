@@ -2916,10 +2916,11 @@ textarea {
 }
 /* Responsive adjustments */
 @media (max-width: 600px) {
-  .aboutus_ {
-    padding: 15px;
+  .aboutus_ .team {
+    flex-direction: column; /* Stack team members vertically */
+    gap: 15px; /* Add spacing between stacked items */
   }
   .aboutus_ .team-member {
-    max-width: 100%; /* Stack boxes vertically on small screens */
+    max-width: 100%; /* Ensure full width for each box */
   }
 }
