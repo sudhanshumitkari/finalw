@@ -3,30 +3,8 @@
     { "src": "app.js", "use": "@vercel/node" },
     { "src": "public/**/*", "use": "@vercel/static" }
   ],
-  "rewrites": [
-    { "source": "/public/(.*)", "destination": "/public/$1" },
-    { "source": "/(.*)", "destination": "/app.js" }
-  ],
-  "redirects": [
-    { "source": "/index.html", "destination": "/home", "statusCode": 301 },
-    { "source": "/howtoplay.html", "destination": "/how-to-play", "statusCode": 301 },
-    { "source": "/blogs.html", "destination": "/blogs", "statusCode": 301 },
-    { "source": "/aboutus.html", "destination": "/about", "statusCode": 301 },
-    { "source": "/contact.html", "destination": "/contact", "statusCode": 301 },
-    { "source": "/winners.html", "destination": "/winners", "statusCode": 301 }
-  ],
-  "headers": [
-    {
-      "source": "/js/(.*)\\.js",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    },
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
-      ]
-    }
+  "routes": [
+    { "src": "/api/(.*)", "dest": "app.js" },
+    { "src": "/(.*)", "dest": "/public/$1" }
   ]
 }
