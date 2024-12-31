@@ -1,0 +1,254 @@
+ '<header>
+        <div class="container">
+            <div class="logo">
+                <img src="/images/l2.png" alt="Logo">
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <!-- Responsive logo -->
+                    <li class="responsive-logo">
+                        <img src="/images/l2.png" alt="Logo">
+                    </li>
+                    <!-- Navigation links -->
+                    <li>
+                        <a href="index.html" class="nav-link">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="howtoplay.html" class="nav-link">
+                            <i class="fas fa-gamepad"></i> How to Join
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="winners.html" class="nav-link">
+                            <i class="fas fa-trophy"></i> Winners
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="aboutus.html" class="nav-link">
+                            <i class="fas fa-users"></i> About Us
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="blogs.html" class="nav-link">
+                            <i class="fas fa-pencil-alt"></i> Blogs
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="contact.html" class="nav-link">
+                            <i class="fas fa-envelope"></i> Contact
+                        </a>
+                    </li>
+                    <!-- Social media icons -->
+                    <li class="social-icons-nav">
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </li>
+                </ul>
+            </nav>
+            <!-- Hamburger menu -->
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>'
+
+    /* General Styles for Header */
+header {
+  background: rgba(62, 62, 62, 0.4); /* Gray with 40% opacity */
+  backdrop-filter: blur(10px); /* Blur effect */
+  position: fixed; /* Fixed position */
+  top: 50px;
+  width: 100%; /* Full width */
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000; /* Ensure visibility */
+  transition: all 0.3s ease; /* Smooth transition for changes */
+}
+
+header.scrolled {
+  background: rgba(62, 62, 62, 0.9); /* Darker background */
+  padding: 0.5rem 2rem; /* Reduce padding */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Add shadow */
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  gap: 1.5rem; 
+  list-style: none;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none; /* Remove underline */
+  font-size: 1rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #007bff; /* Highlight color */
+  font-weight: bold;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 0.3rem;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  border-radius: 5px;
+  transition: transform 0.3s ease;
+}
+
+
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 40px;
+  margin-right: 0.5rem;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    /* Adjust hero section */
+    .hero-section {
+      position: relative;
+      top: 100px;
+    }
+  
+    /* Responsive Navigation */
+    .nav-links {
+      display: none; /* Hide navigation by default */
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      flex-direction: column;
+      width: 200px;
+      padding: 1rem;
+      border-radius: 0 0 8px 8px;
+    }
+  
+    .nav-links.active {
+      display: flex; /* Show navigation when active */
+    }
+  
+    .hamburger {
+      display: flex; /* Show hamburger menu */
+    }
+  
+    .nav-links a {
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  
+    .nav-links a:last-child {
+      border-bottom: none; /* Remove border from last item */
+    }
+  
+    /* Center logo on small screens */
+    .logo {
+      flex: 1;
+      text-align: center;
+    }
+  }
+  
+  /* Responsive Adjustments for Tablets */
+  @media (max-width: 1024px) {
+    .nav-links {
+      gap: 1rem;
+    }
+  
+    .hamburger span {
+      width: 30px;
+      height: 4px;
+    }
+  }
+  
+  /* Fine-tuning for Larger Screens */
+ 
+
+
+  /* Responsive Design */
+@media (max-width: 768px) {
+    .nav-links {
+      display: none; /* Hide navigation by default */
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      flex-direction: column;
+      width: 200px;
+      padding: 1rem;
+      border-radius: 0 0 8px 8px;
+    }
+  
+    .nav-links.active {
+      display: flex; /* Show navigation when active */
+    }
+  
+    .hamburger {
+      display: flex; /* Show hamburger menu */
+    }
+  }
+
+
+  
+document.addEventListener("DOMContentLoaded", () => {
+    const hamburger = document.querySelector(".hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (hamburger && navLinks) {
+        hamburger.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+            hamburger.classList.toggle("open");
+        });
+    }
+
+    // Highlight active page
+    const links = document.querySelectorAll(".nav-links a");
+    const currentPage = window.location.pathname.split("/").pop();
+
+    links.forEach(link => {
+        if (link.getAttribute("href") === currentPage) {
+            link.classList.add("active");
+        }
+    });
+

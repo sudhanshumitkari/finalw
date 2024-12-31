@@ -1,0 +1,390 @@
+/* Responsive Design */
+@media (max-width: 768px) {
+    /* Adjust hero section */
+    .hero-section {
+      position: relative;
+      top: 69px;
+    }
+  }
+  
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .marquee-content span {
+      font-size: 12px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .marquee-content span {
+      font-size: 10px;
+    }
+  }
+  
+
+/* Responsive Design */
+
+/* Medium Devices (tablets) */
+@media (max-width: 768px) {
+    .footer .container2 {
+        flex-direction: column;
+        align-items: flex-start;
+        /* Align sections to the left */
+    }
+
+    .footer-section {
+        flex: 1 1 100%;
+        margin: 15px 0;
+    }
+
+    .footer .social-icons {
+        justify-content: flex-start;
+        /* Align social icons to the left */
+        gap: 10px;
+    }
+
+    .footer-section h3 {
+        font-size: 16px;
+    }
+
+    .footer-section p {
+        font-size: 13px;
+    }
+
+    .footer-section a.lre {
+        font-size: 14px;
+    }
+}
+
+/* Small Devices (phones) */
+@media (max-width: 480px) {
+    .footer .container2 {
+        padding: 10px;
+    }
+
+    .footer-section h3 {
+        font-size: 14px;
+    }
+
+    .footer .social-icons {
+        gap: 8px;
+    }
+
+    .footer .social-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+
+    .footer-bottom {
+        font-size: 10px;
+    }
+
+    .footer-section p {
+        font-size: 12px;
+    }
+
+    .footer-section a.lre {
+        font-size: 13px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .logo img {
+        height: 20px;
+    }
+
+    .logo1 img {
+        /* width: 130px; */
+        display: none;
+    }
+
+    .card1 {
+        /* align-items: flex-start; */
+        text-align: center;
+        position: relative;
+        right: 0px;
+        top: 9px;
+
+    }
+}
+
+@media (max-width: 767px) {
+    .coin {
+        width: 25px;
+        /* Smaller coin size for mobile */
+        height: 25px;
+    }
+}
+
+/* Tablets (Portrait & Landscape) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .coin {
+        width: 30px;
+        /* Adjust coin size for tablets */
+        height: 30px;
+    }
+}
+
+/* Large Devices (Laptops & Desktops) */
+@media (min-width: 1024px) {
+    .coin {
+        width: 40px;
+        /* Larger coin size for desktops */
+        height: 40px;
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .floating-download {
+        width: 90%;
+        /* Full width for smaller screens */
+        bottom: 15px;
+        /* Reduce space from the bottom */
+        left: 50%;
+        transform: translateX(-50%);
+        /* Keep it centered */
+    }
+
+    .download-btn {
+        padding: 8px 15px;
+        /* Adjust button size */
+        font-size: 0.9rem;
+    }
+
+    .floating-download p {
+        font-size: 0.9rem;
+        /* Adjust text size for smaller screens */
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-download {
+        width: 90%;
+        /* Full width for mobile */
+        bottom: 10px;
+        /* Further reduce spacing for smaller screens */
+    }
+
+    .download-btn {
+        padding: 6px 12px;
+        /* Smaller padding */
+        font-size: 0.8rem;
+        /* Even smaller font for mobile */
+    }
+
+    .floating-download p {
+        font-size: 0.8rem;
+        /* Adjust text size for mobile */
+    }
+}
+
+/* Responsive adjustments */
+
+
+@media (max-width: 768px) {
+    .website-section {
+        flex-direction: column;
+        /* Stack left and right content vertically */
+        align-items: center;
+        /* Center align content */
+        gap: 20px;
+        /* Space between sections */
+        position: relative;
+        display: flex;
+        bottom: 50px;
+    }
+
+    .left-content {
+        order: 1;
+        /* Ensure left content comes first */
+        margin: 0 auto;
+        position: relative;
+        right: 24px;
+        top: 0px;
+    }
+
+    .right-content {
+        order: 2;
+        /* Ensure right content (image) comes after */
+        margin: 0 auto;
+        text-align: center;
+        /* Center text and image in smaller screens */
+    }
+
+    .download-btn1 {
+        padding: 6px 12px;
+        color: white;
+        background-color: #4169E1;
+        font-size: 14px;
+        position: relative;
+        top: 10px;
+        border-radius: 20px;
+    }
+
+    .left-content ul li span {
+        font-size: 19px;
+    }
+
+    .left-content ul li i.icon {
+        font-size: 19px;
+    }
+
+    .mockup-image {
+        margin-top: 20px;
+        /* Adds spacing below left content */
+        max-width: 90%;
+        /* Reduce width for smaller screens */
+        top: 15px;
+        position: relative;
+    }
+
+    .stylized-heading {
+        font-size: 21px;
+        /* Slightly smaller for smaller screens */
+    }
+}
+
+/* Responsive Design Adjustments */
+
+/* Medium screens (768px and below) */
+@media (max-width: 768px) {
+    .stats-section h2 {
+        font-size: 2rem;
+        /* Slightly smaller font size */
+    }
+
+    .stats-section h2::after {
+        width: 80px;
+        /* Adjust underline width */
+    }
+}
+
+/* Small screens (480px and below) */
+@media (max-width: 480px) {
+    .stats-section h2 {
+        font-size: 20px;
+        /* Smaller font size */
+    }
+
+    .stats-section h2::after {
+        width: 60px;
+        /* Adjust underline width */
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+
+    .stats-section {
+        position: relative;
+        padding: 0 10px;
+    }
+
+    .stats-container {
+        flex-wrap: wrap;
+        /* Allow items to wrap */
+        justify-content: center;
+        /* Center the items */
+        top: 21px;
+    }
+
+    .stat-item {
+        width: calc(50% - 20px);
+        /* Two items per row */
+        margin: 10px;
+        /* Add consistent spacing */
+        padding: 15px;
+        /* Reduce padding for smaller screens */
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+        /* Adjust the size of the stat number */
+    }
+
+    .line {
+        display: none;
+        /* Hide connecting lines */
+    }
+
+    .stat-item.upper,
+    .stat-item.lower {
+        transform: none;
+        /* Reset positioning */
+    }
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    #features1 {
+        position: relative;
+        top: 130px;
+    }
+
+    /* Container */
+    .container3 h2 {
+        font-size: 25px;
+    }
+
+    /* Feature Items */
+    .feature-item1 h3 {
+        font-size: 1.2rem;
+    }
+
+    .feature-item1 p,
+    .feature-item1 ul li {
+        font-size: 0.9rem;
+    }
+
+    /* Image Adjustments */
+    .showingright img {
+        height: 40px;
+        width: 40px;
+        left: -171px;
+        /* Align image in center */
+    }
+
+    .showingright {
+        text-align: center;
+        /* Ensure center alignment */
+    }
+
+    /* Feature Grid Adjustments */
+    .feature-grid1 {
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 769px) {
+    .showingright img {
+        left: -244px;
+        /* Restore original left positioning */
+    }
+}
+
+@media (max-width: 768px) {
+    .testimonials-container {
+        position: relative;
+        top: 131px;
+    }
+
+    .testimonials-header h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 768px) {
+    .faq-section1 {
+        position: relative;
+        top: 125px;
+    }
+
+    #secure-payment-section {
+        position: relative;
+        top: 189px;
+    }
+}

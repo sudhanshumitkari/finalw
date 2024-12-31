@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Profit11 Bridges the Gap Between Beginners and Stock Market Experts
+    </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+        :root {
+            --bg-color: white;
+            --text-color: black;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: black;
+            --text-color: white;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Poppins", serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container_blog {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+            position: relative;
+            top: 161px;
+        }
+
+        .title_blog {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--text-color);
+        }
+
+        .date_blog {
+            font-size: 16px;
+            color: gray;
+        }
+
+        .author_blog {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .author_blog img {
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .author_blog span {
+            font-size: 18px;
+        }
+
+        .section-blog h2 {
+            font-size: 28px;
+            margin-top: 20px;
+        }
+
+        .section-blog p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin: 10px 0;
+            color: var(--text-color);
+        }
+
+        .section-blog img {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+        }
+
+        .theme-toggle-wrapper {
+            position: fixed;
+            top: 136px;
+            right: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-right: 10px;
+            z-index: 999;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--text-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        .theme-toggle-text {
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--text-color);
+        }
+    </style>
+
+</head>
+
+<body data-theme="light">
+
+    <!-- Top Bar Marquee -->
+    <div class="top-bar">
+        <div class="marquee">
+            <div class="marquee-content" id="marquee-content">
+                <!-- Stock data will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="/images/l2.png" alt="Logo">
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <!-- Responsive logo -->
+                    <li class="responsive-logo">
+                        <img src="/images/l2.png" alt="Logo">
+                    </li>
+                    <!-- Navigation links -->
+                    <li>
+                        <a href="/home" class="nav-link">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="/how-to-play" class="nav-link">
+                            <i class="fas fa-gamepad"></i> How to Join
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="/winners" class="nav-link">
+                            <i class="fas fa-trophy"></i> Winners
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="/about" class="nav-link">
+                            <i class="fas fa-users"></i> About Us
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="/blogs" class="nav-link">
+                            <i class="fas fa-pencil-alt"></i> Blogs
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="/contact" class="nav-link">
+                            <i class="fas fa-envelope"></i> Contact
+                        </a>
+                    </li>
+                    <!-- Social media icons -->
+                    <li class="social-icons-nav">
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    </li>
+                </ul>
+            </nav>
+            <!-- Hamburger menu -->
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb Section -->
+    <nav class="breadcrumb-container" aria-label="Breadcrumb">
+        <!-- Breadcrumbs will be dynamically populated -->
+    </nav>
+
+    <div class="theme-toggle-wrapper">
+        <button class="theme-toggle" onclick="toggleTheme()">☀️</button>
+        <span class="theme-toggle-text">Color Theme</span>
+    </div>
+    <div class="container_blog">
+        <article>
+            <h1 class="title_blog">Profit11: How Profit11 Bridges the Gap Between Beginners and Stock Market Experts
+            </h1>
+            <p class="date_blog">january 1, 2025</p>
+            <div class="section-blog">
+                <h2>Introduction:</h2>
+                <p>
+                    For beginners, the stock market can feel like an impenetrable fortress. For experts, time
+                    constraints can limit opportunities. Profit11 bridges this gap, making investing accessible and
+                    efficient for everyone.
+                </p>
+                <img src="your-image-path-1.jpg" alt="Example Image 1">
+                <h2>For Beginners
+                </h2>
+                <p>
+                    Step-by-Step Tutorials:
+                    Learn the basics of trading, terminology, and market mechanics.
+
+                </p>
+                <p>Virtual Trading:
+                    Practice with simulated portfolios before investing real money.
+                <p>
+                    Simplified Interface:
+                    A clean, intuitive design ensures you don’t feel lost.
+                </p>
+                <img src="your-image-path-2.jpg" alt="Example Image 2">
+                <h2>
+                    For Experts
+                </h2>
+                <p>
+                    Advanced Analytics:
+                    Access in-depth market reports and insights tailored for seasoned traders
+                </p>
+                <p>
+                    Customizable Alerts:
+                    Set up alerts for specific price points, market changes, or trends.
+                </p>
+                <p>
+                    Comprehensive Dashboard:
+                    Monitor multiple portfolios and make informed decisions faster.
+                </p>
+
+                <h2>Investing Made Inclusive
+                </h2>
+                <p>
+                    Profit11 ensures that no matter your experience level, you have the tools and resources to succeed.
+                </p>
+            </div>
+            <div class="author_blog">
+                <img src="/images/profile.jpeg" alt="Author Image">
+                <span>Written by Swapnil Mistry</span>
+            </div>
+        </article>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container2">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p class="p">We are a tech-driven company delivering high-quality solutions for modern businesses. Our
+                    mission is to innovate and inspire.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html" class="lre"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="" class="lre"><i class="fas fa-file-alt"></i> Terms and Conditions</a></li>
+                    <li><a href="aboutcontest.html" class="lre"><i class="fas fa-info-circle"></i> About</a></li>
+                    <li><a href="contact.html" class="lre"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook" class="social-icon l"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter" class="social-icon l"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram" class="social-icon l"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn" class="social-icon l"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p class="pre"><i class="fas fa-envelope"></i> Email: profit11.in@gmail.com</p>
+                <p class="pre"><i class="fas fa-phone"></i> Phone: +91 9022052814</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="pre">&copy; 2024 CANDLESTROKE TECHNOLOGIES Pvt ltd. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- Firebase SDK as modules -->
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore.js"></script>
+    <script type="module" src="/js/script.js"></script>
+    <script src="/js/blogs.js"></script>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            const themeToggle = document.querySelector('.theme-toggle');
+            themeToggle.textContent = newTheme === 'light' ? '☀️' : '🌙';
+        }
+    </script>
+</body>
+
+</html>
