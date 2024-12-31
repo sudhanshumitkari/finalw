@@ -37,7 +37,7 @@ app.use((req, res, next) => {
     next();
 });
 
-// Serve static files after the redirect middleware
+// Serve static files
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes for new URLs
