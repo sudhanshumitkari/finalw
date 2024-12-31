@@ -1,34 +1,18 @@
 // Dummy data for winners
 const dailyWinners = [
-  { srNo: 1, userName: "Alice", rank: 1, priceAmount: 500 },
-  { srNo: 2, userName: "Bob", rank: 2, priceAmount: 450 },
-  { srNo: 3, userName: "Charlie", rank: 3, priceAmount: 400 },
-  { srNo: 4, userName: "Diana", rank: 4, priceAmount: 350 },
-  { srNo: 5, userName: "Eva", rank: 5, priceAmount: 300 },
-  { srNo: 6, userName: "David", rank: 1, priceAmount: 2000 },
-  { srNo: 7, userName: "Eve", rank: 2, priceAmount: 1800 },
-  { srNo: 8, userName: "David", rank: 1, priceAmount: 2000 },
-  { srNo: 9, userName: "Eve", rank: 2, priceAmount: 1800 },
+  { srNo: 1, userName: "Jayesh Patil", rank: 1, priceAmount: 500 },
+  { srNo: 2, userName: "Sudhanshu Mitkari", rank: 2, priceAmount: 450 },
+  { srNo: 3, userName: "Rohit Bade", rank: 3, priceAmount: 400 },
 ];
 
 const monthlyWinnersData = {
   "2024-11-01": [
-    { srNo: 1, userName: "David", rank: 1, priceAmount: 2000 },
-    { srNo: 2, userName: "Eve", rank: 2, priceAmount: 1800 },
-    { srNo: 3, userName: "David", rank: 1, priceAmount: 2000 },
-    { srNo: 4, userName: "Eve", rank: 2, priceAmount: 1800 },
-    { srNo: 5, userName: "David", rank: 1, priceAmount: 2000 },
-    { srNo: 6, userName: "Eve", rank: 2, priceAmount: 1800 },
+
   ],
   "2024-11-15": [
-    { srNo: 1, userName: "Frank", rank: 1, priceAmount: 1600 },
-    { srNo: 2, userName: "Grace", rank: 2, priceAmount: 1400 },
-    { srNo: 3, userName: "David", rank: 1, priceAmount: 2000 },
-    { srNo: 4, userName: "Eve", rank: 2, priceAmount: 1800 },
+  
   ],
   "2024-11-30": [
-    { srNo: 1, userName: "Hank", rank: 1, priceAmount: 1200 },
-    { srNo: 2, userName: "Ivy", rank: 2, priceAmount: 1000 },
   ],
 };
 
