@@ -31,15 +31,16 @@ const redirects = {
 app.use((req, res, next) => {
     const redirectPath = redirects[req.path];
     if (redirectPath) {
+        console.log(`Redirecting: ${req.path} → ${redirectPath}`);
         return res.redirect(301, redirectPath);
     }
     next();
 });
 
-// Serve static files from the public directory
+// Serve static files after the redirect middleware
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Define routes for new URLs
+// Routes for new URLs
 const routes = [
     { url: '/home', file: 'index.html' },
     { url: '/how-to-play', file: 'howtoplay.html' },
@@ -53,7 +54,7 @@ routes.forEach(route => {
     app.get(route.url, (req, res) => {
         res.sendFile(path.join(__dirname, 'public', route.file), err => {
             if (err) {
-                console.error(`Error serving file ${route.file}:`, err.message);
+                console.error(`Error serving file ${route.file}:`, err);
                 res.status(500).send('Internal Server Error');
             }
         });
@@ -79,7 +80,7 @@ blogPosts.forEach(post => {
         const filePath = path.join(__dirname, 'public', 'blogs', post.file);
         res.sendFile(filePath, err => {
             if (err) {
-                console.error(`Error serving blog file ${filePath}:`, err.message);
+                console.error(`Error serving file ${filePath}:`, err);
                 res.status(500).send('Internal Server Error');
             }
         });
@@ -121,5 +122,9 @@ app.get('/sitemap.xml', (req, res) => {
     res.send(sitemap);
 });
 
-// Export the app for Vercel
-module.exports = app;
+// Start the server
+const PORT = process.env.PORT || 4000;
+app.listen(PORT, () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
+});
+ 
