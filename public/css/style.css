@@ -1678,6 +1678,8 @@ p {
 @media screen and (max-width: 768px) {
   .responsive-img {
     /* display: none; */
+    position: relative;
+    bottom: 9px;
     /* Hide the image on screens smaller than or equal to 768px */
   }
 }
@@ -1961,22 +1963,23 @@ textarea {
 
 .breadcrumbs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap; /* Enable wrapping for all breadcrumb items */
   list-style: none;
   padding: 0;
   margin: 0;
-  gap: 10px;
   max-width: 100%;
   overflow-wrap: break-word;
 }
 
 .breadcrumbs li {
+  flex: 1 1 auto; /* Allow items to shrink and wrap */
   display: flex;
   align-items: center;
   color: #a3a3a3;
   font-weight: 500;
   white-space: normal; /* Allow wrapping of text */
   word-wrap: break-word; /* Break long words */
+  word-break: break-word;
 }
 
 .breadcrumbs li a {
@@ -1992,7 +1995,7 @@ textarea {
 /* Separator styles (add slash or caret) */
 .breadcrumbs li:not(:last-child)::after {
   content: ">";
-  margin: 0 8px;
+  margin: 0 4px; /* Adjust spacing between breadcrumbs */
   color: #888;
 }
 
@@ -2004,22 +2007,22 @@ textarea {
   }
 
   .breadcrumbs {
-    flex-direction: column; /* Stack breadcrumbs vertically */
-    gap: 5px;
+    flex-wrap: wrap; /* Ensure all breadcrumbs wrap properly */
   }
 
   .breadcrumbs li {
-    max-width: 100%;
-    white-space: normal; /* Ensure wrapping on smaller screens */
+    flex: 1 1 auto; /* Ensure items adjust flexibly */
+    max-width: 100%; /* Prevent overflow */
+    white-space: normal;
     overflow-wrap: break-word;
     word-break: break-word;
-    text-overflow: ellipsis;
   }
 
   .breadcrumbs li a {
     font-size: 14px;
   }
 }
+
 
 
 .how_to_play_wrapper {
