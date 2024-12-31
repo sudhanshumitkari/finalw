@@ -89,8 +89,7 @@ blogPosts.forEach(post => {
 
 // Serve robots.txt to guide search engine crawlers
 app.get('/robots.txt', (req, res) => {
-    res.type('text/plain').send(`User-agent: *
-Allow: /`);
+    res.type('text/plain').send('User-agent: *\nAllow: /');
 });
 
 // Generate and serve a dynamic sitemap
