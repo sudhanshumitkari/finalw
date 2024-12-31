@@ -37,7 +37,7 @@ app.use((req, res, next) => {
     next();
 });
 
-// Serve static files after the redirect middleware
+// Serve static files from 'public' directory
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes for new URLs
@@ -90,8 +90,7 @@ blogPosts.forEach(post => {
 // Serve robots.txt to guide search engine crawlers
 app.get('/robots.txt', (req, res) => {
     res.type('text/plain').send(`User-agent: *
-Allow: /
-Sitemap: https://${req.headers.host}/sitemap.xml`);
+Allow: /`);
 });
 
 // Generate and serve a dynamic sitemap
@@ -127,4 +126,3 @@ const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });
- 
