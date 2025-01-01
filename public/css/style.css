@@ -1691,7 +1691,7 @@ p {
   justify-content: center;
   align-items: center;
   position: relative;
-  top: 71px;
+  top: 106px;
 }
 
 .container_contact {
@@ -2931,5 +2931,42 @@ textarea {
   }
   .aboutus_ .team-member {
     max-width: 100%; /* Ensure full width for each box */
+  }
+}
+
+
+
+/* Updated CSS */
+.image-container_extra {
+  position: relative;
+  top: 79px;
+  width: 100%;
+  text-align: center;
+  /* Optional: centers the image within the container */
+}
+
+/* Make the image responsive */
+.responsive-img_extra {
+  width: 100%;
+  /* Make the image fill the container width */
+  height: auto;
+  /* Maintain aspect ratio */
+}
+
+/* Default hide the mobile image */
+.mobile-img_extra {
+  display: none;
+}
+
+/* Media query for responsive design */
+@media screen and (max-width: 768px) {
+  .desktop-img_extra {
+    display: none; /* Hide the desktop image on smaller screens */
+  }
+
+  .mobile-img_extra {
+    display: block; /* Show the mobile-specific image */
+    position: relative;
+    bottom: 11px;
   }
 }
