@@ -1,10 +1,10 @@
 // Simulated blog data for each page
 const blogData = [
     [
-        { title: 'Revolutionizing Investment Strategies for Smarter Returns', img: '/images/blog1.jpeg', description: 'The world of investments has witnessed rapid evolution over the years...', link: '/blogs/blogpost.html'},
         { title: 'Why Profit11 is Your Ultimate Partner for Financial Growth', img: '/images/blog2.jpeg', description: 'In a crowded marketplace of financial solutions, Profit11 stands...', link: '/blogs/blogpost2.html'},
         { title: 'How Profit11 Simplifies Stock Market Investing for Everyone', img: '/images/blog3.jpg', description: 'Investing in the stock market can be intimidating, especially for beginners...', link: '/blogs/blogpost3.html'},
         { title: 'Leveraging Technology to Transform Stock Market Trading with Profit11', img: '/images/blog4.webp', description: 'Technology is reshaping industries, and the stock market is no exception...', link: '/blogs/blogpost4.html'},
+        { title: 'Revolutionizing Investment Strategies for Smarter Returns', img: '/images/blog1.jpeg', description: 'The world of investments has witnessed rapid evolution over the years...', link: '/blogs/blogpost.html'},
         { title: 'The Profit11 Advantage: Expert Insights for Confident Investing', img: '/images/blog5.png', description: 'Navigating the stock market can feel overwhelming, especially when you’re unsure ...',link: '/blogs/blogpost5.html'},
         { title: 'From Data to Decisions: How Profit11 Helps Investors Stay Ahead', img: '/images/blog6.jpeg', description: 'In the age of information, data is king. But data without actionable insights is just ...',link: '/blogs/blogpost6.html'},
         { title: 'Profit11s Blueprint for Building Wealth Through Smart Investments', img: '/images/blog1.jpeg', description: 'Wealth-building is more than just saving money; it’s about growing your assets strategically...',link: '/blogs/blogpost13.html'},
