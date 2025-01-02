@@ -213,23 +213,36 @@
         /* Center text and image in smaller screens */
     }
 
-    .download-btn1 {
-        padding: 6px 12px;
-        color: white;
-        background-color: #4169E1;
-        font-size: 14px;
-        position: relative;
-        top: 10px;
-        border-radius: 20px;
+    .left-content ul {
+        list-style-type: none; /* Removes bullet points */
+        padding-left: 0;
     }
 
-    .left-content ul li span {
-        font-size: 19px;
+    .left-content ul li {
+        font-size: 12px;
+        font-weight: 300;
+        text-decoration: none;
+        margin-left: 20px; /* Creates indentation for multilevel list */
     }
 
     .left-content ul li i.icon {
         font-size: 19px;
+        text-decoration: none;
+        padding-right: 13px;
     }
+
+    /* Style for multilevel list */
+    .left-content ul li ul {
+        margin-top: 10px;
+        margin-left: 20px;
+    }
+
+    .left-content ul li {
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
 
     .mockup-image {
         margin-top: 20px;
@@ -242,6 +255,7 @@
 
     .stylized-heading {
         font-size: 21px;
+        font-weight: bold;
         /* Slightly smaller for smaller screens */
     }
 }
@@ -264,7 +278,8 @@
 /* Small screens (480px and below) */
 @media (max-width: 480px) {
     .stats-section h2 {
-        font-size: 20px;
+        font-size: 21px;
+        font-weight: 400;
         /* Smaller font size */
     }
 
@@ -322,12 +337,13 @@
 
     #features1 {
         position: relative;
-        top: 130px;
+        top: 38px;
     }
 
     /* Container */
     .container3 h2 {
-        font-size: 25px;
+        font-size: 21px;
+        font-weight: bold;
     }
 
     /* Feature Items */
@@ -340,18 +356,6 @@
         font-size: 0.9rem;
     }
 
-    /* Image Adjustments */
-    .showingright img {
-        height: 40px;
-        width: 40px;
-        left: -171px;
-        /* Align image in center */
-    }
-
-    .showingright {
-        text-align: center;
-        /* Ensure center alignment */
-    }
 
     /* Feature Grid Adjustments */
     .feature-grid1 {
@@ -359,17 +363,12 @@
     }
 }
 
-@media (min-width: 769px) {
-    .showingright img {
-        left: -244px;
-        /* Restore original left positioning */
-    }
-}
+
 
 @media (max-width: 768px) {
     .testimonials-container {
         position: relative;
-        top: 131px;
+        top: 38px;
     }
 
     .testimonials-header h1 {

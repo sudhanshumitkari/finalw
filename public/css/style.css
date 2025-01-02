@@ -89,12 +89,14 @@ header.scrolled {
 }
 
 .hamburger span {
-  width: 30px;
-  height: 3px;
-  background-color: #fff;
-  border-radius: 3px;
-  transition: all 0.3s ease;
+  width: 24px; /* Reduced width */
+  height: 2px; /* Slightly increased height for boldness */
+  background-color: #fff; /* Bright color for contrast */
+  border-radius: 2px; /* Slightly sharper edges */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); /* Adds depth */
+  transition: all 0.3s ease; /* Smooth transitions */
 }
+
 
 .hamburger.open span:nth-child(1) {
   transform: rotate(45deg) translateY(8px);
@@ -136,13 +138,15 @@ header.scrolled {
   }
 
   .nav-links a {
-    font-size: 1.2rem;
-    padding: 1rem;
+    font-size: 14px; /* Using pixels for font size */
+    padding: 1rem; /* Keeping padding in rem for consistent spacing */
     text-align: center;
-    color: #fff;
+    color: #b1b1b1;
     text-decoration: none;
     transition: color 0.3s ease;
+    font-weight: bold;
   }
+  
 
   .nav-divider {
     display: block;
@@ -470,18 +474,17 @@ header.scrolled {
 
 /* Heading Styles */
 .card1 h2 {
-  font-size: clamp(24px, 5vw, 60px);
+  font-size: clamp(19px, 5vw, 40px);
   font-family: "Poppins", serif;
-  font-weight: 300;
+  font-weight: 500;
   color: #FFFFFF;
   word-wrap: break-word;
-  margin: 10px 0;
 }
 
 .card1 h3 {
-  font-size: clamp(16px, 3.5vw, 25px);
+  font-size: clamp(19px, 5vw, 40px);
+  font-weight: 500;
   color: #FFFFFF;
-  margin: 10px 0;
   word-wrap: break-word;
 }
 
@@ -841,26 +844,6 @@ header.scrolled {
   }
 }
 
-/* Right-side Image */
-.showingright {
-  text-align: center;
-  /* Center the image */
-  margin-bottom: 1rem;
-  /* Space below the image */
-}
-
-.showingright img {
-  height: 50px;
-  width: 50px;
-  max-width: 100%;
-  position: relative;
-  left: 25px;
-  /* Default to center on smaller screens */
-  animation: fadeIn 1s ease-in-out forwards;
-  /* Add fade-in animation */
-  opacity: 0;
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -876,17 +859,20 @@ header.scrolled {
 }
 
 /* Centering Content */
+
 .container3 {
-  max-width: 900px;
+  max-width: 900px;  /* Updated max-width to 1200px */
   margin: 0 auto;
   text-align: center;
   position: relative;
+  padding: 1rem 2rem;  /* 1rem top/bottom, 2rem left/right */
 }
 
+
 .container3 h2 {
-  font-size: 2.5rem;
+  font-size: 23px;
   margin-bottom: 2rem;
-  color: #007bff;
+  color: #ffffff;
   /* Header color remains unchanged */
 }
 
@@ -899,13 +885,10 @@ header.scrolled {
 
 .feature-item1 {
   background: transparent;
-  /* Transparent background */
   border: 1px solid #444;
-  /* Slightly darker border */
   border-radius: 8px;
   padding: 1.5rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-  /* Darker shadow for contrast */
   text-align: left;
   opacity: 0;
   transform: translateY(20px);
@@ -925,13 +908,15 @@ header.scrolled {
 }
 
 .feature-item1 h3 {
-  font-size: 1.5rem;
+  font-size: 18px;
   margin-bottom: 1rem;
   color: #007bff;
   /* Header color remains unchanged */
 }
 
 .feature-item1 p {
+  font-size: 14px;
+  font-weight: 400;
   margin-bottom: 1rem;
   color: #fff;
   /* Set text color to white */
@@ -942,10 +927,27 @@ header.scrolled {
   list-style: disc;
 }
 
+/* Nested list style */
+.feature-item1 ul ul {
+  padding-left: 1.8rem;  /* Adds more indentation for nested lists */
+  list-style: circle;    /* Use a different bullet style for nested lists */
+}
+
 .feature-item1 ul li {
+  font-weight: 200;
+  font-size: 16px;
   margin-bottom: 0.5rem;
   color: #fff;
   /* Set list item text color to white */
+}
+
+.feature-item1 strong {
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.feature-item1 ul ul li {
+  margin-bottom: 0.3rem; /* Less space for nested list items */
 }
 
 /* Animations */
@@ -1455,11 +1457,10 @@ td {
   /* Bright yellow subheadings */
 }
 
-p {
+.footer-section p {
   font-size: 14px;
-  /* Smaller font for the text */
   line-height: 1.8;
-  /* Better spacing between lines */
+
   margin: 10px 0;
   color: #dadada;
   /* Light gray for paragraph text */
@@ -2207,7 +2208,13 @@ textarea {
 
 @media (max-width: 480px) {
   .universal_heading {
-      font-size: 1.5rem;
+      font-size: 21px;
+      font-weight: 400;
+  }
+
+  .intro_text{
+    font-size: 12px;
+    font-weight: 300;
   }
 
   .steps_container ul {
