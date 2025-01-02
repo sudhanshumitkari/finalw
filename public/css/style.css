@@ -485,6 +485,10 @@ header.scrolled {
   word-wrap: break-word;
 }
 
+.card1 span {
+  font-size: 20px;
+  color: #d0ff00;
+}
 /* Logo */
 .logo1 img {
   width: 30%;
