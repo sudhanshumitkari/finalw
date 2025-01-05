@@ -22,72 +22,6 @@
   }
   
 
-/* Responsive Design */
-
-/* Medium Devices (tablets) */
-@media (max-width: 768px) {
-    .footer .container2 {
-        flex-direction: column;
-        align-items: flex-start;
-        /* Align sections to the left */
-    }
-
-    .footer-section {
-        flex: 1 1 100%;
-        margin: 15px 0;
-    }
-
-    .footer .social-icons {
-        justify-content: flex-start;
-        /* Align social icons to the left */
-        gap: 10px;
-    }
-
-    .footer-section h3 {
-        font-size: 16px;
-    }
-
-    .footer-section p {
-        font-size: 13px;
-    }
-
-    .footer-section a.lre {
-        font-size: 14px;
-    }
-}
-
-/* Small Devices (phones) */
-@media (max-width: 480px) {
-    .footer .container2 {
-        padding: 10px;
-    }
-
-    .footer-section h3 {
-        font-size: 14px;
-    }
-
-    .footer .social-icons {
-        gap: 8px;
-    }
-
-    .footer .social-icon {
-        width: 35px;
-        height: 35px;
-        font-size: 16px;
-    }
-
-    .footer-bottom {
-        font-size: 10px;
-    }
-
-    .footer-section p {
-        font-size: 12px;
-    }
-
-    .footer-section a.lre {
-        font-size: 13px;
-    }
-}
 
 @media screen and (max-width: 768px) {
     .logo img {
@@ -363,18 +297,6 @@
     }
 }
 
-
-
-@media (max-width: 768px) {
-    .testimonials-container {
-        position: relative;
-        top: 38px;
-    }
-
-    .testimonials-header h1 {
-        font-size: 26px;
-    }
-}
 
 @media (max-width: 768px) {
     .faq-section1 {

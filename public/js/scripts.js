@@ -405,34 +405,32 @@ document.querySelectorAll('.faq-question1').forEach(button => {
     });
 });
 
-const scrollContainer = document.getElementById('testimonialsScroll');
-const dotsContainer = document.getElementById('dotsContainer');
-const testimonials = document.querySelectorAll('.testimonial-box');
+const scrollContainer = document.getElementById('testimonials-scroll');
+    const dotsContainer = document.getElementById('testimonials-dots');
+    const testimonials = document.querySelectorAll('.testimonial-box');
 
-// Create dots dynamically
-testimonials.forEach((_, index) => {
-    const dot = document.createElement('div');
-    dot.classList.add('dot');
-    if (index === 0) dot.classList.add('active');
-    dot.addEventListener('click', () => {
+    testimonials.forEach((_, index) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (index === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => {
         scrollContainer.scrollTo({
-            left: index * 320, // Width of each testimonial box + gap
-            behavior: 'smooth',
+          left: index * 280,
+          behavior: 'smooth',
         });
+      });
+      dotsContainer.appendChild(dot);
     });
-    dotsContainer.appendChild(dot);
-});
 
-// Highlight the correct dot on scroll
-scrollContainer.addEventListener('scroll', () => {
-    const scrollLeft = scrollContainer.scrollLeft;
-    const boxWidth = 320; // Width of each testimonial box + gap
-    const activeIndex = Math.round(scrollLeft / boxWidth);
+    scrollContainer.addEventListener('scroll', () => {
+      const scrollLeft = scrollContainer.scrollLeft;
+      const boxWidth = 280;
+      const activeIndex = Math.round(scrollLeft / boxWidth);
 
-    document.querySelectorAll('.dot').forEach((dot, index) => {
+      document.querySelectorAll('.dot').forEach((dot, index) => {
         dot.classList.toggle('active', index === activeIndex);
+      });
     });
-});
 
 
 
