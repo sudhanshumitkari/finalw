@@ -301,7 +301,8 @@
 @media (max-width: 768px) {
     .faq-section1 {
         position: relative;
-        top: 125px;
+        /* top: 125px; */
+        top: 18px;
     }
 
     #secure-payment-section {
