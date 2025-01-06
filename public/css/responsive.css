@@ -267,36 +267,6 @@
 
 /* Responsive Design */
 
-@media (max-width: 768px) {
-
-    #features1 {
-        position: relative;
-        top: 38px;
-    }
-
-    /* Container */
-    .container3 h2 {
-        font-size: 21px;
-        font-weight: bold;
-    }
-
-    /* Feature Items */
-    .feature-item1 h3 {
-        font-size: 1.2rem;
-    }
-
-    .feature-item1 p,
-    .feature-item1 ul li {
-        font-size: 0.9rem;
-        
-    }
-
-
-    /* Feature Grid Adjustments */
-    .feature-grid1 {
-        gap: 1rem;
-    }
-}
 
 
 @media (max-width: 768px) {
