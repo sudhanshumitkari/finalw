@@ -922,70 +922,53 @@ font-family: 'Arial', sans-serif;
 }
 
 
-
-/* Features Section */
-#features1 {
-  /* border-top: 1px dotted gray; */
-  /* animation: dottedAnimation 2s infinite; */
+ /* Features Section */
+ #features1 {
   padding: 2rem 1rem;
   position: relative;
   top: 300px;
-  /* background-color: #000; Set background to black */
   background: linear-gradient(90deg, #000, #1b1b3b);
 }
 
-@keyframes dottedAnimation {
-
-  0%,
-  100% {
-    border-top-color: gray;
-  }
-
-  50% {
-    border-top-color: rgb(0, 81, 255);
-  }
-}
-
-@keyframes fadeIn {
+@keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: scale(0.9);
-    /* Slightly smaller at the start */
+    transform: translateY(20px);
   }
 
   to {
     opacity: 1;
-    transform: scale(1);
-    /* Full size */
+    transform: translateY(0);
   }
 }
 
 /* Centering Content */
-
 .container3 {
-  max-width: 900px;  /* Updated max-width to 1200px */
+  max-width: 900px;
   margin: 0 auto;
   text-align: center;
   position: relative;
-  padding: 1rem 2rem;  /* 1rem top/bottom, 2rem left/right */
+  padding: 1rem 2rem;
 }
-
 
 .container3 h2 {
   font-size: 23px;
   margin-bottom: 2rem;
   color: #ffffff;
-  /* Header color remains unchanged */
+  font-weight: 600; /* Increased font weight for heading */
 }
 
 /* Feature Grid */
 .feature-grid1 {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 2rem;
+  justify-content: center;
 }
 
 .feature-item1 {
+  width: 373px;
+  height: 394px; 
   background: transparent;
   border: 1px solid #444;
   border-radius: 8px;
@@ -995,6 +978,7 @@ font-family: 'Arial', sans-serif;
   opacity: 0;
   transform: translateY(20px);
   animation: fadeInUp 0.5s ease-in-out forwards;
+  overflow: hidden; /* Ensure content stays within the box */
 }
 
 .feature-item1:nth-child(2) {
@@ -1010,58 +994,72 @@ font-family: 'Arial', sans-serif;
 }
 
 .feature-item1 h3 {
-  font-size: 18px;
+  font-size: 1.2em; /* Scales relative to parent */
   margin-bottom: 1rem;
   color: #007bff;
-  /* Header color remains unchanged */
+  font-weight: 500;
 }
 
 .feature-item1 p {
-  font-size: 14px;
+  font-size: 1em; /* Automatically adjusts */
   font-weight: 400;
   margin-bottom: 1rem;
   color: #fff;
-  /* Set text color to white */
 }
 
 .feature-item1 ul {
   padding-left: 1.2rem;
   list-style: disc;
+  font-size: 0.9em; /* Adjusted font size for lists */
 }
 
 /* Nested list style */
 .feature-item1 ul ul {
-  padding-left: 1.8rem;  /* Adds more indentation for nested lists */
-  list-style: circle;    /* Use a different bullet style for nested lists */
+  padding-left: 1.8rem;
+  list-style: circle;
+  font-size: 0.8em; /* Slightly smaller for nested lists */
 }
 
 .feature-item1 ul li {
-  font-weight: 200;
-  font-size: 16px;
+  font-weight: 300;
   margin-bottom: 0.5rem;
   color: #fff;
-  /* Set list item text color to white */
 }
 
 .feature-item1 strong {
-  font-size: 16px;
-  font-weight: 300;
+  font-size: 1em;
+  font-weight: 500;
 }
 
 .feature-item1 ul ul li {
-  margin-bottom: 0.3rem; /* Less space for nested list items */
+  margin-bottom: 0.3rem;
 }
 
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+@media (max-width: 768px) {
+  #features1 {
+    position: relative;
+    top: 38px;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  /* Container */
+  .container3 h2 {
+    font-size: 21px;
+    font-weight: bold;
+  }
+
+  /* Feature Items */
+  .feature-item1 {
+    width: 100%;
+    height: 100%; 
+  }
+
+  .feature-item1 h3 {
+    font-size: 1.1rem;
+  }
+
+  .feature-item1 p,
+  .feature-item1 ul li {
+    font-size: 0.9rem;
   }
 }
 
