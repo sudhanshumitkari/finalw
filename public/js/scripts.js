@@ -1,4 +1,3 @@
-
 // Firebase configuration - hardcoded for simplicity (replace with your own credentials)
 const firebaseConfig = {
     apiKey: "AIzaSyByvQmUWXKuemcMhEQ01UcuPOexRvl-eH0",
@@ -11,103 +10,110 @@ const firebaseConfig = {
 
 // Import the necessary Firebase modules
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js";
-import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore.js";
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// Reference to the "nifty50stocks" collection
-const stockCollection = collection(db, "nifty50stocks");
+// Reference to the "stocks" document and "stocksList"
+const stockDocRef = doc(db, "stocks", "stocksdoc");
 
 // Reference to the marquee content container
 const marqueeContent = document.getElementById("marquee-content");
 
 // Fetch and display stock data
-getDocs(stockCollection).then((querySnapshot) => {
-    querySnapshot.forEach((doc) => {
-        const stock = doc.data();
-        const stockName = doc.id; // Use the document ID as the stock name
-        const ltp = stock.LTP;
-        const change = stock['CHANGE %']; // Fetch the percentage change
+getDoc(stockDocRef).then((docSnap) => {
+    if (docSnap.exists()) {
+        const stocksList = docSnap.data().stocksList;
 
-        // Map each stock to its corresponding image URL
-        const stockImages = {
-            "ADANIENT": "images/company logo/ADANIENT.png",
-            "ADANIPORTS": "images/company logo/ADANIPORTS.png",
-            "APOLLOHOSP": "images/company logo/APOLLOHOSP.png",
-            "ASIANPAINT": "images/company logo/ASIANPAINT.png",
-            "AXISBANK": "images/company logo/AXISBANK.png",
-            "BAJAJ-AUTO": "images/company logo/BAJAJ-AUTO.png",
-            "BAJAJFINSV": "images/company logo/BAJAJFINSV.png",
-            "BAJFINANCE": "images/company logo/BAJFINANCE.png",
-            "BEL": "images/company logo/BEL.png",
-            "BHARTIARTL": "images/company logo/BHARTIARTL.png",
-            "BPCL": "images/company logo/BPCL.png",
-            "BRITANNIA": "images/company logo/BRITANNIA.png",
-            "CIPLA": "images/company logo/CIPLA.png",
-            "COALINDIA": "images/company logo/COALINDIA.png",
-            "DRREDDY": "images/company logo/DRREDDY.png",
-            "EICHERMOT": "images/company logo/EICHERMOT.png",
-            "GRASIM": "images/company logo/GRASIM.jpeg",
-            "HCLTECH": "images/company logo/HCLTECH.png",
-            "HDFCBANK": "images/company logo/HDFCBANK.png",
-            "HDFCLIFE": "images/company logo/HDFCLIFE.png",
-            "HEROMOTOCO": "images/company logo/HEROMOTOCO.png",
-            "HINDUNILVR": "images/company logo/HINDUNILVR.png",
-            "HINDALCO": "images/company logo/HINDALCO.jpeg",
-            "ICICIBANK": "images/company logo/ICICIBANK.png",
-            "INDUSINDBK": "images/company logo/INDUSINDBK.png",
-            "INFY": "images/company logo/INFY.png",
-            "ITC": "images/company logo/ITC.png",
-            "JSWSTEEL": "images/company logo/JSWSTEEL.png",
-            "KOTAKBANK": "images/company logo/KOTAKBANK.png",
-            "LT": "images/company logo/LT.png",
-            "M&M": "images/company logo/M&M.png",
-            "MARUTI": "images/company logo/MARUTI.png",
-            "NESTLEIND": "images/company logo/NESTLEIND.png",
-            "NTPC": "images/company logo/NTPC.png",
-            "ONGC": "images/company logo/ONGC.jpg",
-            "POWERGRID": "images/company logo/POWERGRID.png",
-            "RELIANCE": "images/company logo/RELIANCE.png",
-            "SBILIFE": "images/company logo/SBILIFE.jpg",
-            "SBIN": "images/company logo/SBIN.png",
-            "SHRIRAMFIN": "images/company logo/SHRIRAMFIN.png",
-            "SUNPHARMA": "images/company logo/SUNPHARMA.png",
-            "TATACONSUM": "images/company logo/TATACONSUM.jpg",
-            "TATAMOTORS": "images/company logo/TATAMOTORS.jpg",
-            "TATASTEEL": "images/company logo/TATASTEEL.png",
-            "TCS": "images/company logo/TCS.png",
-            "TECHM": "images/company logo/TECHM.jpg",
-            "TITAN": "images/company logo/TITAN.png",
-            "TRENT": "images/company logo/TRENT.png",
-            "ULTRACEMCO": "images/company logo/ULTRACEMCO.png",
-            "WIPRO": "images/company logo/WIPRO.png",
-            // Add more stock-image mappings as needed
-        };
+        stocksList.forEach((stock) => {
+            const stockSymbol = stock.stockSymbol; // Fetch stock symbol
+            const ltp = stock.ltp; // Fetch LTP
+            const changePercent = parseFloat(stock.changePercent).toFixed(2); // Fetch change percentage with 2 decimal places
 
-        const stockImage = stockImages[stockName] || "images/default.png"; // Default image if not mapped
+            // Map each stock to its corresponding image URL
+            const stockImages = {
+                "ADANIENT": "images/company logo/ADANIENT.png",
+                "ADANIPORTS": "images/company logo/ADANIPORTS.png",
+                "APOLLOHOSP": "images/company logo/APOLLOHOSP.png",
+                "ASIANPAINT": "images/company logo/ASIANPAINT.png",
+                "AXISBANK": "images/company logo/AXISBANK.png",
+                "BAJAJ-AUTO": "images/company logo/BAJAJ-AUTO.png",
+                "BAJAJFINSV": "images/company logo/BAJAJFINSV.png",
+                "BAJFINANCE": "images/company logo/BAJFINANCE.png",
+                "BEL": "images/company logo/BEL.png",
+                "BHARTIARTL": "images/company logo/BHARTIARTL.png",
+                "BPCL": "images/company logo/BPCL.png",
+                "BRITANNIA": "images/company logo/BRITANNIA.png",
+                "CIPLA": "images/company logo/CIPLA.png",
+                "COALINDIA": "images/company logo/COALINDIA.png",
+                "DRREDDY": "images/company logo/DRREDDY.png",
+                "EICHERMOT": "images/company logo/EICHERMOT.png",
+                "GRASIM": "images/company logo/GRASIM.jpeg",
+                "HCLTECH": "images/company logo/HCLTECH.png",
+                "HDFCBANK": "images/company logo/HDFCBANK.png",
+                "HDFCLIFE": "images/company logo/HDFCLIFE.png",
+                "HEROMOTOCO": "images/company logo/HEROMOTOCO.png",
+                "HINDUNILVR": "images/company logo/HINDUNILVR.png",
+                "HINDALCO": "images/company logo/HINDALCO.jpeg",
+                "ICICIBANK": "images/company logo/ICICIBANK.png",
+                "INDUSINDBK": "images/company logo/INDUSINDBK.png",
+                "INFY": "images/company logo/INFY.png",
+                "ITC": "images/company logo/ITC.png",
+                "JSWSTEEL": "images/company logo/JSWSTEEL.png",
+                "KOTAKBANK": "images/company logo/KOTAKBANK.png",
+                "LT": "images/company logo/LT.png",
+                "M&M": "images/company logo/M&M.png",
+                "MARUTI": "images/company logo/MARUTI.png",
+                "NESTLEIND": "images/company logo/NESTLEIND.png",
+                "NTPC": "images/company logo/NTPC.png",
+                "ONGC": "images/company logo/ONGC.jpg",
+                "POWERGRID": "images/company logo/POWERGRID.png",
+                "RELIANCE": "images/company logo/RELIANCE.png",
+                "SBILIFE": "images/company logo/SBILIFE.jpg",
+                "SBIN": "images/company logo/SBIN.png",
+                "SHRIRAMFIN": "images/company logo/SHRIRAMFIN.png",
+                "SUNPHARMA": "images/company logo/SUNPHARMA.png",
+                "TATACONSUM": "images/company logo/TATACONSUM.jpg",
+                "TATAMOTORS": "images/company logo/TATAMOTORS.jpg",
+                "TATASTEEL": "images/company logo/TATASTEEL.png",
+                "TCS": "images/company logo/TCS.png",
+                "TECHM": "images/company logo/TECHM.jpg",
+                "TITAN": "images/company logo/TITAN.png",
+                "TRENT": "images/company logo/TRENT.png",
+                "ULTRACEMCO": "images/company logo/ULTRACEMCO.png",
+                "WIPRO": "images/company logo/WIPRO.png",
+                // Add more stock-image mappings as needed
+            };
 
-        // Determine the color and arrow based on the change
-        const changeClass = change > 0 ? "positive" : change < 0 ? "negative" : "";
-        const arrow = change > 0 ? "▲" : change < 0 ? "▼" : "";
+            const stockImage = stockImages[stockSymbol] || "images/default.png"; // Default image if not mapped
 
-        // Create a span for the stock data
-        const stockItem = `
-            <span>
-                <img src="${stockImage}"  class="stock-image">
-                ${stockName} 
-                <span class="price ${changeClass}">${ltp}</span> 
-                ${arrow} <span class="change ${changeClass}">${change}%</span>
-            </span>
-        `;
+            // Determine the color and arrow based on the changePercent
+            const changeClass = changePercent > 0 ? "positive" : changePercent < 0 ? "negative" : "";
+            const arrow = changePercent > 0 ? "▲" : changePercent < 0 ? "▼" : "";
 
-        // Append the stock item to the marquee content
-        marqueeContent.innerHTML += stockItem;
-    });
+            // Create a span for the stock data
+            const stockItem = `
+                <span>
+                    <img src="${stockImage}" class="stock-image">
+                    ${stockSymbol} 
+                    <span class="price ${changeClass}">${ltp}</span> 
+                    ${arrow} <span class="change ${changeClass}">${changePercent}%</span>
+                </span>
+            `;
+
+            // Append the stock item to the marquee content
+            marqueeContent.innerHTML += stockItem;
+        });
+    } else {
+        console.error("No such document!");
+    }
 }).catch((error) => {
     console.error("Error fetching stock data: ", error);
 });
+
+
 
 
 
