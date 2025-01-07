@@ -440,17 +440,15 @@ const scrollContainer = document.getElementById('testimonials-scroll');
 
 
 
-// Animation when scrolling into view
-const observer = new IntersectionObserver(entries => {
+  // Animation when scrolling into view
+  const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
     });
-});
+  });
 
-document.querySelectorAll('.step_card').forEach(card => {
+  document.querySelectorAll('.step_card').forEach(card => {
     observer.observe(card);
-});
-
-
+  });
