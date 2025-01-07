@@ -540,7 +540,7 @@ font-family: 'Arial', sans-serif;
 .hero-section {
 
   position: relative;
-  top: 79px;
+  top: 73px;
   /* top: 120; privious code  */
   max-width: 100%;
   max-height: 300vh;
@@ -832,7 +832,8 @@ font-family: 'Arial', sans-serif;
   align-items: center;
   justify-content: center;
   position: relative;
-  top: 105px;
+  /* top: 105px; */
+  top: 26px;
 }
 
 /* Individual Stat Items */
@@ -926,7 +927,8 @@ font-family: 'Arial', sans-serif;
  #features1 {
   padding: 2rem 1rem;
   position: relative;
-  top: 300px;
+  /* top: 300px; */
+  top: 100px;
   background: linear-gradient(90deg, #000, #1b1b3b);
 }
 
@@ -1069,7 +1071,8 @@ font-family: 'Arial', sans-serif;
   border-image: linear-gradient(to right, white, yellow, blue) 1;
   max-width: 100%;
   position: relative;
-  top: 300px;
+  /* top: 300px; */
+  top: 82px;
   margin: 20px auto;
   padding: 20px;
   background: #000000;
@@ -1293,7 +1296,8 @@ font-family: 'Arial', sans-serif;
 
 .testimonials-container {
   position: relative;
-  top: 300px;
+  /* top: 309px; */
+  top: 101px;
   border-top: 1px dashed;
   border-image: linear-gradient(to right, white, yellow, blue) 1;
   max-width: 1200px;
@@ -1301,7 +1305,7 @@ font-family: 'Arial', sans-serif;
   padding: 20px;
   text-align: center;
   background: #0f0f0f;
-  border-radius: 10px;
+  border-radius: 46px;
   box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.6);
 }
 
@@ -1819,7 +1823,7 @@ td {
 /* General styles for the image container */
 .image-container {
   position: relative;
-  top: 79px;
+  top: 73px;
   width: 100%;
   text-align: center;
   /* Optional: centers the image within the container */
@@ -1850,7 +1854,7 @@ td {
   justify-content: center;
   align-items: center;
   position: relative;
-  top: 106px;
+  top: 90px;
 }
 
 .container_contact {
@@ -2821,7 +2825,7 @@ textarea {
       display: block;
       min-height: 250px; /* Increase minimum height for larger screens */
       position: relative;
-      top: 78px;
+      top: 73px;
   }
 }
 
@@ -3104,7 +3108,7 @@ textarea {
 /* Updated CSS */
 .image-container_extra {
   position: relative;
-  top: 79px;
+  top: 73px;
   width: 100%;
   text-align: center;
   /* Optional: centers the image within the container */
