@@ -1,6 +1,7 @@
 // Simulated blog data for each page
 const blogData = [
-    [
+    [   {title: 'Top stock market trends to watch in 2025', img: '/images/blog5.png', description: 'Stock market is the dynamic landscape ,continuously evolving with new trend...', link: '/blogs/blogpost16.html'},
+        { title: 'Impact of AI (Artificial Intelligence) on stock market dynamics in 2025', img: '/images/blog2.jpeg', description: ' Artificial intelligence (AI) has become game changer for financi...', link: '/blogs/blogpost15.html'},
         { title: 'Why Profit11 is Your Ultimate Partner for Financial Growth', img: '/images/blog2.jpeg', description: 'In a crowded marketplace of financial solutions, Profit11 stands...', link: '/blogs/blogpost2.html'},
         { title: 'Leveraging Technology to Transform Stock Market Trading with Profit11', img: '/images/blog4.webp', description: 'Technology is reshaping industries, and the stock market is no exception...', link: '/blogs/blogpost4.html'},
         { title: 'How Profit11 Simplifies Stock Market Investing for Everyone', img: '/images/blog3.jpg', description: 'Investing in the stock market can be intimidating, especially for beginners...', link: '/blogs/blogpost3.html'},

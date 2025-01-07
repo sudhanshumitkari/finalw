@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const compression = require('compression');
+const { url } = require('inspector');
 
 const app = express();
 
@@ -15,8 +16,11 @@ const redirects = {
     '/aboutus.html': '/about',
     '/contact.html': '/contact',
     '/winners.html': '/winners',
-    '/blogs/post': '/blogs/revolutionizing-investment-strategies-for-smarter-returns',
-    '/blogs/Why%20Profit11-is-Your-Ultimate-Partner-for-Financial-Growth': '/blogs/why-profit11-is-your-ultimate-partner-for-financial-growth',
+    '/SIP.html': '/SIP-Calculator',
+    '/privacypolicy.html': '/privacy-policy',
+    '/termsandcondition.html': '/Terms-And-Condition',
+    '/blogs/blogpost.html': '/blogs/revolutionizing-investment-strategies-for-smarter-returns',
+    '/blogs/blogpost2.html': '/blogs/why-profit11-is-your-ultimate-partner-for-financial-growth',
     '/blogs/blogpost3.html': '/blogs/how-profit11-simplifies-stock-market-investing-for-everyone',
     '/blogs/blogpost4.html': '/blogs/leveraging-technology-to-transform-stock-market-trading-with-profit11',
     '/blogs/blogpost5.html': '/blogs/the-profit11-advantage-expert-insights-for-confident-investing',
@@ -25,6 +29,8 @@ const redirects = {
     '/blogs/blogpost8.html': '/blogs/how-profit11-bridges-the-gap-between-beginners-and-stock-market-experts',
     '/blogs/blogpost12.html': '/blogs/profit11s-tools-and-features-taking-the-guesswork-out-of-trading',
     '/blogs/blogpost14.html': '/blogs/The-journey-to-financial-independence-with-profit11-solutions',
+    '/blogs/blogpost15.html': '/blogs/Impact-of-AI-Artificial-Intelligence-on-stock-market-dynamics',
+    '/blogs/blogpost16.html': '/blogs/Top-stock-market-trends-to-watch-in-2025'
 };
 
 // Middleware to handle redirects
@@ -48,6 +54,9 @@ const routes = [
     { url: '/about', file: 'aboutus.html' },
     { url: '/contact', file: 'contact.html' },
     { url: '/winners', file: 'winners.html' },
+    { url: '/SIP-Calculator', file: 'SIP.html'},
+    {url: '/Privacy-Policy', file: 'privacypolicy.html'},
+    {url: '/Terms-And-Condition', file: 'termsandcondition.html'},
 ];
 
 routes.forEach(route => {
@@ -73,6 +82,8 @@ const blogPosts = [
     { url: '/blogs/how-profit11-bridges-the-gap-between-beginners-and-stock-market-experts', file: 'blogpost8.html' },
     { url: '/blogs/profit11s-tools-and-features-taking-the-guesswork-out-of-trading', file: 'blogpost12.html' },
     { url: '/blogs/The-journey-to-financial-independence-with-profit11-solutions', file: 'blogpost14.html' },
+    {url: '/blogs/Impact-of-AI-Artificial-Intelligence-on-stock-market-dynamics', file: 'blogpost15.html'},
+    {url: '/blogs/Top-stock-market-trends-to-watch-in-2025', file: 'blogpost16.html'},
 ];
 
 blogPosts.forEach(post => {
@@ -101,6 +112,9 @@ app.get('/sitemap.xml', (req, res) => {
         { url: '/about', changefreq: 'monthly', priority: 0.7 },
         { url: '/contact', changefreq: 'monthly', priority: 0.7 },
         { url: '/winners', changefreq: 'monthly', priority: 0.6 },
+        { url: '/SIP-Calculator', changefreq: 'monthly', priority: 0.6},
+        { url: '/privacy-policy', changefreq: 'monthly', priority: 0.4},
+        { url: '/Terms-And-Condition', changefreq: 'monthly', priority: 0.4}
     ];
 
     const blogLinks = blogPosts.map(post => ({ url: post.url, changefreq: 'monthly', priority: 0.6 }));
