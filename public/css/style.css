@@ -1679,6 +1679,45 @@ td {
   font-weight: bold;
 }
 
+/* Content Section */
+.policy-content {
+  margin: 30px auto; /* Adds space at the top and centers horizontally */
+  padding: 20px; /* Adds inner space for better readability */
+  max-width: 800px; /* Restricts the width for better layout on wide screens */
+  text-align: justify;
+}
+
+.policy-content h2 {
+  font-size: 20px; /* Slightly larger for better visibility */
+  color: #4169E1; /* Bright yellow headings */
+  margin-bottom: 15px; /* Increased space below headings */
+  text-align: left; /* Aligns headings to the left */
+}
+
+.policy-content p {
+  font-size: 16px; /* Slightly larger text for readability */
+  line-height: 1.8; /* Ensures proper line spacing */
+  margin-bottom: 25px; /* Increased space between paragraphs */
+  color: #e0e0e0; /* Light gray text */
+}
+
+@media (max-width: 768px) {
+  .policy-content {
+    padding: 15px; /* Reduced padding for smaller screens */
+    margin: 20px; /* Reduced margins for better fit */
+  }
+
+  .policy-content h2 {
+    font-size: 18px; /* Adjust font size for smaller screens */
+  }
+
+  .policy-content p {
+    font-size: 14px; /* Adjust paragraph font size */
+    margin-bottom: 20px; /* Adjust spacing for smaller screens */
+  }
+}
+
+
 @media (max-width: 768px) {
   .policies-nav {
     font-size: 12px;
