@@ -383,6 +383,7 @@ document.querySelectorAll('a').forEach(anchor => {
     });
 });
 
+
 // Get the floating download section
 const floatingDownload = document.getElementById('floatingDownload');
 
