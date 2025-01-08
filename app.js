@@ -19,6 +19,7 @@ const redirects = {
     '/SIP.html': '/SIP-Calculator',
     '/privacypolicy.html': '/privacy-policy',
     '/termsandcondition.html': '/Terms-And-Condition',
+    '/sitemap.html': '/sitemap',
     '/blogs/blogpost.html': '/blogs/revolutionizing-investment-strategies-for-smarter-returns',
     '/blogs/blogpost2.html': '/blogs/why-profit11-is-your-ultimate-partner-for-financial-growth',
     '/blogs/blogpost3.html': '/blogs/how-profit11-simplifies-stock-market-investing-for-everyone',
@@ -57,6 +58,7 @@ const routes = [
     { url: '/SIP-Calculator', file: 'SIP.html'},
     {url: '/Privacy-Policy', file: 'privacypolicy.html'},
     {url: '/Terms-And-Condition', file: 'termsandcondition.html'},
+    {url: '/sitemap', file: 'sitemap.html'}
 ];
 
 routes.forEach(route => {
@@ -114,7 +116,8 @@ app.get('/sitemap.xml', (req, res) => {
         { url: '/winners', changefreq: 'monthly', priority: 0.6 },
         { url: '/SIP-Calculator', changefreq: 'monthly', priority: 0.6},
         { url: '/privacy-policy', changefreq: 'monthly', priority: 0.4},
-        { url: '/Terms-And-Condition', changefreq: 'monthly', priority: 0.4}
+        { url: '/Terms-And-Condition', changefreq: 'monthly', priority: 0.4},
+        {url: '/sitemap', changefreq: 'monthly', priority: 0.6}
     ];
 
     const blogLinks = blogPosts.map(post => ({ url: post.url, changefreq: 'monthly', priority: 0.6 }));
