@@ -11,7 +11,7 @@ app.use(compression());
 // Define permanent (301) redirects from old URLs to new ones
 const redirects = {
     '/index.html': '/home',
-    '/howtoplay.html': '/how-to-play',
+    '/howtoplay.html': '/how-to-Join',
     '/blogs.html': '/blogs',
     '/aboutus.html': '/about',
     '/contact.html': '/contact',
@@ -49,7 +49,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Routes for new URLs
 const routes = [
     { url: '/home', file: 'index.html' },
-    { url: '/how-to-play', file: 'howtoplay.html' },
+    { url: '/how-to-Join', file: 'howtoplay.html' },
     { url: '/blogs', file: 'blogs.html' },
     { url: '/about', file: 'aboutus.html' },
     { url: '/contact', file: 'contact.html' },
@@ -107,7 +107,7 @@ app.get('/robots.txt', (req, res) => {
 app.get('/sitemap.xml', (req, res) => {
     const links = [
         { url: '/home', changefreq: 'daily', priority: 1.0 },
-        { url: '/how-to-play', changefreq: 'weekly', priority: 0.8 },
+        { url: '/how-to-Join', changefreq: 'weekly', priority: 0.8 },
         { url: '/blogs', changefreq: 'weekly', priority: 0.8 },
         { url: '/about', changefreq: 'monthly', priority: 0.7 },
         { url: '/contact', changefreq: 'monthly', priority: 0.7 },

@@ -3434,3 +3434,49 @@ canvas {
       font-size: 14px;
       color: #aaa;
     }
+
+
+
+
+
+.sitemap-container {
+    background-color: #222222;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    margin: 0 auto; /* Center horizontally */
+    position: absolute; /* Position relative to the viewport */
+    top: 50%; /* Move to the center vertically */
+    left: 50%; /* Move to the center horizontally */
+    transform: translate(-50%, -50%); /* Offset the top-left corner to fully center */
+}
+
+  h1.sitemap {
+      margin-bottom: 20px;
+  }
+
+  ul.sitemap {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+  }
+
+  ul.sitemap li.sitemap {
+      margin: 10px 0;
+  }
+
+  a.sitemap {
+      color: #0073e6;
+      text-decoration: none;
+  }
+
+  a.sitemap:hover {
+      text-decoration: underline;
+  }
+
+  ul.sitemap ul.sitemap {
+      padding-left: 20px;
+  }
