@@ -1,7 +1,6 @@
 const express = require('express');
 const path = require('path');
 const compression = require('compression');
-const { url } = require('inspector');
 
 const app = express();
 
@@ -20,6 +19,7 @@ const redirects = {
     '/privacypolicy.html': '/privacy-policy',
     '/termsandcondition.html': '/Terms-And-Condition',
     '/sitemap.html': '/Sitemap',
+    // Blogpost redirects
     '/blogs/blogpost.html': '/blogs/revolutionizing-investment-strategies-for-smarter-returns',
     '/blogs/blogpost2.html': '/blogs/why-profit11-is-your-ultimate-partner-for-financial-growth',
     '/blogs/blogpost3.html': '/blogs/how-profit11-simplifies-stock-market-investing-for-everyone',
@@ -51,14 +51,14 @@ app.use(express.static(path.join(__dirname, 'public')));
 const routes = [
     { url: '/home', file: 'index.html' },
     { url: '/how-to-play', file: 'howtoplay.html' },
-    {url: '/Sitemap', file: 'sitemap.html'},
+    { url: '/Sitemap', file: 'sitemap.html' }, // Serve sitemap.html here
     { url: '/blogs', file: 'blogs.html' },
     { url: '/about', file: 'aboutus.html' },
     { url: '/contact', file: 'contact.html' },
     { url: '/winners', file: 'winners.html' },
-    { url: '/SIP-Calculator', file: 'SIP.html'},
-    {url: '/Privacy-Policy', file: 'privacypolicy.html'},
-    {url: '/Terms-And-Condition', file: 'termsandcondition.html'},
+    { url: '/SIP-Calculator', file: 'SIP.html' },
+    { url: '/privacy-policy', file: 'privacypolicy.html' },
+    { url: '/Terms-And-Condition', file: 'termsandcondition.html' }
 ];
 
 routes.forEach(route => {
@@ -84,8 +84,8 @@ const blogPosts = [
     { url: '/blogs/how-profit11-bridges-the-gap-between-beginners-and-stock-market-experts', file: 'blogpost8.html' },
     { url: '/blogs/profit11s-tools-and-features-taking-the-guesswork-out-of-trading', file: 'blogpost12.html' },
     { url: '/blogs/The-journey-to-financial-independence-with-profit11-solutions', file: 'blogpost14.html' },
-    {url: '/blogs/Impact-of-AI-Artificial-Intelligence-on-stock-market-dynamics', file: 'blogpost15.html'},
-    {url: '/blogs/Top-stock-market-trends-to-watch-in-2025', file: 'blogpost16.html'},
+    { url: '/blogs/Impact-of-AI-Artificial-Intelligence-on-stock-market-dynamics', file: 'blogpost15.html' },
+    { url: '/blogs/Top-stock-market-trends-to-watch-in-2025', file: 'blogpost16.html' }
 ];
 
 blogPosts.forEach(post => {
@@ -105,7 +105,7 @@ app.get('/robots.txt', (req, res) => {
     res.type('text/plain').send('User-agent: *\nAllow: /');
 });
 
-// Generate and serve a dynamic sitemap
+// Generate and serve a dynamic sitemap.xml
 app.get('/sitemap.xml', (req, res) => {
     const links = [
         { url: '/home', changefreq: 'daily', priority: 1.0 },
@@ -114,10 +114,9 @@ app.get('/sitemap.xml', (req, res) => {
         { url: '/about', changefreq: 'monthly', priority: 0.7 },
         { url: '/contact', changefreq: 'monthly', priority: 0.7 },
         { url: '/winners', changefreq: 'monthly', priority: 0.6 },
-        { url: '/SIP-Calculator', changefreq: 'monthly', priority: 0.6},
-        { url: '/privacy-policy', changefreq: 'monthly', priority: 0.4},
-        { url: '/Terms-And-Condition', changefreq: 'monthly', priority: 0.4},
-        
+        { url: '/SIP-Calculator', changefreq: 'monthly', priority: 0.6 },
+        { url: '/privacy-policy', changefreq: 'monthly', priority: 0.4 },
+        { url: '/Terms-And-Condition', changefreq: 'monthly', priority: 0.4 }
     ];
 
     const blogLinks = blogPosts.map(post => ({ url: post.url, changefreq: 'monthly', priority: 0.6 }));
