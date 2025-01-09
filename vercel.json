@@ -41,11 +41,11 @@
     },
     {
       "src": "^/robots\\.txt$",
-      "dest": "/app.js"
+      "dest": "/public/robots.txt"
     },
     {
       "src": "^/Sitemap$",
-      "dest": "/app.js"
+      "dest": "/public/sitemap.html"
     },
     {
       "src": "^/sitemap\\.xml$",
