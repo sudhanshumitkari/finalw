@@ -18,7 +18,6 @@ const redirects = {
     '/SIP.html': '/SIP-Calculator',
     '/privacypolicy.html': '/privacy-policy',
     '/termsandcondition.html': '/Terms-And-Condition',
-    '/sitemap.html': '/Sitemap',
     // Blogpost redirects
     '/blogs/blogpost.html': '/blogs/revolutionizing-investment-strategies-for-smarter-returns',
     '/blogs/blogpost2.html': '/blogs/why-profit11-is-your-ultimate-partner-for-financial-growth',
@@ -51,7 +50,6 @@ app.use(express.static(path.join(__dirname, 'public')));
 const routes = [
     { url: '/home', file: 'index.html' },
     { url: '/how-to-play', file: 'howtoplay.html' },
-    { url: '/Sitemap', file: 'sitemap.html' }, // Serve sitemap.html here
     { url: '/blogs', file: 'blogs.html' },
     { url: '/about', file: 'aboutus.html' },
     { url: '/contact', file: 'contact.html' },
