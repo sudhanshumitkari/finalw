@@ -3447,11 +3447,11 @@ canvas {
     max-width: 500px;
     width: 90%;
     text-align: center;
-    margin: 0 auto; /* Center horizontally */
-    position: absolute; /* Position relative to the viewport */
-    top: 50%; /* Move to the center vertically */
-    left: 50%; /* Move to the center horizontally */
-    transform: translate(-50%, -50%); /* Offset the top-left corner to fully center */
+    margin: 0 auto;
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
 }
 
   h1.sitemap {
