@@ -37,6 +37,11 @@
       "src": "^/robots\\.txt$", 
       "dest": "/app.js" 
     },
+    {
+  "src": "^/sitemap.html/.*$",
+  "dest":"/app.js"
+},
+
     { 
       "src": "^/sitemap\\.xml$", 
       "dest": "/app.js" 
