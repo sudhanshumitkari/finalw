@@ -10,54 +10,54 @@
       "use": "@vercel/static"
     }
   ],
-  "rewrites": [
+  "routes": [
     {
-      "source": "/home",
-      "destination": "/app.js"
+      "src": "^/home$",
+      "dest": "/app.js"
     },
     {
-      "source": "/how-to-play",
-      "destination": "/app.js"
+      "src": "^/how-to-play$",
+      "dest": "/app.js"
     },
     {
-      "source": "/blogs",
-      "destination": "/app.js"
+      "src": "^/blogs$",
+      "dest": "/app.js"
     },
     {
-      "source": "/about",
-      "destination": "/app.js"
+      "src": "^/about$",
+      "dest": "/app.js"
     },
     {
-      "source": "/contact",
-      "destination": "/app.js"
+      "src": "^/contact$",
+      "dest": "/app.js"
     },
     {
-      "source": "/winners",
-      "destination": "/app.js"
+      "src": "^/winners$",
+      "dest": "/app.js"
     },
     {
-      "source": "/blogs/:slug*",
-      "destination": "/app.js"
+      "src": "^/blogs/.*$",
+      "dest": "/app.js"
     },
     {
-      "source": "/robots.txt",
-      "destination": "/public/robots.txt"
+      "src": "^/robots\\.txt$",
+      "dest": "/public/robots.txt"
     },
     {
-      "source": "/Sitemap",
-      "destination": "/public/sitemap.html"
+      "src": "^/Sitemap$",
+      "dest": "/public/sitemap.html"
     },
     {
-      "source": "/sitemap.xml",
-      "destination": "/app.js"
+      "src": "^/sitemap\\.xml$",
+      "dest": "/app.js"
     },
     {
-      "source": "/",
-      "destination": "/app.js"
+      "src": "^/$",
+      "dest": "/app.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/public/$1"
     }
-  ],
-  "static": {
-    "source": "/(.*)",
-    "destination": "/public/$1"
-  }
+  ]
 }
