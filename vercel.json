@@ -44,7 +44,7 @@
       "dest": "/app.js"
     },
     {
-      "src": "^/sitemap/.*$",
+      "src": "^/Sitemap$",
       "dest": "/app.js"
     },
     {

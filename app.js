@@ -117,7 +117,7 @@ app.get('/sitemap.xml', (req, res) => {
         { url: '/SIP-Calculator', changefreq: 'monthly', priority: 0.6},
         { url: '/privacy-policy', changefreq: 'monthly', priority: 0.4},
         { url: '/Terms-And-Condition', changefreq: 'monthly', priority: 0.4},
-        { url: '/Sitemap', changefreq: 'monthly', priority: 0.9}
+        
     ];
 
     const blogLinks = blogPosts.map(post => ({ url: post.url, changefreq: 'monthly', priority: 0.6 }));
