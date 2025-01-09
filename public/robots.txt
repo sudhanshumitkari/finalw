@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /  # Allow access to all public pages
+
+Sitemap: https://www.profit11.in/sitemap.xml
