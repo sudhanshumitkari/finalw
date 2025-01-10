@@ -1,8 +1,8 @@
 // Dummy data for winners
 const dailyWinners = [
-  { srNo: 1, userName: "Jayesh Patil", rank: 1, priceAmount: 500 },
-  { srNo: 2, userName: "Sudhanshu Mitkari", rank: 2, priceAmount: 450 },
-  { srNo: 3, userName: "Rohit Bade", rank: 3, priceAmount: 400 },
+  { srNo: 1, userName: "Rohit Bade", rank: 3, priceAmount: 400000 },
+  { srNo: 2, userName: "Jayesh Patil", rank: 1, priceAmount: 300000},
+  { srNo: 3, userName: "Sudhanshu Mitkari", rank: 2, priceAmount: 200000 },
 ];
 
 const monthlyWinnersData = {
