@@ -30,7 +30,8 @@ const redirects = {
     '/blogs/blogpost12.html': '/blogs/profit11s-tools-and-features-taking-the-guesswork-out-of-trading',
     '/blogs/blogpost14.html': '/blogs/The-journey-to-financial-independence-with-profit11-solutions',
     '/blogs/blogpost15.html': '/blogs/Impact-of-AI-Artificial-Intelligence-on-stock-market-dynamics',
-    '/blogs/blogpost16.html': '/blogs/Top-stock-market-trends-to-watch-in-2025'
+    '/blogs/blogpost16.html': '/blogs/Top-stock-market-trends-to-watch-in-2025',
+    '/blogs/blogpost17.html': '/blogs/Stock-Market-Strategies-for-Beginners-Your-2025-Guide-to-Smart-Investing',
 };
 
 // Middleware to handle redirects
@@ -83,7 +84,8 @@ const blogPosts = [
     { url: '/blogs/profit11s-tools-and-features-taking-the-guesswork-out-of-trading', file: 'blogpost12.html' },
     { url: '/blogs/The-journey-to-financial-independence-with-profit11-solutions', file: 'blogpost14.html' },
     { url: '/blogs/Impact-of-AI-Artificial-Intelligence-on-stock-market-dynamics', file: 'blogpost15.html' },
-    { url: '/blogs/Top-stock-market-trends-to-watch-in-2025', file: 'blogpost16.html' }
+    { url: '/blogs/Top-stock-market-trends-to-watch-in-2025', file: 'blogpost16.html' },
+    { url: '/blogs/Stock-Market-Strategies-for-Beginners-Your-2025-Guide-to-Smart-Investing', file: 'blogpost17.html'}
 ];
 
 blogPosts.forEach(post => {
