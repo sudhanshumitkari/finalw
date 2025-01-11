@@ -1,6 +1,7 @@
 // Simulated blog data for each page
 const blogData = [
     [
+    { title: 'FROM DATA TO DOLLARS: MASTERING TREND DETECTION IN THE STOCK MARKET', img: '/blogs/images/blogimg11.webp', description: ' Even though the stock market may sound complicate...', link: '/blogs/blogpost18.html' },
     { title: 'Stock Market Strategies for Beginners: Your 2025 Guide to Smart Investing', img: '/blogs/images/blogimg1.jpg', description: 'The stock market is a platform where buyers and sellers...', link: '/blogs/blogpost17.html' },
     { title: 'Top stock market trends to watch in 2025', img: '/images/topinvestment.webp', description: 'Stock market is the dynamic landscape ,continuously evolving with new trend...', link: '/blogs/blogpost16.html' },
     { title: 'Impact of AI (Artificial Intelligence) on stock market dynamics in 2025', img: '/images/topinvestment2.jpg', description: ' Artificial intelligence (AI) has become game changer for financi...', link: '/blogs/blogpost15.html' },

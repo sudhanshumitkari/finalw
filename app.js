@@ -32,6 +32,7 @@ const redirects = {
     '/blogs/blogpost15.html': '/blogs/Impact-of-AI-Artificial-Intelligence-on-stock-market-dynamics',
     '/blogs/blogpost16.html': '/blogs/Top-stock-market-trends-to-watch-in-2025',
     '/blogs/blogpost17.html': '/blogs/Stock-Market-Strategies-for-Beginners-Your-2025-Guide-to-Smart-Investing',
+    '/blogs/blogpost18.html': '/blogs/FROM-DATA-TO-DOLLARS-MASTERING-TREND-DETECTION-IN-THE-STOCK-MARKET'
 };
 
 // Middleware to handle redirects
@@ -85,7 +86,9 @@ const blogPosts = [
     { url: '/blogs/The-journey-to-financial-independence-with-profit11-solutions', file: 'blogpost14.html' },
     { url: '/blogs/Impact-of-AI-Artificial-Intelligence-on-stock-market-dynamics', file: 'blogpost15.html' },
     { url: '/blogs/Top-stock-market-trends-to-watch-in-2025', file: 'blogpost16.html' },
-    { url: '/blogs/Stock-Market-Strategies-for-Beginners-Your-2025-Guide-to-Smart-Investing', file: 'blogpost17.html'}
+    { url: '/blogs/Stock-Market-Strategies-for-Beginners-Your-2025-Guide-to-Smart-Investing', file: 'blogpost17.html'},
+    { url: '/blogs/FROM-DATA-TO-DOLLARS-MASTERING-TREND-DETECTION-IN-THE-STOCK-MARKET', file: 'blogpost18.html'}
+
 ];
 
 blogPosts.forEach(post => {
@@ -115,8 +118,8 @@ app.get('/sitemap.xml', (req, res) => {
         { url: '/contact', changefreq: 'monthly', priority: 0.7 },
         { url: '/winners', changefreq: 'monthly', priority: 0.6 },
         { url: '/SIP-Calculator', changefreq: 'monthly', priority: 0.6 },
-        { url: '/privacy-policy', changefreq: 'monthly', priority: 0.4 },
-        { url: '/Terms-And-Condition', changefreq: 'monthly', priority: 0.4 }
+        { url: '/privacy-policy', changefreq: 'monthly', priority: 0.8 },
+        { url: '/Terms-And-Condition', changefreq: 'monthly', priority: 0.8 }
     ];
 
     const blogLinks = blogPosts.map(post => ({ url: post.url, changefreq: 'monthly', priority: 0.6 }));
