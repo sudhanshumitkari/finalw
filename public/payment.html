@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -43,6 +44,14 @@
                 // Show the loader when payment process starts
                 document.getElementById('loading').style.display = 'block';
 
+                // Get customer details from the URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const customerId = urlParams.get('customerId');
+                const customerName = urlParams.get('customerName');
+                const customerEmail = urlParams.get('customerEmail');
+                const customerPhone = urlParams.get('customerPhone');
+                const amount = urlParams.get('amount');
+
                 // Fetch the payment session ID from your backend
                 const response = await fetch("https://order-cashfree.onrender.com/create-order", {
                     method: "POST",
@@ -50,13 +59,13 @@
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        order_amount: 1, // Replace with the amount dynamically
+                        order_amount: amount, // Replace with the amount dynamically
                         order_currency: "INR",
                         customer_details: {
                             customer_id: "web_" + Date.now(),
-                            customer_name: "John Doe",
-                            customer_email: "johndoe@example.com",
-                            customer_phone: "9999999999",
+                            customer_name: customerName,
+                            customer_email: customerEmail,
+                            customer_phone: customerPhone,
                         },
                         order_meta: {
                             return_url: "https://yourwebsite.com/return-url", // Replace with your actual return URL
@@ -94,6 +103,9 @@
                         console.log("Payment will be redirected");
                     }
                     if (result.paymentDetails) {
+                        // Update wallet balance API call
+                        updateWalletBalance("your-user-id", 100.50);
+
                         // Log if the payment is completed successfully
                         console.log("Payment has been completed, Check for Payment Status");
                         console.log(result.paymentDetails.paymentMessage);
@@ -105,6 +117,33 @@
                 console.error("Payment initiation failed:", error);
             }
         }
+
+        // Function to update wallet balance
+        async function updateWalletBalance(userId, amount) {
+            try {
+                const response = await fetch("https://portfolio-cloud-function.onrender.com/api/updateWalletBalance", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        amount: amount,
+                    }),
+                });
+
+                const data = await response.json();
+                if (data.message) {
+                    console.log("Wallet updated successfully:", data.message);
+                } else {
+                    console.error("Failed to update wallet:", data.error);
+                }
+            } catch (error) {
+                console.error("Error updating wallet balance:", error);
+            }
+        }
     </script>
 </body>
+
 </html>
+
