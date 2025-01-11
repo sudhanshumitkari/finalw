@@ -2,3 +2,6 @@ User-agent: *
 Allow: /  # Allow access to all public pages
 
 Sitemap: https://www.profit11.in/sitemap.xml
+
+User-agent: *
+Disallow: https://www.profit11.in/payment.html
