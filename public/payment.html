@@ -6,69 +6,105 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cashfree Checkout Integration</title>
     <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+    <style>
+        /* Center the loader on the page */
+        .loader {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 8px solid #f3f3f3; /* Light gray */
+            border-top: 8px solid #3498db; /* Blue */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1.5s linear infinite;
+        }
+
+        /* Animation for spinning */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
 </head>
 
 <body>
-    <div class="row">
-        <p>Click below to open the checkout page in popup</p>
-        <button id="renderBtn">Pay Now</button>
-    </div>
+    <!-- Loading spinner (hidden by default) -->
+    <div id="loading" class="loader" style="display:none;"></div>
+
     <script>
-        const cashfree = Cashfree({
-            mode: "production",
+        document.addEventListener("DOMContentLoaded", function () {
+            initiatePayment(); // Automatically trigger payment when page loads
         });
-        document.getElementById("renderBtn").addEventListener("click", async () => {
-            // Fetch the payment session ID from your backend
-            const response = await fetch("https://order-cashfree.onrender.com/create-order", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    order_amount: 1, // Replace with the amount dynamically
-                    order_currency: "INR",
-                    customer_details: {
-                        customer_id: "web_test_" + Date.now(),
-                        customer_name: "John Doe",
-                        customer_email: "johndoe@example.com",
-                        customer_phone: "9999999999",
-                    },
-                    order_meta: {
-                        return_url: "https://yourwebsite.com/return-url", // Replace with your actual return URL
-                    },
-                    order_note: "Payment for goods", // Optional
-                }),
-            });
 
-            const data = await response.json();
+        async function initiatePayment() {
+            try {
+                // Show the loader when payment process starts
+                document.getElementById('loading').style.display = 'block';
 
-            if (!data.payment_session_id) {
-                throw new Error("Payment session ID not returned");
+                // Fetch the payment session ID from your backend
+                const response = await fetch("https://order-cashfree.onrender.com/create-order", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        order_amount: 1, // Replace with the amount dynamically
+                        order_currency: "INR",
+                        customer_details: {
+                            customer_id: "web_" + Date.now(),
+                            customer_name: "John Doe",
+                            customer_email: "johndoe@example.com",
+                            customer_phone: "9999999999",
+                        },
+                        order_meta: {
+                            return_url: "https://yourwebsite.com/return-url", // Replace with your actual return URL
+                        },
+                        order_note: "Payment for goods", // Optional
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (!data.payment_session_id) {
+                    throw new Error("Payment session ID not returned");
+                }
+
+                let checkoutOptions = {
+                    paymentSessionId: data.payment_session_id,
+                    redirectTarget: "_modal",
+                };
+
+                const cashfree = Cashfree({
+                    mode: "production",
+                });
+
+                cashfree.checkout(checkoutOptions).then((result) => {
+                    // Hide the loader when payment process is done
+                    document.getElementById('loading').style.display = 'none';
+
+                    if (result.error) {
+                        // Log errors if payment fails
+                        console.log("User has closed the popup or there is some payment error, Check for Payment Status");
+                        console.log(result.error);
+                    }
+                    if (result.redirect) {
+                        // Log if the payment is redirected to another page
+                        console.log("Payment will be redirected");
+                    }
+                    if (result.paymentDetails) {
+                        // Log if the payment is completed successfully
+                        console.log("Payment has been completed, Check for Payment Status");
+                        console.log(result.paymentDetails.paymentMessage);
+                    }
+                });
+            } catch (error) {
+                // Hide the loader in case of error
+                document.getElementById('loading').style.display = 'none';
+                console.error("Payment initiation failed:", error);
             }
-
-            let checkoutOptions = {
-                paymentSessionId: data.payment_session_id,
-                redirectTarget: "_modal",
-            };
-            cashfree.checkout(checkoutOptions).then((result) => {
-                if (result.error) {
-                    // This will be true whenever user clicks on close icon inside the modal or any error happens during the payment
-                    console.log("User has closed the popup or there is some payment error, Check for Payment Status");
-                    console.log(result.error);
-                }
-                if (result.redirect) {
-                    // This will be true when the payment redirection page couldnt be opened in the same window
-                    // This is an exceptional case only when the page is opened inside an inAppBrowser
-                    // In this case the customer will be redirected to return url once payment is completed
-                    console.log("Payment will be redirected");
-                }
-                if (result.paymentDetails) {
-                    // This will be called whenever the payment is completed irrespective of transaction status
-                    console.log("Payment has been completed, Check for Payment Status");
-                    console.log(result.paymentDetails.paymentMessage);
-                }
-            });
-        });
+        }
     </script>
 </body>
 
