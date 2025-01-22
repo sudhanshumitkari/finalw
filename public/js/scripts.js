@@ -1,12 +1,14 @@
 // Firebase configuration - hardcoded for simplicity (replace with your own credentials)
 const firebaseConfig = {
-    apiKey: "AIzaSyByvQmUWXKuemcMhEQ01UcuPOexRvl-eH0",
-    authDomain: "profit-11.firebaseapp.com",
-    projectId: "profit-11",
-    storageBucket: "profit-11.appspot.com",
-    messagingSenderId: "153069611142",
-    appId: "1:153069611142:web:18a39b40d6adfebecb4907"
-};
+    apiKey: "AIzaSyAj7KsQSJ5lETAEw5ztBFq4ZlxhUJUSbVg",
+    authDomain: "profit11-app.firebaseapp.com",
+    databaseURL: "https://profit11-app-default-rtdb.firebaseio.com",
+    projectId: "profit11-app",
+    storageBucket: "profit11-app.firebasestorage.app",
+    messagingSenderId: "811521787553",
+    appId: "1:811521787553:web:d88f90c2bb9fcc58b452e0",
+    measurementId: "G-Z5T40Q7PV8"
+  };
 
 // Import the necessary Firebase modules
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js";
