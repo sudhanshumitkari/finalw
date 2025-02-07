@@ -98,6 +98,7 @@ app.get('/sitemap.xml', (req, res) => {
     res.send(sitemap);
 });
 
+
 // Middleware for parsing JSON and form data
 app.use(express.json());
 app.use(bodyParser.json());
@@ -107,24 +108,42 @@ app.use(express.urlencoded({ extended: true }));
 // Middleware for serving static files
 app.use(express.static(path.join(__dirname, 'public')));
 
-
-
-
 let activeSessions = {}; // Store sessions with their expiration time
 const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour in milliseconds
+
+// Function to read admin credentials safely
+function getAdminCredentials() {
+    try {
+        const credentialsPath = path.join(__dirname, 'admin-credentials.json');
+        console.log("Reading credentials from:", credentialsPath);
+        
+        if (!fs.existsSync(credentialsPath)) {
+            console.error("Error: admin-credentials.json file not found!");
+            return [];
+        }
+
+        const credentialsData = fs.readFileSync(credentialsPath, 'utf-8');
+        return JSON.parse(credentialsData);
+    } catch (error) {
+        console.error("Error reading credentials file:", error);
+        return [];
+    }
+}
 
 // Login Endpoint
 app.post('/api/login', (req, res) => {
     const { email, password } = req.body;
 
     try {
-        // Load admin credentials from JSON file
-        const credentials = JSON.parse(fs.readFileSync('./admin-credentials.json', 'utf-8'));
+        const credentials = getAdminCredentials();
 
-        // Check if the provided email and password match any stored credentials
-        const isValidUser = credentials.some(
-            (user) => user.email === email && user.password === password
-        );
+        // Check if credentials are available
+        if (credentials.length === 0) {
+            return res.status(500).json({ message: 'Server error: No credentials found', success: false });
+        }
+
+        // Check if email and password match any stored credentials
+        const isValidUser = credentials.some(user => user.email === email && user.password === password);
 
         if (isValidUser) {
             // Create a session with expiration time
@@ -141,7 +160,7 @@ app.post('/api/login', (req, res) => {
             return res.status(401).json({ message: 'Invalid credentials', success: false });
         }
     } catch (error) {
-        console.error('Error reading credentials file:', error);
+        console.error('Login error:', error);
         return res.status(500).json({ message: 'Internal server error', success: false });
     }
 });
@@ -156,7 +175,7 @@ function authenticate(req, res, next) {
 
     const session = activeSessions[sessionId];
 
-    // Check if the session has expired
+    // Check if session has expired
     if (Date.now() > session.expiresAt) {
         delete activeSessions[sessionId];
         return res.status(401).json({ message: 'Session expired. Please log in again.' });
@@ -182,6 +201,7 @@ app.post('/api/logout', (req, res) => {
 app.get('/adminportal.html', authenticate, (req, res) => {
     res.sendFile(path.join(__dirname, 'public/adminportal.html'));
 });
+
 
 
 

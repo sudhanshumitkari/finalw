@@ -87,12 +87,25 @@
         const loginForm = document.getElementById('loginForm');
         const errorMessage = document.getElementById('errorMessage');
 
-        // Check if session is still valid on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            const sessionExpiresAt = localStorage.getItem('sessionExpiresAt');
-            if (sessionExpiresAt && Date.now() < parseInt(sessionExpiresAt, 10)) {
-                // Redirect to admin portal if session is valid
-                window.location.href = '/adminportal.html';
+        // Check if the user is already logged in
+        document.addEventListener('DOMContentLoaded', async () => {
+            const sessionId = localStorage.getItem('sessionId');
+            if (sessionId) {
+                try {
+                    const response = await fetch('/adminportal.html', {
+                        method: 'GET',
+                        headers: { 'x-session-id': sessionId }
+                    });
+
+                    if (response.status === 200) {
+                        window.location.href = '/adminportal.html';
+                    } else {
+                        localStorage.removeItem('sessionId'); // Remove invalid session
+                    }
+                } catch (error) {
+                    console.error('Session check error:', error);
+                    localStorage.removeItem('sessionId');
+                }
             }
         });
 
@@ -105,24 +118,16 @@
             try {
                 const response = await fetch('/api/login', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email, password }),
                 });
 
                 const data = await response.json();
 
                 if (data.success) {
-                    // Set session expiration time (1 hour from now)
-                    const sessionDuration = 60 * 60 * 1000; // 1 hour in milliseconds
-                    const sessionExpiresAt = Date.now() + sessionDuration;
-                    localStorage.setItem('sessionExpiresAt', sessionExpiresAt.toString());
-
-                    // Redirect to admin portal
+                    localStorage.setItem('sessionId', data.sessionId);
                     window.location.href = '/adminportal.html';
                 } else {
-                    // Show error message if login fails
                     errorMessage.textContent = data.message;
                     errorMessage.style.display = 'block';
                 }
