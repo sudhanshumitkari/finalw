@@ -98,8 +98,6 @@ app.get('/sitemap.xml', (req, res) => {
     res.send(sitemap);
 });
 
-
- 
 // Middleware for parsing JSON and form data
 app.use(express.json());
 app.use(bodyParser.json());

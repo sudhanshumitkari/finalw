@@ -1,57 +1,67 @@
 {
   "version": 2,
   "builds": [
-    { "src": "app.js", "use": "@vercel/node" },
-    { "src": "public/**/*", "use": "@vercel/static" }
+    {
+      "src": "app.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "public/**/*",
+      "use": "@vercel/static"
+    }
   ],
   "routes": [
     {
       "src": "^/api/.*$",
       "dest": "/app.js"
     },
-    { 
-      "src": "^/home$", 
-      "dest": "/app.js" 
+    {
+      "src": "^/home$",
+      "dest": "/app.js"
     },
-    { 
-      "src": "^/how-to-play$", 
-      "dest": "/app.js" 
+    {
+      "src": "^/how-to-play$",
+      "dest": "/app.js"
     },
-    { 
-      "src": "^/blogs$", 
-      "dest": "/app.js" 
+    {
+      "src": "^/blogs$",
+      "dest": "/app.js"
     },
-    { 
-      "src": "^/about$", 
-      "dest": "/app.js" 
+    {
+      "src": "^/about$",
+      "dest": "/app.js"
     },
-    { 
-      "src": "^/contact$", 
-      "dest": "/app.js" 
+    {
+      "src": "^/contact$",
+      "dest": "/app.js"
     },
-    { 
-      "src": "^/winners$", 
-      "dest": "/app.js" 
+    {
+      "src": "^/winners$",
+      "dest": "/app.js"
     },
-    { 
-      "src": "^/blogs/.*$", 
-      "dest": "/app.js" 
+    {
+      "src": "^/blogs/.*$",
+      "dest": "/app.js"
     },
-    { 
-      "src": "^/robots\\.txt$", 
-      "dest": "/app.js" 
+    {
+      "src": "^/robots\\.txt$",
+      "dest": "/app.js"
     },
-    { 
-      "src": "^/sitemap\\.xml$", 
-      "dest": "/app.js" 
+    {
+      "src": "^/sitemap\\.xml$",
+      "dest": "/app.js"
     },
-    { 
-      "src": "^/$", 
-      "dest": "/app.js"  
+    {
+      "src": "^/$",
+      "dest": "/app.js"
     },
-    { 
-      "src": "/(.*)", 
-      "dest": "/public/$1"  
+    {
+      "src": "/(.*)",
+      "dest": "/public/$1"
+    },
+    {
+      "src": "/uploads/(.*)",
+      "dest": "/public/uploads/$1"
     }
   ]
 }

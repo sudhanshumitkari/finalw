@@ -10,8 +10,7 @@
     "multer": "^1.4.5-lts.1",
     "nodemailer": "^6.9.16",
     "path": "^0.12.7",
-    "sitemap": "^8.0.0",
-    "uuid": "^11.0.5"
+    "sitemap": "^8.0.0"
   },
   "name": "finalw",
   "version": "1.0.0",
