@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal</title>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+
+            // Redirect to login.html if not logged in
+            if (!isLoggedIn) {
+                window.location.href = '/login.html';
+            }
+        });
+    </script>
+
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            /* Deep black gradient */
+            color: #f1f1f1;
+            margin: 0;
+            padding: 0;
+            background-attachment: fixed;
+            /* Smooth scrolling effect */
+        }
+
+        .container {
+            width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+
+        /* Header Styles */
+        h1 {
+            text-align: center;
+            font-size: 36px;
+            color: #8201c2;
+            /* White for high contrast */
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #8201c2;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 22px;
+            color: #8201c2;
+            margin-bottom: 10px;
+        }
+
+        /* Links */
+        a.nav-link {
+            display: block;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: #f1f1f1;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        a.nav-link:hover {
+            color: #007acc;
+            /* Blue hover effect for links */
+            text-decoration: underline;
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            /* Transparent white for glass effect */
+            backdrop-filter: blur(10px);
+            /* Adds the blur effect */
+            box-shadow: 0px 4px 15px rgba(255, 255, 255, 0.1);
+            /* Subtle white shadow */
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        /* Form Styles */
+        form {
+            background: rgba(0, 0, 0, 0.8);
+            /* Semi-transparent black background */
+            backdrop-filter: blur(10px);
+            /* Adds a blur effect */
+            box-shadow: 0px 4px 15px rgba(255, 255, 255, 0.1);
+            /* Subtle shadow */
+            border-radius: 10px;
+            /* Rounded corners */
+            border: 3px solid #00aaff;
+            /* Border color and thickness */
+            margin-bottom: 30px;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 20px;
+        }
+
+        form label {
+            font-size: 1rem;
+            color: #f1f1f1;
+            margin-bottom: 5px;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            background-color: #1a1a1a;
+            color: #f1f1f1;
+            box-sizing: border-box;
+        }
+
+        form input[type="file"] {
+            padding: 5px;
+        }
+
+        form button {
+            margin-bottom: 12px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        form button[type="submit"] {
+            margin-top: 12px;
+            background-color: #007acc;
+            /* Vibrant blue button */
+            color: #fff;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        form button[type="submit"]:hover {
+            background-color: #005f8a;
+            transform: translateY(-2px);
+        }
+
+        /* Blog List Styles */
+        #blogsList {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .blog-item {
+            background: rgba(0, 0, 0, 0.8);
+            /* Max black background */
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+            /* Subtle glow for depth */
+            width: 100%;
+            box-sizing: border-box;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .blog-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 6px 20px rgba(255, 255, 255, 0.2);
+            /* Glow intensifies */
+        }
+
+        .blog-item h3 {
+            color: #f1f1f1;
+            font-size: 20px;
+            margin-bottom: 10px;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+            font-weight: bold;
+        }
+
+        .blog-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .blog-item p {
+            color: #f1f1f1;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Buttons */
+        .blog-item .button-container {
+            display: flex;
+            justify-content: space-evenly;
+            /* Centers buttons with even spacing */
+            gap: 10px;
+            /* Reduced horizontal gap between buttons */
+            margin-top: 15px;
+        }
+
+        .blog-item button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            flex: 1;
+            /* Ensures equal button width */
+            max-width: 150px;
+            /* Optional: Limits the button width */
+        }
+
+        .blog-item button.edit {
+            background-color: #28a745;
+            /* Green for Edit button */
+            color: #fff;
+        }
+
+        .blog-item button.edit:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+        .blog-item button.delete {
+            background-color: #dc3545;
+            /* Red for Delete button */
+            color: #fff;
+        }
+
+        .blog-item button.delete:hover {
+            background-color: #bd2130;
+            transform: translateY(-2px);
+        }
+
+        /* Prevent scrolling on the body when the overlay is active */
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        /* Make the edit form scrollable within the modal */
+        #editModal {
+            overflow-y: auto;
+            max-height: 90vh;
+            /* Limit modal height for better usability */
+        }
+
+
+        /* Modal Styles */
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            /* Dark overlay */
+            z-index: 5;
+        }
+
+        #editModal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.9);
+            /* Dark modal */
+            backdrop-filter: blur(10px);
+            border: 2px solid #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(255, 255, 255, 0.1);
+            width: 500px;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        #editModal h2 {
+            margin-top: 0;
+            font-size: 24px;
+            color: #ffffff;
+        }
+
+        #editModal input,
+        #editModal textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            background-color: #1a1a1a;
+            color: #f1f1f1;
+            box-sizing: border-box;
+        }
+
+        #editModal button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        #editModal button[type="submit"] {
+            background-color: #007acc;
+            /* Blue submit button */
+            color: #fff;
+        }
+
+        #editModal button[type="submit"]:hover {
+            background-color: #005f8a;
+        }
+
+        #editModal button[type="button"] {
+            background-color: #333;
+            color: #fff;
+        }
+
+        #editModal button[type="button"]:hover {
+            background-color: #444;
+        }
+
+        /* Stylish Divider Line */
+        .divider {
+            margin: 20px 0;
+            height: 4px;
+            /* Thickness of the divider */
+            background: linear-gradient(90deg, #007acc, #8201c2);
+            /* Gradient color */
+            border-radius: 2px;
+            /* Rounded edges for a modern look */
+            box-shadow: 0px 2px 5px rgba(255, 255, 255, 0.3);
+            /* Subtle glow effect */
+        }
+    </style>
+</head>
+
+<body>
+
+    <header style="display: flex; justify-content: flex-end; padding: 10px; background: rgba(0, 0, 0, 0.1);">
+        <button id="authButton"
+            style="padding: 10px 20px; border: none; border-radius: 5px; background-color: #007acc; color: #fff; cursor: pointer; font-size: 1rem;">
+            Logout
+        </button>
+    </header>
+
+
+    <div class="container">
+        <!-- Link to Blogs Page -->
+        <a class="nav-link" href="blogs.html" target="_blank">View Published Blogs</a>
+
+
+        <h1>Admin Portal</h1>
+        <form id="blogForm" enctype="multipart/form-data" method="post" action="/api/blogs">
+
+            <h3>Blogs Card</h3>
+            <div class="divider"></div>
+
+            <label for="title">Blog Title:</label>
+            <input type="text" id="title" name="title" placeholder="Enter blog title" required>
+
+            <label for="image">Upload Main Image:</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+
+            <label for="content">Content:</label>
+            <textarea id="content" name="content" rows="5" placeholder="Enter main blog content" required></textarea>
+
+            <h3>Additional Content:</h3>
+            <div class="divider"></div>
+            <div id="additionalContent"></div>
+
+            <div>
+                <button type="button" id="addBlogTitleButton">Add Blog Title</button>
+                <button type="button" id="addHeading">Add Heading</button>
+                <button type="button" id="addParagraph">Add Paragraph</button>
+                <button type="button" id="addImage">Add Image</button>
+                <div id="rightSectionContent"></div>
+                <div>
+                    <button type="button" id="addNewsItem">Add News Item</button>
+                </div>
+
+
+            </div>
+
+
+            <button type="submit">Add Blog</button>
+        </form>
+
+        <h2>Existing Blogs</h2>
+        <div id="blogsList">
+            <p>Loading blogs...</p>
+        </div>
+
+        <div id="overlay"></div>
+        <div id="editModal">
+            <h2>Edit Blog</h2>
+            <form id="editForm" enctype="multipart/form-data">
+                <input type="hidden" id="editId" name="id">
+
+                <label for="editTitle">Blog Title:</label>
+                <input type="text" id="editTitle" name="title" required>
+
+                <label for="editImage">Upload New Main Image:</label>
+                <input type="file" id="editImage" name="image" accept="image/*">
+
+                <label for="editContent">Content:</label>
+                <textarea id="editContent" name="content" rows="5" required></textarea>
+
+                <div id="additionalContentSection">
+                    <h3>Additional Content</h3>
+                    <div id="additionalContentItems"></div>
+                    <button type="button" id="addContentItem">Add Content</button>
+                </div>
+
+                <button type="submit">Save Changes</button>
+                <button type="button" id="closeEditModal">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+           document.addEventListener('DOMContentLoaded', () => {
+            const authButton = document.getElementById('authButton');
+
+            // Check if the user is logged in
+            const sessionExpiresAt = localStorage.getItem('sessionExpiresAt');
+            const isLoggedIn = sessionExpiresAt && Date.now() < parseInt(sessionExpiresAt, 10);
+
+            if (isLoggedIn) {
+                authButton.textContent = 'Logout';
+
+                // Logout when clicking the logout button
+                authButton.addEventListener('click', () => {
+                    localStorage.removeItem('sessionExpiresAt'); // Clear session
+                    fetch('/api/logout', { method: 'POST' }) // Notify backend
+                        .then(() => {
+                            window.location.href = '/login.html'; // Redirect to login
+                        });
+                });
+
+                // Log out when the window is closed
+                window.addEventListener('beforeunload', () => {
+                    localStorage.removeItem('sessionExpiresAt'); // Clear session
+                    navigator.sendBeacon('/api/logout'); // Ensure backend knows about logout
+                });
+
+                // Load blogs when the page loads
+                loadBlogs();
+            } else {
+                window.location.href = '/login.html'; // Redirect to login if not logged in
+            }
+        });
+
+        // Function to store session expiration (used on login page)
+        function loginAdmin(sessionDuration) {
+            const sessionExpiresAt = Date.now() + sessionDuration;
+            localStorage.setItem('sessionExpiresAt', sessionExpiresAt.toString());
+        }
+
+        
+        // Add News Item Section
+        const newsItemContainer = document.getElementById("rightSectionContent");
+        const addNewsItemButton = document.getElementById("addNewsItem");
+
+        addNewsItemButton.addEventListener("click", () => {
+            const newsItemCount = newsItemContainer.childElementCount;
+
+            const newsItem = document.createElement("div");
+            newsItem.className = "news-item-container";
+
+            newsItem.innerHTML = `
+        <label>News Title:</label>
+        <input type="text" name="rightSectionContent[${newsItemCount}][title]" placeholder="Enter news title" required>
+        
+        <label>External Link (href):</label>
+        <input type="url" name="rightSectionContent[${newsItemCount}][href]" placeholder="Enter external link" required>
+        
+        <label>Description:</label>
+        <textarea name="rightSectionContent[${newsItemCount}][description]" placeholder="Enter news description (optional)" rows="3"></textarea>
+        
+        <button type="button" class="delete-news-item" style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; margin-top: 5px; border-radius: 5px; cursor: pointer;">Delete</button>
+    `;
+
+            // Attach event listener for the delete button
+            const deleteButton = newsItem.querySelector(".delete-news-item");
+            deleteButton.addEventListener("click", () => {
+                newsItem.remove(); // Remove the news item from the DOM
+            });
+
+            newsItemContainer.appendChild(newsItem);
+        });
+
+        // Select DOM elements
+        const blogsList = document.getElementById("blogsList");
+        const editModal = document.getElementById("editModal");
+        const overlay = document.getElementById("overlay");
+        const editForm = document.getElementById("editForm");
+        const additionalContentItems = document.getElementById("additionalContentItems");
+        const addContentItemButton = document.getElementById("addContentItem");
+
+        const additionalContent = document.getElementById("additionalContent");
+        const addBlogTitleButton = document.getElementById("addBlogTitleButton");
+        const addHeadingButton = document.getElementById("addHeading");
+        const addParagraphButton = document.getElementById("addParagraph");
+        const addImageButton = document.getElementById("addImage");
+
+        let sectionCount = 0;
+
+        // Event listeners for adding sections
+        addBlogTitleButton.addEventListener("click", () => createSection("Blog Title"));
+        addHeadingButton.addEventListener("click", () => createSection("heading"));
+        addParagraphButton.addEventListener("click", () => createSection("paragraph"));
+        addImageButton.addEventListener("click", () => createSection("image"));
+
+        // Function to create a new section (heading, paragraph, or image)
+        function createSection(type) {
+            sectionCount++;
+            const section = document.createElement("div");
+            section.className = "section-container";
+            section.dataset.type = type;
+
+            if (type === "heading") {
+                section.innerHTML = `
+            <label>Heading:</label>
+            <input type="text" name="additionalContent[${sectionCount}][type]" value="heading" hidden>
+            <input type="text" name="additionalContent[${sectionCount}][content]" placeholder="Enter heading" required>
+            <button type="button" class="delete-section" style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; margin-top: 5px; border-radius: 5px; cursor: pointer;">Delete</button>
+        `;
+            } else if (type === "paragraph") {
+                section.innerHTML = `
+            <label>Paragraph:</label>
+            <input type="text" name="additionalContent[${sectionCount}][type]" value="paragraph" hidden>
+            <textarea name="additionalContent[${sectionCount}][content]" placeholder="Enter paragraph" rows="3" required></textarea>
+            <button type="button" class="delete-section" style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; margin-top: 5px; border-radius: 5px; cursor: pointer;">Delete</button>
+        `;
+            } else if (type === "image") {
+                section.innerHTML = `
+            <label>Image:</label>
+            <input type="text" name="additionalContent[${sectionCount}][type]" value="image" hidden>
+            <input type="file" name="additionalContent[${sectionCount}][file]" accept="image/*" required>
+            <button type="button" class="delete-section" style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; margin-top: 5px; border-radius: 5px; cursor: pointer;">Delete</button>
+        `;
+            } else if (type === "Blog Title") {
+                section.innerHTML = `
+            <label>Blog Title:</label>
+            <input type="text" name="additionalContent[${sectionCount}][type]" value="BlogTitle" hidden>
+            <input type="text" name="additionalContent[${sectionCount}][content]" placeholder="Enter Blog Title" required>
+            <button type="button" class="delete-section" style="background-color: #dc3545; color: white; border: none; padding: 5px 10px; margin-top: 5px; border-radius: 5px; cursor: pointer;">Delete</button>
+        `;
+            }
+
+            additionalContent.appendChild(section);
+
+            // Add event listener to delete button
+            const deleteButton = section.querySelector(".delete-section");
+            deleteButton.addEventListener("click", () => section.remove());
+        }
+
+        // Function to load blogs from the server
+        async function loadBlogs() {
+            try {
+                const response = await fetch('/api/blogs');
+                const blogs = await response.json();
+
+                blogsList.innerHTML = ""; // Clear current list
+
+                blogs.forEach(blog => {
+                    const blogItem = createBlogItem(blog);
+                    blogsList.prepend(blogItem); // Add new blogs to the top
+                });
+            } catch (err) {
+                console.error("Error loading blogs:", err);
+                blogsList.innerHTML = "<p>Failed to load blogs. Please try again later.</p>";
+            }
+        }
+
+        // Function to create a blog item
+        function createBlogItem(blog) {
+            const blogItem = document.createElement("div");
+            blogItem.className = "blog-item";
+
+            blogItem.innerHTML = `
+        <h3>${blog.title}</h3>
+        <img src="${blog.image}" alt="${blog.title}">
+        <p>${blog.content}</p>
+        <p><strong>Date:</strong> ${blog.date}</p>
+        <button class="edit" data-id="${blog.id}">Edit</button>
+        <button class="delete" data-id="${blog.id}">Delete</button>
+    `;
+
+            // Edit Button Handler
+            blogItem.querySelector(".edit").addEventListener("click", () => openEditModal(blog));
+
+            // Delete Button Handler
+            blogItem.querySelector(".delete").addEventListener("click", async () => {
+                if (confirm("Are you sure you want to delete this blog?")) {
+                    await deleteBlog(blog.id);
+                }
+            });
+
+            return blogItem;
+        }
+
+        // Function to delete a blog
+        async function deleteBlog(blogId) {
+            try {
+                const response = await fetch(`/api/blogs/${blogId}`, { method: "DELETE" });
+
+                if (response.ok) {
+                    alert("Blog deleted successfully!");
+                    loadBlogs(); // Reload blogs after deletion
+                } else {
+                    const error = await response.json();
+                    alert(`Error: ${error.error}`);
+                }
+            } catch (err) {
+                console.error("Error deleting blog:", err);
+                alert("Failed to delete the blog. Please try again.");
+            }
+        }
+
+        // Open Edit Modal with existing data
+        function openEditModal(blog) {
+            document.getElementById("editId").value = blog.id;
+            document.getElementById("editTitle").value = blog.title;
+            document.getElementById("editContent").value = blog.content;
+
+            // Clear and load additional content
+            additionalContentItems.innerHTML = "";
+            blog.additionalContent.forEach((item, index) => {
+                const contentItem = document.createElement("div");
+                contentItem.classList.add("content-item");
+                contentItem.dataset.index = index;
+
+                if (item.type === "heading") {
+                    contentItem.innerHTML = `
+                <label>Heading:</label>
+                <input type="text" name="additionalContent[${index}][content]" value="${item.content}" required>
+                <input type="hidden" name="additionalContent[${index}][type]" value="heading">
+            `;
+                } else if (item.type === "paragraph") {
+                    contentItem.innerHTML = `
+                <label>Paragraph:</label>
+                <textarea name="additionalContent[${index}][content]" rows="3" required>${item.content}</textarea>
+                <input type="hidden" name="additionalContent[${index}][type]" value="paragraph">
+            `;
+                } else if (item.type === "image") {
+                    contentItem.innerHTML = `
+                <label>Image:</label>
+                <input type="file" name="additionalContent[${index}][image]" accept="image/*">
+                <input type="hidden" name="additionalContent[${index}][type]" value="image">
+                <span>Current Image: ${item.content}</span>
+            `;
+                }
+
+                // Add delete button for the item
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.textContent = "Remove";
+                deleteButton.addEventListener("click", () => contentItem.remove());
+                contentItem.appendChild(deleteButton);
+
+                additionalContentItems.appendChild(contentItem);
+            });
+
+            editModal.style.display = "block";
+            overlay.style.display = "block";
+        }
+
+        // Add new content item
+        addContentItemButton.addEventListener("click", () => {
+            const index = additionalContentItems.childElementCount;
+            const newContentItem = document.createElement("div");
+            newContentItem.classList.add("content-item");
+
+            newContentItem.innerHTML = `
+        <label>Type:</label>
+        <select name="additionalContent[${index}][type]" required>
+            <option value="heading">Heading</option>
+            <option value="paragraph">Paragraph</option>
+            <option value="image">Image</option>
+        </select>
+        <input type="text" name="additionalContent[${index}][content]" placeholder="Enter content" required>
+    `;
+
+            // Add delete button for the item
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.textContent = "Remove";
+            deleteButton.addEventListener("click", () => newContentItem.remove());
+            newContentItem.appendChild(deleteButton);
+
+            additionalContentItems.appendChild(newContentItem);
+        });
+
+        // Close Modal
+        function closeEditModal() {
+            editModal.style.display = "none";
+            overlay.style.display = "none";
+        }
+
+        // Submit the edit form
+        editForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(editForm);
+
+            try {
+                const response = await fetch(`/api/blogs/${formData.get("id")}`, {
+                    method: "PUT",
+                    body: formData,
+                });
+
+                if (response.ok) {
+                    alert("Blog updated successfully!");
+                    closeEditModal();
+                    loadBlogs();
+                } else {
+                    const error = await response.json();
+                    alert(`Error: ${error.error}`);
+                }
+            } catch (err) {
+                console.error("Error updating blog:", err);
+                alert("Failed to update the blog. Please try again.");
+            }
+        });
+
+        // Submit the blog form
+        document.getElementById("blogForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+
+            try {
+                const response = await fetch("/api/blogs", {
+                    method: "POST",
+                    body: formData,
+                });
+
+                if (response.ok) {
+                    alert("Blog added successfully!");
+
+                    e.target.reset(); // Reset the form
+
+                    loadBlogs(); // Reload the list of blogs
+                } else {
+                    const error = await response.json();
+                    alert(`Error: ${error.error}`);
+                }
+            } catch (err) {
+                console.error("Error adding blog:", err);
+                alert("Failed to add the blog. Please try again.");
+            }
+        });
+
+        // Close modal on cancel button click
+        document.getElementById("closeEditModal").addEventListener("click", closeEditModal);
+
+    </script>
+
+
+</body>
+
+</html>

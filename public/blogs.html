@@ -119,18 +119,17 @@
     <!-- Breadcrumbs will be dynamically populated -->
 </nav>
 
-    <div class="blogs-section">
-        <h1>Blogs</h1>
-        <div class="blogs-container">
-            <!-- Blogs will be dynamically loaded here -->
-        </div>
-
-        <!-- Pagination -->
-        <div class="pagination">
-            <button class="page-link active">1</button>
-            <!-- <button class="page-link">2</button> -->
-        </div>
-    </div>
+<div class="blogs-section">
+  <h1>Latest Blogs</h1>
+  <div class="blogs-container" id="blogs">
+      <!-- Blogs will be dynamically loaded here -->
+  </div>
+  <!-- Pagination Controls -->
+  <div class="pagination" id="pagination">
+      <!-- Pagination buttons will be dynamically loaded here -->
+  </div>
+  <a class="back-link" href="/adminportal.html">Go to Admin Portal</a>
+</div>
 
  <!-- Footer Section -->
  <footer class="footer">
@@ -186,6 +185,95 @@
     </div>
   </footer>
 
+
+
+  <script>
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const blogsContainer = document.getElementById('blogs');
+        const paginationContainer = document.getElementById('pagination');
+        const blogsPerPage = 15;
+        let currentPage = 1;
+        let blogs = [];
+    
+        try {
+            const response = await fetch('/api/blogs');
+            blogs = await response.json();
+    
+            if (blogs.length === 0) {
+                blogsContainer.innerHTML = '<p>No blogs available. Please add some blogs from the admin portal.</p>';
+                return;
+            }
+    
+            // Ensure blogs are sorted by date (newest first)
+            blogs.sort((a, b) => new Date(b.date) - new Date(a.date));
+    
+            const totalPages = Math.ceil(blogs.length / blogsPerPage);
+            loadBlogs(currentPage);
+    
+            // Function to load blogs for the current page
+            function loadBlogs(page) {
+                const start = (page - 1) * blogsPerPage;
+                const end = page * blogsPerPage;
+    
+                // Clear existing blogs
+                blogsContainer.innerHTML = '';
+    
+                // Display blogs for the current page
+                const currentBlogs = blogs.slice(start, end);
+                currentBlogs.forEach(blog => {
+                    const blogElement = document.createElement('a');
+                    blogElement.className = 'blog-card';
+                    blogElement.href = `/blog/${blog.id}`;
+    
+                    blogElement.innerHTML = `
+                        <img src="${blog.image}" alt="${blog.title}">
+                        <h2>${blog.title}</h2>
+                        <p>${blog.content.slice(0, 100)}...</p>
+                        <p><strong>Date:</strong> ${blog.date}</p>
+                    `;
+    
+                    blogsContainer.appendChild(blogElement); // Add blogs in order (latest first)
+                });
+    
+                // Update pagination
+                updatePagination(page, totalPages);
+            }
+    
+            // Function to update pagination controls
+            function updatePagination(page, totalPages) {
+                paginationContainer.innerHTML = '';
+    
+                const prevButton = document.createElement('button');
+                prevButton.className = 'page-link';
+                prevButton.textContent = 'Previous';
+                prevButton.disabled = page === 1;
+                prevButton.addEventListener('click', () => loadBlogs(page - 1));
+                paginationContainer.appendChild(prevButton);
+    
+                for (let i = 1; i <= totalPages; i++) {
+                    const pageButton = document.createElement('button');
+                    pageButton.className = 'page-link' + (i === page ? ' active' : '');
+                    pageButton.textContent = i;
+                    pageButton.addEventListener('click', () => loadBlogs(i));
+                    paginationContainer.appendChild(pageButton);
+                }
+    
+                const nextButton = document.createElement('button');
+                nextButton.className = 'page-link';
+                nextButton.textContent = 'Next';
+                nextButton.disabled = page === totalPages;
+                nextButton.addEventListener('click', () => loadBlogs(page + 1));
+                paginationContainer.appendChild(nextButton);
+            }
+    
+        } catch (error) {
+            blogsContainer.innerHTML = '<p>Failed to load blogs. Please try again later.</p>';
+        }
+    });
+    
+    
+        </script>
 
     <!-- Firebase SDK as modules -->
     <script type="module" src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js"></script>

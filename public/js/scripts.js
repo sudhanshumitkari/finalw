@@ -8,7 +8,7 @@ const firebaseConfig = {
     messagingSenderId: "811521787553",
     appId: "1:811521787553:web:d88f90c2bb9fcc58b452e0",
     measurementId: "G-Z5T40Q7PV8"
-  };
+};
 
 // Import the necessary Firebase modules
 import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js";
