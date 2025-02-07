@@ -264,16 +264,17 @@ app.get('/blog/:id', (req, res) => {
 });
 
 
+// Serve individual blog pages
 app.get('/blog/:id', (req, res) => {
     const { id } = req.params;
     const blog = blogs.find(b => b.id === id);
 
     if (!blog) {
-        return res.status(404).send('<h1>Blog Not Found</h1>');
+        return res.status(404).send('Blog not found');
     }
 
     // Generate HTML for additional content
-    const additionalContentHtml = (blog.additionalContent || []).map(item => {
+    const additionalContentHtml = blog.additionalContent.map(item => {
         if (item.type === 'heading') {
             return `<h3>${item.content}</h3>`;
         } else if (item.type === 'paragraph') {
@@ -281,7 +282,6 @@ app.get('/blog/:id', (req, res) => {
         } else if (item.type === 'image') {
             return `<img src="${item.content}" alt="Additional Image" style="max-width: 100%; height: auto;">`;
         }
-        return "";
     }).join('');
 
     // Generate HTML for right section (news-item content)
@@ -292,7 +292,6 @@ app.get('/blog/:id', (req, res) => {
             ${item.description ? `<p>${item.description}</p>` : ""}
         </div>
     `).join('');
-
 
     res.send(`
         
