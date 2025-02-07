@@ -112,43 +112,53 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 
 
-let activeSessions = {}; // Store sessions with their expiration time
-const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour in milliseconds
+let activeSessions = {}; // Store sessions with expiration time
+const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour
 
-// Login Endpoint
+const credentialsFilePath = path.join(__dirname, 'admin-credentials.json');
+
+// 🔹 Login Endpoint
 app.post('/api/login', (req, res) => {
     const { email, password } = req.body;
 
     try {
-        // Load admin credentials from JSON file
-        const credentials = JSON.parse(fs.readFileSync('./admin-credentials.json', 'utf-8'));
+        // 🛑 Check if credentials file exists before reading
+        if (!fs.existsSync(credentialsFilePath)) {
+            console.error('❌ Error: admin-credentials.json file is missing.');
+            return res.status(500).json({ message: 'Server misconfiguration: credentials file missing.', success: false });
+        }
 
-        // Check if the provided email and password match any stored credentials
-        const isValidUser = credentials.some(
-            (user) => user.email === email && user.password === password
-        );
+        // ✅ Read credentials safely
+        let credentials;
+        try {
+            credentials = JSON.parse(fs.readFileSync(credentialsFilePath, 'utf-8'));
+        } catch (err) {
+            console.error('❌ Error parsing admin-credentials.json:', err);
+            return res.status(500).json({ message: 'Server error: Unable to read credentials.', success: false });
+        }
 
-        if (isValidUser) {
-            // Create a session with expiration time
-            const sessionId = Math.random().toString(36).substring(2); // Simple session ID
-            const expiresAt = Date.now() + SESSION_TIMEOUT;
-            activeSessions[sessionId] = { email, expiresAt };
-
-            return res.status(200).json({
-                message: 'Login successful',
-                success: true,
-                sessionId,
-            });
-        } else {
+        // 🔹 Validate User
+        const isValidUser = credentials.some(user => user.email === email && user.password === password);
+        if (!isValidUser) {
             return res.status(401).json({ message: 'Invalid credentials', success: false });
         }
+
+        // ✅ Create a session
+        const sessionId = Math.random().toString(36).substring(2);
+        activeSessions[sessionId] = { email, expiresAt: Date.now() + SESSION_TIMEOUT };
+
+        res.status(200).json({
+            message: 'Login successful',
+            success: true,
+            sessionId
+        });
     } catch (error) {
-        console.error('Error reading credentials file:', error);
-        return res.status(500).json({ message: 'Internal server error', success: false });
+        console.error('🔥 Unexpected error in /api/login:', error);
+        res.status(500).json({ message: 'Internal server error', success: false });
     }
 });
 
-// Middleware to check session validity
+// 🔹 Middleware to check session validity
 function authenticate(req, res, next) {
     const sessionId = req.headers['x-session-id'];
 
@@ -158,25 +168,21 @@ function authenticate(req, res, next) {
 
     const session = activeSessions[sessionId];
 
-    // Check if the session has expired
     if (Date.now() > session.expiresAt) {
         delete activeSessions[sessionId];
         return res.status(401).json({ message: 'Session expired. Please log in again.' });
     }
 
-    // Extend session expiration time
-    session.expiresAt = Date.now() + SESSION_TIMEOUT;
+    session.expiresAt = Date.now() + SESSION_TIMEOUT; // Extend session
     next();
 }
 
-// Logout Endpoint
+// 🔹 Logout Endpoint
 app.post('/api/logout', (req, res) => {
     const sessionId = req.headers['x-session-id'];
-
     if (sessionId && activeSessions[sessionId]) {
         delete activeSessions[sessionId];
     }
-
     res.status(200).json({ message: 'Logged out successfully', success: true });
 });
 
