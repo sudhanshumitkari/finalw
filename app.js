@@ -5,6 +5,8 @@ const fs = require('fs');
 const multer = require('multer');
 const bodyParser = require('body-parser');
 const cors = require('cors');
+const bcrypt = require('bcrypt');
+const { v4: uuidv4 } = require('uuid'); // Secure session IDs
 
 const app = express();
 
@@ -101,30 +103,38 @@ app.get('/sitemap.xml', (req, res) => {
 
 
  
-// Middleware for parsing JSON and form data
+// Middleware
 app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(express.urlencoded({ extended: true }));
 app.use(cors());
-
-// Middleware for serving static files
-app.use(express.static(path.join(__dirname, 'public')));
-
-
-
 
 // Multer setup for file uploads
 const upload = multer({ dest: path.join(__dirname, 'uploads/') });
 
 // Session Management
-let activeSessions = {};
 const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour
+let activeSessions = {};
 
+// Paths
 const credentialsFilePath = path.join(__dirname, 'admin-credentials.json');
+const blogsFilePath = path.join(__dirname, 'blogs.json');
+
+// Load credentials securely
+function loadCredentials() {
+    if (!fs.existsSync(credentialsFilePath)) {
+        console.error('Error: Credentials file missing.');
+        return [];
+    }
+    try {
+        return JSON.parse(fs.readFileSync(credentialsFilePath, 'utf-8'));
+    } catch (err) {
+        console.error('Error reading credentials:', err);
+        return [];
+    }
+}
 
 // Load existing blogs
-const blogsFilePath = path.join(__dirname, 'blogs.json');
 let blogs = fs.existsSync(blogsFilePath) ? JSON.parse(fs.readFileSync(blogsFilePath, 'utf8')) : [];
 
 // Function to save blogs to file
@@ -132,27 +142,24 @@ function saveBlogsToFile() {
     fs.writeFileSync(blogsFilePath, JSON.stringify(blogs, null, 2));
 }
 
-// 🔹 Login Endpoint
+// 🔹 Login Endpoint (Secure)
 app.post('/api/login', (req, res) => {
     const { email, password } = req.body;
+    const credentials = loadCredentials();
 
-    if (!fs.existsSync(credentialsFilePath)) {
-        return res.status(500).json({ message: 'Server misconfiguration: credentials file missing.', success: false });
-    }
-
-    let credentials;
-    try {
-        credentials = JSON.parse(fs.readFileSync(credentialsFilePath, 'utf-8'));
-    } catch (err) {
-        return res.status(500).json({ message: 'Server error: Unable to read credentials.', success: false });
-    }
-
-    const isValidUser = credentials.some(user => user.email === email && user.password === password);
-    if (!isValidUser) {
+    const user = credentials.find(user => user.email === email);
+    if (!user) {
         return res.status(401).json({ message: 'Invalid credentials', success: false });
     }
 
-    const sessionId = Math.random().toString(36).substring(2);
+    // Compare hashed password
+    const isPasswordValid = bcrypt.compareSync(password, user.password);
+    if (!isPasswordValid) {
+        return res.status(401).json({ message: 'Invalid credentials', success: false });
+    }
+
+    // Generate secure session ID
+    const sessionId = uuidv4();
     activeSessions[sessionId] = { email, expiresAt: Date.now() + SESSION_TIMEOUT };
 
     res.status(200).json({ message: 'Login successful', success: true, sessionId });
@@ -161,7 +168,7 @@ app.post('/api/login', (req, res) => {
 // 🔹 Logout Endpoint
 app.post('/api/logout', (req, res) => {
     const sessionId = req.headers['x-session-id'];
-    if (sessionId && activeSessions[sessionId]) {
+    if (sessionId) {
         delete activeSessions[sessionId];
     }
     res.status(200).json({ message: 'Logged out successfully', success: true });
@@ -184,7 +191,7 @@ function authenticate(req, res, next) {
     next();
 }
 
-// 🔹 Serve the Admin Portal
+// 🔹 Serve Admin Portal (Protected)
 app.get('/adminportal.html', authenticate, (req, res) => {
     res.sendFile(path.join(__dirname, 'public/adminportal.html'));
 });
@@ -197,7 +204,7 @@ app.get('/api/blogs/', (req, res) => {
 
 // 🔹 Get a Single Blog
 app.get('/api/blogs/:id', (req, res) => {
-    const blog = blogs.find(b => b.id === req.params.id);
+    const blog = blogs.find(b => b.id === req.params.id.toString());
     if (!blog) return res.status(404).json({ error: 'Blog not found' });
     res.json(blog);
 });
@@ -212,36 +219,13 @@ app.post('/api/blogs', upload.any(), (req, res) => {
             return res.status(400).json({ error: 'Title, content, and main image are required.' });
         }
 
-        const additionalContent = [];
-        if (req.body.additionalContent) {
-            Object.keys(req.body.additionalContent).forEach(key => {
-                const section = req.body.additionalContent[key];
-                if (section.type === 'image') {
-                    const file = req.files.find(f => f.fieldname === `additionalContent[${key}][file]`);
-                    if (file) {
-                        additionalContent.push({ type: 'image', content: `/uploads/${file.filename}` });
-                    }
-                } else {
-                    additionalContent.push({ type: section.type, content: section.content || '' });
-                }
-            });
-        }
-
-        const rightSection = [];
-        if (rightSectionContent) {
-            Object.keys(rightSectionContent).forEach(key => {
-                const newsItem = rightSectionContent[key];
-                rightSection.push({ title: newsItem.title || '', href: newsItem.href || '', description: newsItem.description || '', timestamp: new Date().toLocaleString() });
-            });
-        }
-
         const newBlog = {
             id: Date.now().toString(),
             title,
             content,
             image: `/uploads/${mainImageFile.filename}`,
-            additionalContent,
-            rightSectionContent: rightSection,
+            additionalContent: [],
+            rightSectionContent: rightSectionContent ? JSON.parse(rightSectionContent) : [],
             date: new Date().toLocaleString(),
         };
 
@@ -253,34 +237,9 @@ app.post('/api/blogs', upload.any(), (req, res) => {
     }
 });
 
-// 🔹 Edit a Blog
-app.put('/api/blogs/:id', upload.any(), (req, res) => {
-    try {
-        const blogIndex = blogs.findIndex(blog => blog.id === req.params.id);
-        if (blogIndex === -1) return res.status(404).json({ error: 'Blog not found.' });
-
-        const blog = blogs[blogIndex];
-        const mainImageFile = req.files.find(file => file.fieldname === 'image');
-
-        if (req.body.title) blog.title = req.body.title;
-        if (req.body.content) blog.content = req.body.content;
-
-        if (mainImageFile) {
-            const oldImagePath = path.join(__dirname, blog.image);
-            if (fs.existsSync(oldImagePath)) fs.unlinkSync(oldImagePath);
-            blog.image = `/uploads/${mainImageFile.filename}`;
-        }
-
-        saveBlogsToFile();
-        res.status(200).json({ message: 'Blog updated successfully!', blog });
-    } catch (err) {
-        res.status(500).json({ error: 'Error updating the blog.' });
-    }
-});
-
 // 🔹 Delete a Blog
 app.delete('/api/blogs/:id', (req, res) => {
-    const blogIndex = blogs.findIndex(blog => blog.id === req.params.id);
+    const blogIndex = blogs.findIndex(blog => blog.id === req.params.id.toString());
     if (blogIndex === -1) return res.status(404).json({ error: 'Blog not found.' });
 
     const blog = blogs[blogIndex];
@@ -296,18 +255,25 @@ app.delete('/api/blogs/:id', (req, res) => {
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// 🔹 Serve Individual Blog Pages (Fixed)
+app.get('/blog/:id', (req, res) => {
+    const blog = blogs.find(b => b.id === req.params.id.toString());
+    if (!blog) return res.status(404).json({ error: 'Blog not found' });
 
-// Serve individual blog pages
+    res.json(blog);
+});
+
+
 app.get('/blog/:id', (req, res) => {
     const { id } = req.params;
     const blog = blogs.find(b => b.id === id);
 
     if (!blog) {
-        return res.status(404).send('Blog not found');
+        return res.status(404).send('<h1>Blog Not Found</h1>');
     }
 
     // Generate HTML for additional content
-    const additionalContentHtml = blog.additionalContent.map(item => {
+    const additionalContentHtml = (blog.additionalContent || []).map(item => {
         if (item.type === 'heading') {
             return `<h3>${item.content}</h3>`;
         } else if (item.type === 'paragraph') {
@@ -315,6 +281,7 @@ app.get('/blog/:id', (req, res) => {
         } else if (item.type === 'image') {
             return `<img src="${item.content}" alt="Additional Image" style="max-width: 100%; height: auto;">`;
         }
+        return "";
     }).join('');
 
     // Generate HTML for right section (news-item content)
@@ -325,6 +292,7 @@ app.get('/blog/:id', (req, res) => {
             ${item.description ? `<p>${item.description}</p>` : ""}
         </div>
     `).join('');
+
 
     res.send(`
         
