@@ -15,6 +15,29 @@
     <link rel="stylesheet" href="/css/responsive.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://profit11.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "blogs",
+              "item": "https://profit11.in/blogs/"
+            },
+          ]
+        }
+    
+      </script>
+
 </head>
 
 <body>
@@ -30,147 +53,235 @@
     <header>
         <div class="container">
             <div class="logo">
-                <img src="/images/profitlogo.png" alt="Logo">
+              <img src="/images/profitlogo.png" alt="Logo">
             </div>
             <nav>
                 <ul class="nav-links">
+                    <!-- Responsive logo -->
                     <li class="responsive-logo">
-                        <img src="/images/profitlogo.png" alt="Logo">
+                      <img src="/images/profitlogo.png" alt="Logo">
                     </li>
-                    <li><a href="/home" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="/how-to-play" class="nav-link"><i class="fas fa-gamepad"></i> How to Join</a></li>
-                    <li><a href="/winners" class="nav-link"><i class="fas fa-trophy"></i> Winners</a></li>
-                    <li><a href="/about" class="nav-link"><i class="fas fa-users"></i> About Us</a></li>
-                    <li><a href="/blogs" class="nav-link"><i class="fas fa-pencil-alt"></i> Blogs</a></li>
-                    <li><a href="/contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+                    <!-- Navigation links -->
+                    <li>
+                        <a href="/home" class="nav-link">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="/how-to-play" class="nav-link">
+                            <i class="fas fa-gamepad"></i> How to Join
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="/winners" class="nav-link">
+                            <i class="fas fa-trophy"></i> Winners
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="/about" class="nav-link">
+                            <i class="fas fa-users"></i> About Us
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="/blogs" class="nav-link">
+                            <i class="fas fa-pencil-alt"></i> Blogs
+                        </a>
+                        <hr class="nav-divider">
+                    </li>
+                    <li>
+                        <a href="/contact" class="nav-link">
+                            <i class="fas fa-envelope"></i> Contact
+                        </a>
+                    </li>
+                    <!-- Social media icons -->
+                    <li class="social-icons-nav">
+                        <a href="https://www.instagram.com/profit11.in?igsh=MW9xNTJqOXhlenN1dQ==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/profit11_ind?t=0J3JzgjtQPnr5zn_CmKM_w&s=08" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    </li>
                 </ul>
             </nav>
+            <!-- Hamburger menu -->
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </div>
     </header>
 
-    <!-- Breadcrumb -->
-    <nav class="breadcrumb-container" aria-label="Breadcrumb"></nav>
+  <!-- Breadcrumb Section -->
+<nav class="breadcrumb-container" aria-label="Breadcrumb">
+    <!-- Breadcrumbs will be dynamically populated -->
+</nav>
 
-    <div class="blogs-section">
-        <h1>Latest Blogs</h1>
-        <div class="blogs-container" id="blogs">
-            <!-- Blogs will be dynamically loaded here -->
+<div class="blogs-section">
+  <h1>Latest Blogs</h1>
+  <div class="blogs-container" id="blogs">
+      <!-- Blogs will be dynamically loaded here -->
+  </div>
+  <!-- Pagination Controls -->
+  <div class="pagination" id="pagination">
+      <!-- Pagination buttons will be dynamically loaded here -->
+  </div>
+  <a class="back-link" href="/adminportal.html">Go to Admin Portal</a>
+</div>
+
+ <!-- Footer Section -->
+ <footer class="footer">
+    <div class="container2">
+      <div class="footer-section">
+        <div class="logo-container">
+          <img src="/images/profitlogo.png" alt="Company Logo" class="logo">
         </div>
-        <div class="pagination" id="pagination">
-            <!-- Pagination buttons will be dynamically loaded here -->
+        <p>EUREKA INNOVATION AND INCUBATION CENTRE,<br> GHRCEM, Wagholi, Pune,<br>Pune, Maharashtra, 412207
+        </p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="/SIP.html" class="lre"><i class="fas fa-calculator"></i> SIP Calculator</a></li>
+          <li><a href="/aboutcontest.html" class="lre"><i class="fas fa-book-open"></i> Webstories</a></li>
+          <li><a href="sitemap.html" class="lre"><i class="fas fa-sitemap"></i> Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Profit11</h3>
+        <ul>
+          <li><a href="/aboutus.html" class="lre"><i class="fas fa-info-circle"></i> About Us</a></li>
+          <li><a href="/privacypolicy.html" class="lre"><i class="fas fa-file-contract"></i> Privacy Policy</a></li>
+          <li><a href="/termsandcondition.html" class="lre"><i class="fas fa-shield-alt"></i>Terms and conditions</a></li>
+          <li><a href="/blogs.html" class="lre"><i class="fas fa-blog"></i> Blogs</a></li>
+          <li><a href="/contact.html" class="lre"><i class="fas fa-headset"></i> Help & Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/profit11.in?igsh=MW9xNTJqOXhlenN1dQ==" aria-label="Instagram"
+            class="social-icon l"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook" class="social-icon l"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://x.com/profit11_ind?t=0J3JzgjtQPnr5zn_CmKM_w&s=08" aria-label="Twitter"
+            class="social-icon l"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn" class="social-icon l"><i class="fab fa-linkedin-in"></i></a>
         </div>
-        <a class="back-link" href="/adminportal.html">Go to Admin Portal</a>
+      </div>
+
+      <div class="footer-section">
+        <h3>Contact</h3>
+        <p class="pre"><i class="fas fa-envelope"></i> Email: <br>profit11.in@gmail.com</p>
+        <p class="pre"><i class="fas fa-phone-alt"></i> Phone: <br>+91 9022052814</p>
+      </div>
     </div>
+    <div class="footer-bottom">
+      <p class="pre">&copy; 2025 CANDLESTROKE TECHNOLOGIES Pvt ltd. All rights reserved.</p>
+    </div>
+  </footer>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container2">
-            <div class="footer-section">
-                <div class="logo-container">
-                    <img src="/images/profitlogo.png" alt="Company Logo" class="logo">
-                </div>
-                <p>EUREKA INNOVATION AND INCUBATION CENTRE, GHRCEM, Wagholi, Pune, Maharashtra, 412207</p>
-            </div>
 
-            <div class="footer-section">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a href="/SIP.html"><i class="fas fa-calculator"></i> SIP Calculator</a></li>
-                    <li><a href="/aboutcontest.html"><i class="fas fa-book-open"></i> Webstories</a></li>
-                    <li><a href="/sitemap.html"><i class="fas fa-sitemap"></i> Sitemap</a></li>
-                </ul>
-            </div>
 
-            <div class="footer-section">
-                <h3>Profit11</h3>
-                <ul>
-                    <li><a href="/aboutus.html"><i class="fas fa-info-circle"></i> About Us</a></li>
-                    <li><a href="/privacypolicy.html"><i class="fas fa-file-contract"></i> Privacy Policy</a></li>
-                    <li><a href="/termsandcondition.html"><i class="fas fa-shield-alt"></i> Terms & Conditions</a></li>
-                    <li><a href="/blogs.html"><i class="fas fa-blog"></i> Blogs</a></li>
-                    <li><a href="/contact.html"><i class="fas fa-headset"></i> Help & Support</a></li>
-                </ul>
-            </div>
-        </div>
-    </footer>
+  <script>
 
-    <!-- JavaScript -->
-    <script>
-        document.addEventListener('DOMContentLoaded', async () => {
-            const blogsContainer = document.getElementById('blogs');
-            const paginationContainer = document.getElementById('pagination');
-            const blogsPerPage = 15;
-            let currentPage = 1;
-            let blogs = [];
-
-            try {
-                const response = await fetch('/api/blogs');
-                if (!response.ok) throw new Error('Failed to fetch blogs');
-                
-                blogs = await response.json();
-                if (!Array.isArray(blogs) || blogs.length === 0) {
-                    blogsContainer.innerHTML = '<p>No blogs available. Please add some blogs from the admin portal.</p>';
-                    return;
-                }
-
-                // Sort blogs by date (newest first)
-                blogs.sort((a, b) => new Date(b.date) - new Date(a.date));
-                loadBlogs(currentPage);
-
-            } catch (error) {
-                console.error('Error loading blogs:', error);
-                blogsContainer.innerHTML = '<p>Failed to load blogs. Please try again later.</p>';
+    document.addEventListener('DOMContentLoaded', async () => {
+        const blogsContainer = document.getElementById('blogs');
+        const paginationContainer = document.getElementById('pagination');
+        const blogsPerPage = 15;
+        let currentPage = 1;
+        let blogs = [];
+    
+        try {
+            const response = await fetch('/api/blogs');
+            blogs = await response.json();
+    
+            if (blogs.length === 0) {
+                blogsContainer.innerHTML = '<p>No blogs available. Please add some blogs from the admin portal.</p>';
+                return;
             }
-
+    
+            // Ensure blogs are sorted by date (newest first)
+            blogs.sort((a, b) => new Date(b.date) - new Date(a.date));
+    
+            const totalPages = Math.ceil(blogs.length / blogsPerPage);
+            loadBlogs(currentPage);
+    
+            // Function to load blogs for the current page
             function loadBlogs(page) {
                 const start = (page - 1) * blogsPerPage;
                 const end = page * blogsPerPage;
+    
+                // Clear existing blogs
                 blogsContainer.innerHTML = '';
-
-                blogs.slice(start, end).forEach(blog => {
+    
+                // Display blogs for the current page
+                const currentBlogs = blogs.slice(start, end);
+                currentBlogs.forEach(blog => {
                     const blogElement = document.createElement('a');
                     blogElement.className = 'blog-card';
                     blogElement.href = `/blog/${blog.id}`;
+    
                     blogElement.innerHTML = `
-                        <img src="${blog.image || '/images/default.png'}" alt="${blog.title}">
+                        <img src="${blog.image}" alt="${blog.title}">
                         <h2>${blog.title}</h2>
                         <p>${blog.content.slice(0, 100)}...</p>
                         <p><strong>Date:</strong> ${blog.date}</p>
                     `;
-                    blogsContainer.appendChild(blogElement);
+    
+                    blogsContainer.appendChild(blogElement); // Add blogs in order (latest first)
                 });
-
-                updatePagination(page);
+    
+                // Update pagination
+                updatePagination(page, totalPages);
             }
-
-            function updatePagination(page) {
+    
+            // Function to update pagination controls
+            function updatePagination(page, totalPages) {
                 paginationContainer.innerHTML = '';
-                const totalPages = Math.ceil(blogs.length / blogsPerPage);
-
-                if (totalPages > 1) {
-                    const prevButton = document.createElement('button');
-                    prevButton.textContent = 'Previous';
-                    prevButton.disabled = page === 1;
-                    prevButton.addEventListener('click', () => loadBlogs(page - 1));
-                    paginationContainer.appendChild(prevButton);
-
-                    for (let i = 1; i <= totalPages; i++) {
-                        const pageButton = document.createElement('button');
-                        pageButton.textContent = i;
-                        pageButton.className = page === i ? 'active' : '';
-                        pageButton.addEventListener('click', () => loadBlogs(i));
-                        paginationContainer.appendChild(pageButton);
-                    }
-
-                    const nextButton = document.createElement('button');
-                    nextButton.textContent = 'Next';
-                    nextButton.disabled = page === totalPages;
-                    nextButton.addEventListener('click', () => loadBlogs(page + 1));
-                    paginationContainer.appendChild(nextButton);
+    
+                const prevButton = document.createElement('button');
+                prevButton.className = 'page-link';
+                prevButton.textContent = 'Previous';
+                prevButton.disabled = page === 1;
+                prevButton.addEventListener('click', () => loadBlogs(page - 1));
+                paginationContainer.appendChild(prevButton);
+    
+                for (let i = 1; i <= totalPages; i++) {
+                    const pageButton = document.createElement('button');
+                    pageButton.className = 'page-link' + (i === page ? ' active' : '');
+                    pageButton.textContent = i;
+                    pageButton.addEventListener('click', () => loadBlogs(i));
+                    paginationContainer.appendChild(pageButton);
                 }
+    
+                const nextButton = document.createElement('button');
+                nextButton.className = 'page-link';
+                nextButton.textContent = 'Next';
+                nextButton.disabled = page === totalPages;
+                nextButton.addEventListener('click', () => loadBlogs(page + 1));
+                paginationContainer.appendChild(nextButton);
             }
-        });
-    </script>
+    
+        } catch (error) {
+            blogsContainer.innerHTML = '<p>Failed to load blogs. Please try again later.</p>';
+        }
+    });
+    
+    
+        </script>
 
+    <!-- Firebase SDK as modules -->
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js"></script>
+    <script type="module" src="https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore.js"></script>
+    <script src="https://cdn.botpress.cloud/webchat/v2.2/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2024/12/08/15/20241208151658-4G2WXZ9N.js"></script>
+    <script type="module" src="/js/scripts.js"></script>
+    <script src="/js/blogs.js"></script>
 </body>
+
 </html>
