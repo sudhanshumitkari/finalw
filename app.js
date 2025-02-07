@@ -107,6 +107,7 @@ app.get('/sitemap.xml', (req, res) => {
 app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 
 // Multer setup for file uploads
@@ -114,7 +115,7 @@ const upload = multer({ dest: path.join(__dirname, 'uploads/') });
 
 // Session Management
 const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour
-let activeSessions = {};
+let activeSessions = {}; // Stores active sessions in memory
 
 // Paths
 const credentialsFilePath = path.join(__dirname, 'admin-credentials.json');
@@ -204,7 +205,7 @@ app.get('/api/blogs/', (req, res) => {
 
 // 🔹 Get a Single Blog
 app.get('/api/blogs/:id', (req, res) => {
-    const blog = blogs.find(b => b.id === req.params.id.toString());
+    const blog = blogs.find(b => b.id === req.params.id);
     if (!blog) return res.status(404).json({ error: 'Blog not found' });
     res.json(blog);
 });
@@ -237,9 +238,34 @@ app.post('/api/blogs', upload.any(), (req, res) => {
     }
 });
 
+// 🔹 Edit a Blog
+app.put('/api/blogs/:id', upload.any(), (req, res) => {
+    try {
+        const blogIndex = blogs.findIndex(blog => blog.id === req.params.id);
+        if (blogIndex === -1) return res.status(404).json({ error: 'Blog not found.' });
+
+        const blog = blogs[blogIndex];
+        const mainImageFile = req.files.find(file => file.fieldname === 'image');
+
+        if (req.body.title) blog.title = req.body.title;
+        if (req.body.content) blog.content = req.body.content;
+
+        if (mainImageFile) {
+            const oldImagePath = path.join(__dirname, blog.image);
+            if (fs.existsSync(oldImagePath)) fs.unlinkSync(oldImagePath);
+            blog.image = `/uploads/${mainImageFile.filename}`;
+        }
+
+        saveBlogsToFile();
+        res.status(200).json({ message: 'Blog updated successfully!', blog });
+    } catch (err) {
+        res.status(500).json({ error: 'Error updating the blog.' });
+    }
+});
+
 // 🔹 Delete a Blog
 app.delete('/api/blogs/:id', (req, res) => {
-    const blogIndex = blogs.findIndex(blog => blog.id === req.params.id.toString());
+    const blogIndex = blogs.findIndex(blog => blog.id === req.params.id);
     if (blogIndex === -1) return res.status(404).json({ error: 'Blog not found.' });
 
     const blog = blogs[blogIndex];
@@ -255,12 +281,12 @@ app.delete('/api/blogs/:id', (req, res) => {
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// 🔹 Serve Individual Blog Pages (Fixed)
+// 🔹 Serve Individual Blog Pages
 app.get('/blog/:id', (req, res) => {
-    const blog = blogs.find(b => b.id === req.params.id.toString());
-    if (!blog) return res.status(404).json({ error: 'Blog not found' });
+    const blog = blogs.find(b => b.id === req.params.id);
+    if (!blog) return res.status(404).send('Blog not found');
 
-    res.json(blog);
+    res.sendFile(path.join(__dirname, 'public/blog.html'));
 });
 
 
