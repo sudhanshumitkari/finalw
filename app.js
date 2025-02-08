@@ -99,16 +99,16 @@ app.get('/sitemap.xml', (req, res) => {
 });
 
 
-// Middleware for parsing JSON and form data
+
+
 app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.urlencoded({ extended: true }));
 
-// Middleware for serving static files
 app.use(express.static(path.join(__dirname, 'public')));
 
-let activeSessions = {}; // Store sessions with their expiration time
+let activeSessions = {}; // Store sessions with expiration
 const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour in milliseconds
 
 // Function to read admin credentials safely
@@ -137,17 +137,14 @@ app.post('/api/login', (req, res) => {
     try {
         const credentials = getAdminCredentials();
 
-        // Check if credentials are available
         if (credentials.length === 0) {
             return res.status(500).json({ message: 'Server error: No credentials found', success: false });
         }
 
-        // Check if email and password match any stored credentials
         const isValidUser = credentials.some(user => user.email === email && user.password === password);
 
         if (isValidUser) {
-            // Create a session with expiration time
-            const sessionId = Math.random().toString(36).substring(2); // Simple session ID
+            const sessionId = Math.random().toString(36).substring(2);
             const expiresAt = Date.now() + SESSION_TIMEOUT;
             activeSessions[sessionId] = { email, expiresAt };
 
@@ -166,6 +163,9 @@ app.post('/api/login', (req, res) => {
 });
 
 // Middleware to check session validity
+
+
+
 function authenticate(req, res, next) {
     const sessionId = req.headers['x-session-id'];
 
@@ -175,16 +175,35 @@ function authenticate(req, res, next) {
 
     const session = activeSessions[sessionId];
 
-    // Check if session has expired
     if (Date.now() > session.expiresAt) {
         delete activeSessions[sessionId];
         return res.status(401).json({ message: 'Session expired. Please log in again.' });
     }
 
-    // Extend session expiration time
+    // Extend session expiration
     session.expiresAt = Date.now() + SESSION_TIMEOUT;
     next();
 }
+
+
+app.get('/api/auth', (req, res) => {
+    const sessionId = req.headers['x-session-id'];
+
+    if (!sessionId || !activeSessions[sessionId]) {
+        return res.json({ success: false });
+    }
+
+    const session = activeSessions[sessionId];
+
+    // Check if session has expired
+    if (Date.now() > session.expiresAt) {
+        delete activeSessions[sessionId]; // Remove expired session
+        return res.json({ success: false, message: "Session expired" });
+    }
+
+    res.json({ success: true });
+});
+
 
 // Logout Endpoint
 app.post('/api/logout', (req, res) => {
@@ -199,6 +218,9 @@ app.post('/api/logout', (req, res) => {
 
 // Serve the admin portal only for authenticated users
 app.get('/adminportal.html', authenticate, (req, res) => {
+    if (!req.headers['x-session-id']) {
+        return res.redirect('/login.html'); // Prevent infinite loops
+    }
     res.sendFile(path.join(__dirname, 'public/adminportal.html'));
 });
 

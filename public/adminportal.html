@@ -5,354 +5,352 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Portal</title>
-
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
-
-            // Redirect to login.html if not logged in
             if (!isLoggedIn) {
                 window.location.href = '/login.html';
             }
         });
     </script>
+</head>
 
-    <style>
-        /* General Styles */
-        body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #000000, #1a1a1a);
-            /* Deep black gradient */
-            color: #f1f1f1;
-            margin: 0;
-            padding: 0;
-            background-attachment: fixed;
-            /* Smooth scrolling effect */
-        }
+<style>
+    /* General Styles */
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #000000, #1a1a1a);
+        /* Deep black gradient */
+        color: #f1f1f1;
+        margin: 0;
+        padding: 0;
+        background-attachment: fixed;
+        /* Smooth scrolling effect */
+    }
 
-        .container {
-            width: 1200px;
-            margin: 0 auto;
-            padding: 30px;
-            box-sizing: border-box;
-            overflow: hidden;
-        }
-
-
-        /* Header Styles */
-        h1 {
-            text-align: center;
-            font-size: 36px;
-            color: #8201c2;
-            /* White for high contrast */
-            margin-bottom: 20px;
-        }
-
-        h2 {
-            font-size: 28px;
-            color: #8201c2;
-            margin-bottom: 20px;
-        }
-
-        h3 {
-            font-size: 22px;
-            color: #8201c2;
-            margin-bottom: 10px;
-        }
-
-        /* Links */
-        a.nav-link {
-            display: block;
-            text-align: center;
-            margin: 20px 0;
-            font-size: 1.2rem;
-            text-decoration: none;
-            color: #f1f1f1;
-            font-weight: bold;
-            transition: color 0.3s ease;
-        }
-
-        a.nav-link:hover {
-            color: #007acc;
-            /* Blue hover effect for links */
-            text-decoration: underline;
-        }
-
-        /* Glass Effect */
-        .glass {
-            background: rgba(255, 255, 255, 0.1);
-            /* Transparent white for glass effect */
-            backdrop-filter: blur(10px);
-            /* Adds the blur effect */
-            box-shadow: 0px 4px 15px rgba(255, 255, 255, 0.1);
-            /* Subtle white shadow */
-            border-radius: 15px;
-            padding: 20px;
-        }
-
-        /* Form Styles */
-        form {
-            background: rgba(0, 0, 0, 0.8);
-            /* Semi-transparent black background */
-            backdrop-filter: blur(10px);
-            /* Adds a blur effect */
-            box-shadow: 0px 4px 15px rgba(255, 255, 255, 0.1);
-            /* Subtle shadow */
-            border-radius: 10px;
-            /* Rounded corners */
-            border: 3px solid #00aaff;
-            /* Border color and thickness */
-            margin-bottom: 30px;
-            width: 100%;
-            box-sizing: border-box;
-            padding: 20px;
-        }
-
-        form label {
-            font-size: 1rem;
-            color: #f1f1f1;
-            margin-bottom: 5px;
-        }
-
-        form input,
-        form textarea {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #333;
-            border-radius: 5px;
-            background-color: #1a1a1a;
-            color: #f1f1f1;
-            box-sizing: border-box;
-        }
-
-        form input[type="file"] {
-            padding: 5px;
-        }
-
-        form button {
-            margin-bottom: 12px;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 5px;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
-        form button[type="submit"] {
-            margin-top: 12px;
-            background-color: #007acc;
-            /* Vibrant blue button */
-            color: #fff;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
-
-        form button[type="submit"]:hover {
-            background-color: #005f8a;
-            transform: translateY(-2px);
-        }
-
-        /* Blog List Styles */
-        #blogsList {
-            margin-top: 40px;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
-        .blog-item {
-            background: rgba(0, 0, 0, 0.8);
-            /* Max black background */
-            backdrop-filter: blur(10px);
-            padding: 15px;
-            border-radius: 10px;
-            box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
-            /* Subtle glow for depth */
-            width: 100%;
-            box-sizing: border-box;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .blog-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0px 6px 20px rgba(255, 255, 255, 0.2);
-            /* Glow intensifies */
-        }
-
-        .blog-item h3 {
-            color: #f1f1f1;
-            font-size: 20px;
-            margin-bottom: 10px;
-            text-overflow: ellipsis;
-            overflow: hidden;
-            white-space: nowrap;
-            font-weight: bold;
-        }
-
-        .blog-item img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin-top: 15px;
-        }
-
-        .blog-item p {
-            color: #f1f1f1;
-            font-size: 0.9rem;
-            margin-top: 10px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        /* Buttons */
-        .blog-item .button-container {
-            display: flex;
-            justify-content: space-evenly;
-            /* Centers buttons with even spacing */
-            gap: 10px;
-            /* Reduced horizontal gap between buttons */
-            margin-top: 15px;
-        }
-
-        .blog-item button {
-            padding: 10px 15px;
-            border: none;
-            border-radius: 5px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-            flex: 1;
-            /* Ensures equal button width */
-            max-width: 150px;
-            /* Optional: Limits the button width */
-        }
-
-        .blog-item button.edit {
-            background-color: #28a745;
-            /* Green for Edit button */
-            color: #fff;
-        }
-
-        .blog-item button.edit:hover {
-            background-color: #1e7e34;
-            transform: translateY(-2px);
-        }
-
-        .blog-item button.delete {
-            background-color: #dc3545;
-            /* Red for Delete button */
-            color: #fff;
-        }
-
-        .blog-item button.delete:hover {
-            background-color: #bd2130;
-            transform: translateY(-2px);
-        }
-
-        /* Prevent scrolling on the body when the overlay is active */
-        body.no-scroll {
-            overflow: hidden;
-        }
-
-        /* Make the edit form scrollable within the modal */
-        #editModal {
-            overflow-y: auto;
-            max-height: 90vh;
-            /* Limit modal height for better usability */
-        }
+    .container {
+        width: 1200px;
+        margin: 0 auto;
+        padding: 30px;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
 
 
-        /* Modal Styles */
-        #overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
-            /* Dark overlay */
-            z-index: 5;
-        }
+    /* Header Styles */
+    h1 {
+        text-align: center;
+        font-size: 36px;
+        color: #8201c2;
+        /* White for high contrast */
+        margin-bottom: 20px;
+    }
 
-        #editModal {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 10;
-            background: rgba(0, 0, 0, 0.9);
-            /* Dark modal */
-            backdrop-filter: blur(10px);
-            border: 2px solid #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0px 4px 15px rgba(255, 255, 255, 0.1);
-            width: 500px;
-            max-width: 100%;
-            box-sizing: border-box;
-        }
+    h2 {
+        font-size: 28px;
+        color: #8201c2;
+        margin-bottom: 20px;
+    }
 
-        #editModal h2 {
-            margin-top: 0;
-            font-size: 24px;
-            color: #ffffff;
-        }
+    h3 {
+        font-size: 22px;
+        color: #8201c2;
+        margin-bottom: 10px;
+    }
 
-        #editModal input,
-        #editModal textarea {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #333;
-            border-radius: 5px;
-            background-color: #1a1a1a;
-            color: #f1f1f1;
-            box-sizing: border-box;
-        }
+    /* Links */
+    a.nav-link {
+        display: block;
+        text-align: center;
+        margin: 20px 0;
+        font-size: 1.2rem;
+        text-decoration: none;
+        color: #f1f1f1;
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
 
-        #editModal button {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            font-size: 1rem;
-            cursor: pointer;
-        }
+    a.nav-link:hover {
+        color: #007acc;
+        /* Blue hover effect for links */
+        text-decoration: underline;
+    }
 
-        #editModal button[type="submit"] {
-            background-color: #007acc;
-            /* Blue submit button */
-            color: #fff;
-        }
+    /* Glass Effect */
+    .glass {
+        background: rgba(255, 255, 255, 0.1);
+        /* Transparent white for glass effect */
+        backdrop-filter: blur(10px);
+        /* Adds the blur effect */
+        box-shadow: 0px 4px 15px rgba(255, 255, 255, 0.1);
+        /* Subtle white shadow */
+        border-radius: 15px;
+        padding: 20px;
+    }
 
-        #editModal button[type="submit"]:hover {
-            background-color: #005f8a;
-        }
+    /* Form Styles */
+    form {
+        background: rgba(0, 0, 0, 0.8);
+        /* Semi-transparent black background */
+        backdrop-filter: blur(10px);
+        /* Adds a blur effect */
+        box-shadow: 0px 4px 15px rgba(255, 255, 255, 0.1);
+        /* Subtle shadow */
+        border-radius: 10px;
+        /* Rounded corners */
+        border: 3px solid #00aaff;
+        /* Border color and thickness */
+        margin-bottom: 30px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 20px;
+    }
 
-        #editModal button[type="button"] {
-            background-color: #333;
-            color: #fff;
-        }
+    form label {
+        font-size: 1rem;
+        color: #f1f1f1;
+        margin-bottom: 5px;
+    }
 
-        #editModal button[type="button"]:hover {
-            background-color: #444;
-        }
+    form input,
+    form textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #333;
+        border-radius: 5px;
+        background-color: #1a1a1a;
+        color: #f1f1f1;
+        box-sizing: border-box;
+    }
 
-        /* Stylish Divider Line */
-        .divider {
-            margin: 20px 0;
-            height: 4px;
-            /* Thickness of the divider */
-            background: linear-gradient(90deg, #007acc, #8201c2);
-            /* Gradient color */
-            border-radius: 2px;
-            /* Rounded edges for a modern look */
-            box-shadow: 0px 2px 5px rgba(255, 255, 255, 0.3);
-            /* Subtle glow effect */
-        }
-    </style>
+    form input[type="file"] {
+        padding: 5px;
+    }
+
+    form button {
+        margin-bottom: 12px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    form button[type="submit"] {
+        margin-top: 12px;
+        background-color: #007acc;
+        /* Vibrant blue button */
+        color: #fff;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    form button[type="submit"]:hover {
+        background-color: #005f8a;
+        transform: translateY(-2px);
+    }
+
+    /* Blog List Styles */
+    #blogsList {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .blog-item {
+        background: rgba(0, 0, 0, 0.8);
+        /* Max black background */
+        backdrop-filter: blur(10px);
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+        /* Subtle glow for depth */
+        width: 100%;
+        box-sizing: border-box;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blog-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 6px 20px rgba(255, 255, 255, 0.2);
+        /* Glow intensifies */
+    }
+
+    .blog-item h3 {
+        color: #f1f1f1;
+        font-size: 20px;
+        margin-bottom: 10px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+        font-weight: bold;
+    }
+
+    .blog-item img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin-top: 15px;
+    }
+
+    .blog-item p {
+        color: #f1f1f1;
+        font-size: 0.9rem;
+        margin-top: 10px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Buttons */
+    .blog-item .button-container {
+        display: flex;
+        justify-content: space-evenly;
+        /* Centers buttons with even spacing */
+        gap: 10px;
+        /* Reduced horizontal gap between buttons */
+        margin-top: 15px;
+    }
+
+    .blog-item button {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+        flex: 1;
+        /* Ensures equal button width */
+        max-width: 150px;
+        /* Optional: Limits the button width */
+    }
+
+    .blog-item button.edit {
+        background-color: #28a745;
+        /* Green for Edit button */
+        color: #fff;
+    }
+
+    .blog-item button.edit:hover {
+        background-color: #1e7e34;
+        transform: translateY(-2px);
+    }
+
+    .blog-item button.delete {
+        background-color: #dc3545;
+        /* Red for Delete button */
+        color: #fff;
+    }
+
+    .blog-item button.delete:hover {
+        background-color: #bd2130;
+        transform: translateY(-2px);
+    }
+
+    /* Prevent scrolling on the body when the overlay is active */
+    body.no-scroll {
+        overflow: hidden;
+    }
+
+    /* Make the edit form scrollable within the modal */
+    #editModal {
+        overflow-y: auto;
+        max-height: 90vh;
+        /* Limit modal height for better usability */
+    }
+
+
+    /* Modal Styles */
+    #overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        /* Dark overlay */
+        z-index: 5;
+    }
+
+    #editModal {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+        background: rgba(0, 0, 0, 0.9);
+        /* Dark modal */
+        backdrop-filter: blur(10px);
+        border: 2px solid #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 15px rgba(255, 255, 255, 0.1);
+        width: 500px;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    #editModal h2 {
+        margin-top: 0;
+        font-size: 24px;
+        color: #ffffff;
+    }
+
+    #editModal input,
+    #editModal textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #333;
+        border-radius: 5px;
+        background-color: #1a1a1a;
+        color: #f1f1f1;
+        box-sizing: border-box;
+    }
+
+    #editModal button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    #editModal button[type="submit"] {
+        background-color: #007acc;
+        /* Blue submit button */
+        color: #fff;
+    }
+
+    #editModal button[type="submit"]:hover {
+        background-color: #005f8a;
+    }
+
+    #editModal button[type="button"] {
+        background-color: #333;
+        color: #fff;
+    }
+
+    #editModal button[type="button"]:hover {
+        background-color: #444;
+    }
+
+    /* Stylish Divider Line */
+    .divider {
+        margin: 20px 0;
+        height: 4px;
+        /* Thickness of the divider */
+        background: linear-gradient(90deg, #007acc, #8201c2);
+        /* Gradient color */
+        border-radius: 2px;
+        /* Rounded edges for a modern look */
+        box-shadow: 0px 2px 5px rgba(255, 255, 255, 0.3);
+        /* Subtle glow effect */
+    }
+</style>
 </head>
 
 <body>
@@ -439,45 +437,64 @@
     </div>
 
     <script>
-           document.addEventListener('DOMContentLoaded', () => {
-            const authButton = document.getElementById('authButton');
+        document.addEventListener('DOMContentLoaded', () => {
+        const sessionExpiresAt = localStorage.getItem('sessionExpiresAt');
+        const isLoggedIn = sessionExpiresAt && Date.now() < parseInt(sessionExpiresAt, 10);
 
-            // Check if the user is logged in
-            const sessionExpiresAt = localStorage.getItem('sessionExpiresAt');
-            const isLoggedIn = sessionExpiresAt && Date.now() < parseInt(sessionExpiresAt, 10);
-
-            if (isLoggedIn) {
-                authButton.textContent = 'Logout';
-
-                // Logout when clicking the logout button
-                authButton.addEventListener('click', () => {
-                    localStorage.removeItem('sessionExpiresAt'); // Clear session
-                    fetch('/api/logout', { method: 'POST' }) // Notify backend
-                        .then(() => {
-                            window.location.href = '/login.html'; // Redirect to login
-                        });
-                });
-
-                // Log out when the window is closed
-                window.addEventListener('beforeunload', () => {
-                    localStorage.removeItem('sessionExpiresAt'); // Clear session
-                    navigator.sendBeacon('/api/logout'); // Ensure backend knows about logout
-                });
-
-                // Load blogs when the page loads
-                loadBlogs();
-            } else {
-                window.location.href = '/login.html'; // Redirect to login if not logged in
-            }
-        });
-
-        // Function to store session expiration (used on login page)
-        function loginAdmin(sessionDuration) {
-            const sessionExpiresAt = Date.now() + sessionDuration;
-            localStorage.setItem('sessionExpiresAt', sessionExpiresAt.toString());
+        if (!isLoggedIn) {
+            window.location.href = '/login.html';
         }
 
-        
+        const authButton = document.getElementById('authButton');
+        authButton.addEventListener('click', () => {
+            localStorage.removeItem('sessionExpiresAt');
+            fetch('/api/logout', { method: 'POST' }) 
+                .then(() => {
+                    window.location.href = '/login.html'; 
+                });
+        });
+
+        // Optional: Ensure auto-logout on tab close
+        window.addEventListener('beforeunload', () => {
+            localStorage.removeItem('sessionExpiresAt'); 
+            navigator.sendBeacon('/api/logout');
+        });
+    });
+
+    // Function to store login session (called in login.js)
+    function loginAdmin(sessionDuration) {
+        const sessionExpiresAt = Date.now() + sessionDuration;
+        localStorage.setItem('sessionExpiresAt', sessionExpiresAt.toString());
+        window.location.href = "/adminportal.html"; // Redirect after login
+    }
+
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        const sessionId = localStorage.getItem('sessionId');
+
+        if (!sessionId) {
+            // Redirect back to login if no session exists
+            window.location.href = '/login.html';
+            return;
+        }
+
+        try {
+            const response = await fetch('/api/auth', {
+                headers: { 'x-session-id': sessionId }
+            });
+
+            const data = await response.json();
+            if (!data.success) {
+                localStorage.removeItem('sessionId'); // Clear invalid session
+                window.location.href = '/login.html'; // Redirect to login
+            }
+        } catch (error) {
+            console.error('Session validation error:', error);
+            window.location.href = '/login.html';
+        }
+    });
+
+
         // Add News Item Section
         const newsItemContainer = document.getElementById("rightSectionContent");
         const addNewsItemButton = document.getElementById("addNewsItem");

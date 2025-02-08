@@ -65,6 +65,12 @@
             background-color: #005f8a;
             transform: translateY(-2px);
         }
+
+        #errorMessage {
+            color: red;
+            margin-top: 10px;
+            display: none;
+        }
     </style>
 </head>
 
@@ -80,34 +86,39 @@
 
             <button type="submit">Login</button>
         </form>
-        <p id="errorMessage" style="color: red; display: none;"></p>
+        <p id="errorMessage"></p>
     </div>
 
-    <script>
-        const loginForm = document.getElementById('loginForm');
-        const errorMessage = document.getElementById('errorMessage');
 
-        // Check if the user is already logged in
+    <script>
+
         document.addEventListener('DOMContentLoaded', async () => {
             const sessionId = localStorage.getItem('sessionId');
-            if (sessionId) {
-                try {
-                    const response = await fetch('/adminportal.html', {
-                        method: 'GET',
-                        headers: { 'x-session-id': sessionId }
-                    });
 
-                    if (response.status === 200) {
-                        window.location.href = '/adminportal.html';
-                    } else {
-                        localStorage.removeItem('sessionId'); // Remove invalid session
-                    }
-                } catch (error) {
-                    console.error('Session check error:', error);
+            if (!sessionId) {
+                return; // No session, stay on login page
+            }
+
+            try {
+                const response = await fetch('/api/auth', {
+                    headers: { 'x-session-id': sessionId }
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    console.log("Session valid. Redirecting to adminportal...");
+                    window.location.href = '/adminportal.html';
+                } else {
+                    console.log("Session invalid. Clearing session.");
                     localStorage.removeItem('sessionId');
+                    // Do NOT force a page refresh
                 }
+            } catch (error) {
+                console.error('Session validation failed', error);
             }
         });
+
+
 
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -128,6 +139,7 @@
                     localStorage.setItem('sessionId', data.sessionId);
                     window.location.href = '/adminportal.html';
                 } else {
+                    localStorage.removeItem('sessionId');
                     errorMessage.textContent = data.message;
                     errorMessage.style.display = 'block';
                 }
@@ -137,7 +149,11 @@
                 errorMessage.style.display = 'block';
             }
         });
+
+
+
     </script>
+
 </body>
 
 </html>
