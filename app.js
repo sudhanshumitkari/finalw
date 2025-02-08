@@ -21,21 +21,7 @@ const redirects = {
     '/SIP.html': '/SIP-Calculator',
     '/privacypolicy.html': '/privacy-policy',
     '/termsandcondition.html': '/Terms-And-Condition',
-    // Blogpost redirects
-    '/blogs/blogpost.html': '/blogs/revolutionizing-investment-strategies-for-smarter-returns',
-    '/blogs/blogpost2.html': '/blogs/why-profit11-is-your-ultimate-partner-for-financial-growth',
-    '/blogs/blogpost3.html': '/blogs/how-profit11-simplifies-stock-market-investing-for-everyone',
-    '/blogs/blogpost4.html': '/blogs/leveraging-technology-to-transform-stock-market-trading-with-profit11',
-    '/blogs/blogpost5.html': '/blogs/the-profit11-advantage-expert-insights-for-confident-investing',
-    '/blogs/blogpost6.html': '/blogs/from-data-to-decisions-how-profit11-helps-investors-stay-ahead',
-    '/blogs/blogpost13.html': '/blogs/profit11-blueprint-for-building-wealth-through-smart-investments',
-    '/blogs/blogpost8.html': '/blogs/how-profit11-bridges-the-gap-between-beginners-and-stock-market-experts',
-    '/blogs/blogpost12.html': '/blogs/profit11s-tools-and-features-taking-the-guesswork-out-of-trading',
-    '/blogs/blogpost14.html': '/blogs/The-journey-to-financial-independence-with-profit11-solutions',
-    '/blogs/blogpost15.html': '/blogs/Impact-of-AI-Artificial-Intelligence-on-stock-market-dynamics',
-    '/blogs/blogpost16.html': '/blogs/Top-stock-market-trends-to-watch-in-2025',
-    '/blogs/blogpost17.html': '/blogs/Stock-Market-Strategies-for-Beginners-Your-2025-Guide-to-Smart-Investing',
-    '/blogs/blogpost18.html': '/blogs/FROM-DATA-TO-DOLLARS-MASTERING-TREND-DETECTION-IN-THE-STOCK-MARKET'
+   
 };
 
 // Middleware to handle redirects
@@ -75,36 +61,8 @@ routes.forEach(route => {
     });
 });
 
-// Blog post routes
-const blogPosts = [
-    { url: '/blogs/revolutionizing-investment-strategies-for-smarter-returns', file: 'blogpost.html' },
-    { url: '/blogs/why-profit11-is-your-ultimate-partner-for-financial-growth', file: 'blogpost2.html' },
-    { url: '/blogs/how-profit11-simplifies-stock-market-investing-for-everyone', file: 'blogpost3.html' },
-    { url: '/blogs/leveraging-technology-to-transform-stock-market-trading-with-profit11', file: 'blogpost4.html' },
-    { url: '/blogs/the-profit11-advantage-expert-insights-for-confident-investing', file: 'blogpost5.html' },
-    { url: '/blogs/from-data-to-decisions-how-profit11-helps-investors-stay-ahead', file: 'blogpost6.html' },
-    { url: '/blogs/profit11-blueprint-for-building-wealth-through-smart-investments', file: 'blogpost13.html' },
-    { url: '/blogs/how-profit11-bridges-the-gap-between-beginners-and-stock-market-experts', file: 'blogpost8.html' },
-    { url: '/blogs/profit11s-tools-and-features-taking-the-guesswork-out-of-trading', file: 'blogpost12.html' },
-    { url: '/blogs/The-journey-to-financial-independence-with-profit11-solutions', file: 'blogpost14.html' },
-    { url: '/blogs/Impact-of-AI-Artificial-Intelligence-on-stock-market-dynamics', file: 'blogpost15.html' },
-    { url: '/blogs/Top-stock-market-trends-to-watch-in-2025', file: 'blogpost16.html' },
-    { url: '/blogs/Stock-Market-Strategies-for-Beginners-Your-2025-Guide-to-Smart-Investing', file: 'blogpost17.html' },
-    { url: '/blogs/FROM-DATA-TO-DOLLARS-MASTERING-TREND-DETECTION-IN-THE-STOCK-MARKET', file: 'blogpost18.html' }
 
-];
 
-blogPosts.forEach(post => {
-    app.get(post.url, (req, res) => {
-        const filePath = path.join(__dirname, 'public', 'blogs', post.file);
-        res.sendFile(filePath, err => {
-            if (err) {
-                console.error(`Error serving file ${filePath}:`, err);
-                res.status(500).send('Internal Server Error');
-            }
-        });
-    });
-});
 
 // Serve robots.txt to guide search engine crawlers
 app.get('/robots.txt', (req, res) => {
@@ -859,6 +817,7 @@ app.get('/blog/:id', (req, res) => {
 `);
 });
 
+module.exports = app;
 
 
 
