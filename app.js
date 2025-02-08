@@ -62,17 +62,7 @@ routes.forEach(route => {
 });
 
 
-blogPosts.forEach(post => {
-    app.get(post.url, (req, res) => {
-        const filePath = path.join(__dirname, 'public', 'blogs', post.file);
-        res.sendFile(filePath, err => {
-            if (err) {
-                console.error(`Error serving file ${filePath}:`, err);
-                res.status(500).send('Internal Server Error');
-            }
-        });
-    });
-});
+
 
 // Serve robots.txt to guide search engine crawlers
 app.get('/robots.txt', (req, res) => {
