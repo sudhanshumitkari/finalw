@@ -160,22 +160,37 @@ let activeSessions = {}; // Store sessions with their expiration time
 const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour in milliseconds
 
 // Login Endpoint
-app.post('/api/login', async (req, res) => {
+app.post('/api/login', (req, res) => {
+    const { email, password } = req.body;
+
     try {
-        const { email, password } = req.body;
-        console.log("Login attempt:", email);
-        if (!email || !password) {
-            return res.status(400).json({ success: false, message: "Missing credentials" });
+        // Load admin credentials from JSON file
+        const credentials = JSON.parse(fs.readFileSync('./admin-credentials.json', 'utf-8'));
+
+        // Check if the provided email and password match any stored credentials
+        const isValidUser = credentials.some(
+            (user) => user.email === email && user.password === password
+        );
+
+        if (isValidUser) {
+            // Create a session with expiration time
+            const sessionId = Math.random().toString(36).substring(2); // Simple session ID
+            const expiresAt = Date.now() + SESSION_TIMEOUT;
+            activeSessions[sessionId] = { email, expiresAt };
+
+            return res.status(200).json({
+                message: 'Login successful',
+                success: true,
+                sessionId,
+            });
+        } else {
+            return res.status(401).json({ message: 'Invalid credentials', success: false });
         }
-        // Check user authentication logic here
-        res.json({ success: true, message: "Login successful" });
     } catch (error) {
-        console.error("Server error:", error);
-        res.status(500).json({ success: false, message: "Internal server error" });
+        console.error('Error reading credentials file:', error);
+        return res.status(500).json({ message: 'Internal server error', success: false });
     }
 });
-
-
 
 // Middleware to check session validity
 function authenticate(req, res, next) {
@@ -843,6 +858,26 @@ app.get('/blog/:id', (req, res) => {
 
 `);
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

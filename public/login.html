@@ -65,12 +65,6 @@
             background-color: #005f8a;
             transform: translateY(-2px);
         }
-
-        .error-message {
-            color: red;
-            font-size: 0.9rem;
-            display: none;
-        }
     </style>
 </head>
 
@@ -86,16 +80,18 @@
 
             <button type="submit">Login</button>
         </form>
-        <p id="errorMessage" class="error-message"></p>
+        <p id="errorMessage" style="color: red; display: none;"></p>
     </div>
 
     <script>
         const loginForm = document.getElementById('loginForm');
         const errorMessage = document.getElementById('errorMessage');
 
+        // Check if session is still valid on page load
         document.addEventListener('DOMContentLoaded', () => {
             const sessionExpiresAt = localStorage.getItem('sessionExpiresAt');
             if (sessionExpiresAt && Date.now() < parseInt(sessionExpiresAt, 10)) {
+                // Redirect to admin portal if session is valid
                 window.location.href = '/adminportal.html';
             }
         });
@@ -103,19 +99,11 @@
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value.trim();
-
-            errorMessage.style.display = 'none'; // Hide previous errors
-
-            if (!email || !password) {
-                errorMessage.textContent = "Email and password are required!";
-                errorMessage.style.display = 'block';
-                return;
-            }
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
 
             try {
-                const response = await fetch('https://www.profit11.in/api/login', {
+                const response = await fetch('/api/login', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -123,24 +111,24 @@
                     body: JSON.stringify({ email, password }),
                 });
 
-                if (!response.ok) {
-                    throw new Error(`Server Error: ${response.status}`);
-                }
-
                 const data = await response.json();
 
                 if (data.success) {
-                    const sessionDuration = 60 * 60 * 1000;
+                    // Set session expiration time (1 hour from now)
+                    const sessionDuration = 60 * 60 * 1000; // 1 hour in milliseconds
                     const sessionExpiresAt = Date.now() + sessionDuration;
                     localStorage.setItem('sessionExpiresAt', sessionExpiresAt.toString());
+
+                    // Redirect to admin portal
                     window.location.href = '/adminportal.html';
                 } else {
-                    errorMessage.textContent = data.message || 'Login failed!';
+                    // Show error message if login fails
+                    errorMessage.textContent = data.message;
                     errorMessage.style.display = 'block';
                 }
             } catch (error) {
                 console.error('Error during login:', error);
-                errorMessage.textContent = error.message || 'Something went wrong. Please try again.';
+                errorMessage.textContent = 'Something went wrong. Please try again.';
                 errorMessage.style.display = 'block';
             }
         });
