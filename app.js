@@ -116,13 +116,22 @@ app.use(express.static(path.join(__dirname, 'public')));
 let activeSessions = {}; // Store sessions with their expiration time
 const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour in milliseconds
 
+// Define credentials file path
+const credentialsPath = path.join(__dirname, 'admin-credentials.json');
+
 // Login Endpoint
 app.post('/api/login', (req, res) => {
     const { email, password } = req.body;
 
     try {
+        // Check if the credentials file exists
+        if (!fs.existsSync(credentialsPath)) {
+            console.error('⚠️ Credentials file not found!');
+            return res.status(500).json({ message: 'Server misconfiguration: Credentials file missing', success: false });
+        }
+
         // Load admin credentials from JSON file
-        const credentials = JSON.parse(fs.readFileSync('./admin-credentials.json', 'utf-8'));
+        const credentials = JSON.parse(fs.readFileSync(credentialsPath, 'utf-8'));
 
         // Check if the provided email and password match any stored credentials
         const isValidUser = credentials.some(
@@ -144,7 +153,7 @@ app.post('/api/login', (req, res) => {
             return res.status(401).json({ message: 'Invalid credentials', success: false });
         }
     } catch (error) {
-        console.error('Error reading credentials file:', error);
+        console.error('🚨 Error reading credentials file:', error.message);
         return res.status(500).json({ message: 'Internal server error', success: false });
     }
 });
@@ -185,6 +194,7 @@ app.post('/api/logout', (req, res) => {
 app.get('/adminportal.html', authenticate, (req, res) => {
     res.sendFile(path.join(__dirname, 'public/adminportal.html'));
 });
+
 
 
 
