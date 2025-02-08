@@ -5,6 +5,8 @@ const fs = require('fs');
 const multer = require('multer');
 const bodyParser = require('body-parser');
 require('dotenv').config();
+const cors = require('cors');
+
 
 const app = express();
 
@@ -144,8 +146,8 @@ app.get('/sitemap.xml', (req, res) => {
 });
 
 
-
 // Middleware for parsing JSON and form data
+app.use(cors({ origin: '*' }));
 app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
