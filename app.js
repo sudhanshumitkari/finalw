@@ -4,6 +4,7 @@ const compression = require('compression');
 const fs = require('fs');
 const multer = require('multer');
 const bodyParser = require('body-parser');
+const cors = require('cors'); // Import CORS package
 
 const app = express();
 
@@ -99,6 +100,15 @@ app.get('/sitemap.xml', (req, res) => {
 });
 
 
+// ✅ Add this to allow frontend to access the API
+app.use(cors({ origin: '*' })); // Allows all origins (Change to specific origins in production)
+
+// ✅ OR (for a more secure setup)
+app.use(cors({ 
+    origin: ['http://localhost:4000', 'https://www.profit11.in'], 
+    methods: 'GET,POST', 
+    allowedHeaders: 'Content-Type, x-session-id'
+}));
 
 
 // Middleware for parsing JSON and form data
@@ -106,6 +116,8 @@ app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.urlencoded({ extended: true }));
+app.use('/favicon.ico', express.static(path.join(__dirname, 'public/favicon.ico')));
+
 
 // Middleware for serving static files
 app.use(express.static(path.join(__dirname, 'public')));
