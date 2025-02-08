@@ -175,7 +175,7 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
-export default app;
+
 
 // Middleware to check session validity
 function authenticate(req, res, next) {
