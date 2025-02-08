@@ -145,29 +145,33 @@ app.get('/sitemap.xml', (req, res) => {
     res.send(sitemap);
 });
 
+const allowedOrigins = ['http://localhost:4000', 'https://profit11.in'];
+
 app.use(cors({
-    origin: ['http://localhost:4000', 'https://profit11.in'], // Allow frontend URLs
-    methods: 'GET,POST,PUT,DELETE,OPTIONS,login',
-    allowedHeaders: 'Content-Type,Authorization,X-Session-Id',
-    credentials: true // Allow cookies and authentication headers
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('CORS policy violation'));
+        }
+    },
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Session-Id'],
+    credentials: true
 }));
 
-
+app.options('*', cors()); // ✅ Handle CORS preflight requests
 
 // Middleware for parsing JSON and form data
-app.use(cors({ origin: '*' }));
 app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(express.urlencoded({ extended: true }));
 
 // Middleware for serving static files
 app.use(express.static(path.join(__dirname, 'public')));
 
-
-
-let activeSessions = {}; // Store sessions with their expiration time
-const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour in milliseconds
+let activeSessions = {}; // Store sessions with expiration time
+const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour
 
 // Load admin credentials from environment variables
 let credentials = [];
@@ -182,27 +186,23 @@ try {
     console.error('Error parsing admin credentials:', error);
 }
 
-// Login Endpoint
+// ✅ Login Endpoint
 app.post('/api/login', (req, res) => {
+    res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Session-Id');
+
     const { email, password } = req.body;
 
     try {
-        // Check if the provided email and password match stored credentials
-        const isValidUser = credentials.some(
-            (user) => user.email === email && user.password === password
-        );
+        const isValidUser = credentials.some(user => user.email === email && user.password === password);
 
         if (isValidUser) {
-            // Create a session with expiration time
             const sessionId = Math.random().toString(36).substring(2);
             const expiresAt = Date.now() + SESSION_TIMEOUT;
             activeSessions[sessionId] = { email, expiresAt };
 
-            return res.status(200).json({
-                message: 'Login successful',
-                success: true,
-                sessionId,
-            });
+            return res.status(200).json({ message: 'Login successful', success: true, sessionId });
         } else {
             return res.status(401).json({ message: 'Invalid credentials', success: false });
         }
@@ -212,7 +212,7 @@ app.post('/api/login', (req, res) => {
     }
 });
 
-// Middleware to check session validity
+// ✅ Middleware to Check Session Validity
 function authenticate(req, res, next) {
     const sessionId = req.headers['x-session-id'];
 
@@ -222,18 +222,16 @@ function authenticate(req, res, next) {
 
     const session = activeSessions[sessionId];
 
-    // Check if the session has expired
     if (Date.now() > session.expiresAt) {
         delete activeSessions[sessionId];
         return res.status(401).json({ message: 'Session expired. Please log in again.' });
     }
 
-    // Extend session expiration time
     session.expiresAt = Date.now() + SESSION_TIMEOUT;
     next();
 }
 
-// Logout Endpoint
+// ✅ Logout Endpoint
 app.post('/api/logout', (req, res) => {
     const sessionId = req.headers['x-session-id'];
 
@@ -244,10 +242,11 @@ app.post('/api/logout', (req, res) => {
     res.status(200).json({ message: 'Logged out successfully', success: true });
 });
 
-// Serve the admin portal only for authenticated users
+// ✅ Serve Admin Portal Only for Authenticated Users
 app.get('/adminportal.html', authenticate, (req, res) => {
     res.sendFile(path.join(__dirname, 'public/adminportal.html'));
 });
+
 
 
 // Multer setup for file uploads
