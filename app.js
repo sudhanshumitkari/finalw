@@ -4,6 +4,7 @@ const compression = require('compression');
 const fs = require('fs');
 const multer = require('multer');
 const bodyParser = require('body-parser');
+require('dotenv').config();
 
 const app = express();
 
@@ -159,22 +160,32 @@ app.use(express.static(path.join(__dirname, 'public')));
 let activeSessions = {}; // Store sessions with their expiration time
 const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour in milliseconds
 
+// Load admin credentials from environment variables
+let credentials = [];
+
+try {
+    if (process.env.ADMIN_CREDENTIALS) {
+        credentials = JSON.parse(process.env.ADMIN_CREDENTIALS);
+    } else {
+        console.error('ADMIN_CREDENTIALS environment variable is not set.');
+    }
+} catch (error) {
+    console.error('Error parsing admin credentials:', error);
+}
+
 // Login Endpoint
 app.post('/api/login', (req, res) => {
     const { email, password } = req.body;
 
     try {
-        // Load admin credentials from JSON file
-        const credentials = JSON.parse(fs.readFileSync('./admin-credentials.json', 'utf-8'));
-
-        // Check if the provided email and password match any stored credentials
+        // Check if the provided email and password match stored credentials
         const isValidUser = credentials.some(
             (user) => user.email === email && user.password === password
         );
 
         if (isValidUser) {
             // Create a session with expiration time
-            const sessionId = Math.random().toString(36).substring(2); // Simple session ID
+            const sessionId = Math.random().toString(36).substring(2);
             const expiresAt = Date.now() + SESSION_TIMEOUT;
             activeSessions[sessionId] = { email, expiresAt };
 
@@ -187,7 +198,7 @@ app.post('/api/login', (req, res) => {
             return res.status(401).json({ message: 'Invalid credentials', success: false });
         }
     } catch (error) {
-        console.error('Error reading credentials file:', error);
+        console.error('Error during login:', error);
         return res.status(500).json({ message: 'Internal server error', success: false });
     }
 });
@@ -228,7 +239,6 @@ app.post('/api/logout', (req, res) => {
 app.get('/adminportal.html', authenticate, (req, res) => {
     res.sendFile(path.join(__dirname, 'public/adminportal.html'));
 });
-
 
 
 // Multer setup for file uploads
@@ -888,3 +898,5 @@ const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });
+
+module.exports = app; // Export for Vercel deployment
