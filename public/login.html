@@ -87,11 +87,6 @@
         const loginForm = document.getElementById('loginForm');
         const errorMessage = document.getElementById('errorMessage');
 
-        // ✅ Dynamically select API URL (local vs. production)
-        const API_URL = window.location.hostname === 'localhost'
-            ? 'http://localhost:3000/api/login'  // Local development
-            : 'https://www.profit11.in/api/login'; // Production
-
         // Check if session is still valid on page load
         document.addEventListener('DOMContentLoaded', () => {
             const sessionExpiresAt = localStorage.getItem('sessionExpiresAt');
@@ -108,9 +103,11 @@
             const password = document.getElementById('password').value;
 
             try {
-                const response = await fetch(API_URL, {
+                const response = await fetch('/api/login', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
                     body: JSON.stringify({ email, password }),
                 });
 
