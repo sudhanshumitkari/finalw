@@ -101,50 +101,37 @@ app.get('/sitemap.xml', (req, res) => {
 
 
 
+// Middleware for parsing JSON and form data
 app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.urlencoded({ extended: true }));
 
+// Middleware for serving static files
 app.use(express.static(path.join(__dirname, 'public')));
 
-let activeSessions = {}; // Store sessions with expiration
+
+
+
+let activeSessions = {}; // Store sessions with their expiration time
 const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour in milliseconds
-
-// Function to read admin credentials safely
-function getAdminCredentials() {
-    try {
-        const credentialsPath = path.join(__dirname, 'admin-credentials.json');
-        console.log("Reading credentials from:", credentialsPath);
-        
-        if (!fs.existsSync(credentialsPath)) {
-            console.error("Error: admin-credentials.json file not found!");
-            return [];
-        }
-
-        const credentialsData = fs.readFileSync(credentialsPath, 'utf-8');
-        return JSON.parse(credentialsData);
-    } catch (error) {
-        console.error("Error reading credentials file:", error);
-        return [];
-    }
-}
 
 // Login Endpoint
 app.post('/api/login', (req, res) => {
     const { email, password } = req.body;
 
     try {
-        const credentials = getAdminCredentials();
+        // Load admin credentials from JSON file
+        const credentials = JSON.parse(fs.readFileSync('./admin-credentials.json', 'utf-8'));
 
-        if (credentials.length === 0) {
-            return res.status(500).json({ message: 'Server error: No credentials found', success: false });
-        }
-
-        const isValidUser = credentials.some(user => user.email === email && user.password === password);
+        // Check if the provided email and password match any stored credentials
+        const isValidUser = credentials.some(
+            (user) => user.email === email && user.password === password
+        );
 
         if (isValidUser) {
-            const sessionId = Math.random().toString(36).substring(2);
+            // Create a session with expiration time
+            const sessionId = Math.random().toString(36).substring(2); // Simple session ID
             const expiresAt = Date.now() + SESSION_TIMEOUT;
             activeSessions[sessionId] = { email, expiresAt };
 
@@ -157,15 +144,12 @@ app.post('/api/login', (req, res) => {
             return res.status(401).json({ message: 'Invalid credentials', success: false });
         }
     } catch (error) {
-        console.error('Login error:', error);
+        console.error('Error reading credentials file:', error);
         return res.status(500).json({ message: 'Internal server error', success: false });
     }
 });
 
 // Middleware to check session validity
-
-
-
 function authenticate(req, res, next) {
     const sessionId = req.headers['x-session-id'];
 
@@ -175,35 +159,16 @@ function authenticate(req, res, next) {
 
     const session = activeSessions[sessionId];
 
+    // Check if the session has expired
     if (Date.now() > session.expiresAt) {
         delete activeSessions[sessionId];
         return res.status(401).json({ message: 'Session expired. Please log in again.' });
     }
 
-    // Extend session expiration
+    // Extend session expiration time
     session.expiresAt = Date.now() + SESSION_TIMEOUT;
     next();
 }
-
-
-app.get('/api/auth', (req, res) => {
-    const sessionId = req.headers['x-session-id'];
-
-    if (!sessionId || !activeSessions[sessionId]) {
-        return res.json({ success: false });
-    }
-
-    const session = activeSessions[sessionId];
-
-    // Check if session has expired
-    if (Date.now() > session.expiresAt) {
-        delete activeSessions[sessionId]; // Remove expired session
-        return res.json({ success: false, message: "Session expired" });
-    }
-
-    res.json({ success: true });
-});
-
 
 // Logout Endpoint
 app.post('/api/logout', (req, res) => {
@@ -218,12 +183,8 @@ app.post('/api/logout', (req, res) => {
 
 // Serve the admin portal only for authenticated users
 app.get('/adminportal.html', authenticate, (req, res) => {
-    if (!req.headers['x-session-id']) {
-        return res.redirect('/login.html'); // Prevent infinite loops
-    }
     res.sendFile(path.join(__dirname, 'public/adminportal.html'));
 });
-
 
 
 
@@ -511,7 +472,7 @@ app.get('/blog/:id', (req, res) => {
         }
 
         /* Left Section */
-        .left-section1 {
+        .left-section {
             flex: 2;
             padding: 20px;
             background-color: #fff;
@@ -523,7 +484,7 @@ app.get('/blog/:id', (req, res) => {
         }
 
         /* Right Section */
-        .right-section1 {
+        .right-section {
             flex: 1;
             padding: 20px;
             background-color: #fff;
@@ -555,25 +516,25 @@ app.get('/blog/:id', (req, res) => {
         }
 
         /* Section Styles */
-        .section1 {
+        .section {
             margin-bottom: 30px;
         }
 
-        .section1 img {
+        .section img {
             width: 100%;
             height: auto;
             border-radius: 8px;
             margin-bottom: 15px;
         }
 
-        .section1 h3 {
+        .section h3 {
             font-size: 1.5rem;
             color: #222;
             margin-bottom: 10px;
             font-weight: bold;
         }
 
-        .section1 p {
+        .section p {
             font-size: 1rem;
             color: #666;
             line-height: 1.6;
@@ -623,13 +584,13 @@ app.get('/blog/:id', (req, res) => {
 
         /* Responsive Design */
         @media (max-width: 992px) {
-            .container1 {
+            .container {
                 flex-direction: column;
                 padding: 0 15px; /* Increase padding for better spacing */
                 justify-content: center; /* Center the layout */
             }
 
-            .left-section1, .right-section1 {
+            .left-section, .right-section {
                 margin: 0 0 20px;
                 width: 100%;
                 box-sizing: border-box;
@@ -637,15 +598,15 @@ app.get('/blog/:id', (req, res) => {
         }
 
         @media (max-width: 576px) {
-            .container1 {
+            .container {
                 padding: 0 15px; /* Slightly less padding for smaller screens */
             }
 
-            .left-section1, .right-section1 {
+            .left-section, .right-section {
                 padding: 15px;
             }
 
-            .header1 {
+            .header {
                 font-size: 1.5rem;
                 padding: 15px;
             }
@@ -662,7 +623,7 @@ app.get('/blog/:id', (req, res) => {
                 font-size: 1.4rem;
             }
 
-            .section1 h3 {
+            .section h3 {
                 font-size: 1.2rem;
             }
 
@@ -757,10 +718,16 @@ app.get('/blog/:id', (req, res) => {
 
     <div class="container1">
         <!-- Left Section -->
-        <div class="left-section1">
+        <div class="left-section">
             <!-- Blog Section -->
+            <div class="top-story">
+                <img src="${blog.imageUrl}" alt="${blog.title}">
+                <h1>${blog.title}</h1>
+                <p>${blog.content}</p>
+            </div>
+
             <!-- Additional Content Section -->
-            <div class="section1">
+            <div class="section">
                 <div class="additional-content">
                     ${additionalContentHtml}
                 </div>
@@ -768,7 +735,7 @@ app.get('/blog/:id', (req, res) => {
         </div>
 
         <!-- Right Section -->
-        <div class="right-section1">
+        <div class="right-section">
             <div class="latest-news">
                 <h2>Latest News</h2>
                  <div class="news-item">
@@ -793,22 +760,22 @@ app.get('/blog/:id', (req, res) => {
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <ul>
-                    <li><a href="/SIP.html" class="lre"><i class="fas fa-calculator"></i>SIP Calculator</a></li>
+                    <li><a href="SIP.html" class="lre"><i class="fas fa-calculator"></i>SIP Calculator</a></li>
                     <li><a href="#" class="lre"><i class="fas fa-book-open"></i>Webstories</a></li>
-                    <li><a href="/sitemap.html" class="lre"><i class="fas fa-sitemap"></i>Sitemap</a></li>
+                    <li><a href="sitemap.html" class="lre"><i class="fas fa-sitemap"></i>Sitemap</a></li>
                 </ul>
             </div>
 
             <div class="footer-section">
                 <h3>Profit11</h3>
                 <ul>
-                    <li><a href="/aboutus.html" class="lre"><i class="fas fa-info-circle"></i>About Us</a></li>
-                    <li><a href="/privacypolicy.html" class="lre"><i class="fas fa-file-contract"></i>Privacy Policy</a>
+                    <li><a href="aboutus.html" class="lre"><i class="fas fa-info-circle"></i>About Us</a></li>
+                    <li><a href="privacypolicy.html" class="lre"><i class="fas fa-file-contract"></i>Privacy Policy</a>
                     </li>
-                    <li><a href="/termsandcondition.html" class="lre"><i class="fas fa-shield-alt"></i>Terms and
+                    <li><a href="termsandcondition.html" class="lre"><i class="fas fa-shield-alt"></i>Terms and
                             conditions</a></li>
-                    <li><a href="/blogs.html" class="lre"><i class="fas fa-blog"></i>Blogs</a></li>
-                    <li><a href="/contact.html" class="lre"><i class="fas fa-headset"></i>Help & Support</a></li>
+                    <li><a href="blogs.html" class="lre"><i class="fas fa-blog"></i>Blogs</a></li>
+                    <li><a href="contact.html" class="lre"><i class="fas fa-headset"></i>Help & Support</a></li>
                 </ul>
             </div>
 
@@ -848,6 +815,25 @@ app.get('/blog/:id', (req, res) => {
 
 `);
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
