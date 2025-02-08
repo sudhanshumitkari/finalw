@@ -145,6 +145,14 @@ app.get('/sitemap.xml', (req, res) => {
     res.send(sitemap);
 });
 
+app.use(cors({
+    origin: ['http://localhost:4000', 'https://profit11.in'], // Allow frontend URLs
+    methods: 'GET,POST,PUT,DELETE,OPTIONS,login',
+    allowedHeaders: 'Content-Type,Authorization,X-Session-Id',
+    credentials: true // Allow cookies and authentication headers
+}));
+
+
 
 // Middleware for parsing JSON and form data
 app.use(cors({ origin: '*' }));
@@ -155,7 +163,6 @@ app.use(express.urlencoded({ extended: true }));
 
 // Middleware for serving static files
 app.use(express.static(path.join(__dirname, 'public')));
-
 
 
 
