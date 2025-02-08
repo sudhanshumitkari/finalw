@@ -4,9 +4,6 @@ const compression = require('compression');
 const fs = require('fs');
 const multer = require('multer');
 const bodyParser = require('body-parser');
-require('dotenv').config();
-const cors = require('cors');
-
 
 const app = express();
 
@@ -145,74 +142,57 @@ app.get('/sitemap.xml', (req, res) => {
     res.send(sitemap);
 });
 
-const allowedOrigins = ['http://localhost:4000', 'https://profit11.in'];
 
-app.use(cors({
-    origin: function (origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
-            callback(null, true);
-        } else {
-            callback(new Error('CORS policy violation'));
-        }
-    },
-    methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Session-Id'],
-    credentials: true
-}));
-
-app.options('*', cors()); // ✅ Handle CORS preflight requests
 
 // Middleware for parsing JSON and form data
 app.use(express.json());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true }));
 
 // Middleware for serving static files
 app.use(express.static(path.join(__dirname, 'public')));
 
-let activeSessions = {}; // Store sessions with expiration time
-const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour
 
-// Load admin credentials from environment variables
-let credentials = [];
 
-try {
-    if (process.env.ADMIN_CREDENTIALS) {
-        credentials = JSON.parse(process.env.ADMIN_CREDENTIALS);
-    } else {
-        console.error('ADMIN_CREDENTIALS environment variable is not set.');
-    }
-} catch (error) {
-    console.error('Error parsing admin credentials:', error);
-}
 
-// ✅ Login Endpoint
+let activeSessions = {}; // Store sessions with their expiration time
+const SESSION_TIMEOUT = 60 * 60 * 1000; // 1 hour in milliseconds
+
+// Login Endpoint
 app.post('/api/login', (req, res) => {
-    res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Session-Id');
-
     const { email, password } = req.body;
 
     try {
-        const isValidUser = credentials.some(user => user.email === email && user.password === password);
+        // Load admin credentials from JSON file
+        const credentials = JSON.parse(fs.readFileSync('./admin-credentials.json', 'utf-8'));
+
+        // Check if the provided email and password match any stored credentials
+        const isValidUser = credentials.some(
+            (user) => user.email === email && user.password === password
+        );
 
         if (isValidUser) {
-            const sessionId = Math.random().toString(36).substring(2);
+            // Create a session with expiration time
+            const sessionId = Math.random().toString(36).substring(2); // Simple session ID
             const expiresAt = Date.now() + SESSION_TIMEOUT;
             activeSessions[sessionId] = { email, expiresAt };
 
-            return res.status(200).json({ message: 'Login successful', success: true, sessionId });
+            return res.status(200).json({
+                message: 'Login successful',
+                success: true,
+                sessionId,
+            });
         } else {
             return res.status(401).json({ message: 'Invalid credentials', success: false });
         }
     } catch (error) {
-        console.error('Error during login:', error);
+        console.error('Error reading credentials file:', error);
         return res.status(500).json({ message: 'Internal server error', success: false });
     }
 });
 
-// ✅ Middleware to Check Session Validity
+// Middleware to check session validity
 function authenticate(req, res, next) {
     const sessionId = req.headers['x-session-id'];
 
@@ -222,16 +202,18 @@ function authenticate(req, res, next) {
 
     const session = activeSessions[sessionId];
 
+    // Check if the session has expired
     if (Date.now() > session.expiresAt) {
         delete activeSessions[sessionId];
         return res.status(401).json({ message: 'Session expired. Please log in again.' });
     }
 
+    // Extend session expiration time
     session.expiresAt = Date.now() + SESSION_TIMEOUT;
     next();
 }
 
-// ✅ Logout Endpoint
+// Logout Endpoint
 app.post('/api/logout', (req, res) => {
     const sessionId = req.headers['x-session-id'];
 
@@ -242,7 +224,7 @@ app.post('/api/logout', (req, res) => {
     res.status(200).json({ message: 'Logged out successfully', success: true });
 });
 
-// ✅ Serve Admin Portal Only for Authenticated Users
+// Serve the admin portal only for authenticated users
 app.get('/adminportal.html', authenticate, (req, res) => {
     res.sendFile(path.join(__dirname, 'public/adminportal.html'));
 });
@@ -881,30 +863,8 @@ app.get('/blog/:id', (req, res) => {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // Start the server
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });
-
-module.exports = app; // Export for Vercel deployment
