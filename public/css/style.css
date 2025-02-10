@@ -70,10 +70,9 @@ header.scrolled {
   font-weight: bold;
 }
 
-/* Divider Line Styling */
+
 .nav-divider {
   display: none;
-  /* Hidden by default for larger screens */
 }
 
 /* Hamburger Menu */
