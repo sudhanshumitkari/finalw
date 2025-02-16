@@ -32,6 +32,10 @@
       "dest": "/public/how-to-play.html"
     },
     {
+      "src": "/blogs",
+      "dest": "/blogs.html"
+    },
+    {
       "src": "^/about$",
       "dest": "/public/about.html"
     },
