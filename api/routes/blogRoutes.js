@@ -2,6 +2,7 @@ const express = require("express");
 const multer = require("multer");
 const { S3Client, PutObjectCommand, DeleteObjectCommand } = require("@aws-sdk/client-s3");
 const auth = require("../middleware/auth");
+const Blog = require("../models/blogs"); // ✅ Correct import
 
 const router = express.Router();
 const upload = multer({ storage: multer.memoryStorage() });
