@@ -326,7 +326,7 @@ app.delete("/api/blogs/:id", async (req, res) => {
 
 // ✅ Serve Individual Blog Pages (Including News Items)
 // ✅ Serve Individual Blog Pages (Including Additional Content)
-app.get("/blogs/:id", async (req, res) => {
+app.get("/blog/:id", async (req, res) => {
   try {
     const { id } = req.params;
 
