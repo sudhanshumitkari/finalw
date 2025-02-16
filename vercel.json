@@ -18,7 +18,7 @@
     },
     {
       "src": "/blog/:id",
-      "dest": "/api/routes/blogRoutes.js"
+      "dest": "/api/blog/:id"
     },
     {
       "src": "^/home$",
