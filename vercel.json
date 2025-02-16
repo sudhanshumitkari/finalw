@@ -77,7 +77,7 @@
     },
     {
       "src": "^/blog/([a-zA-Z0-9]+)$",
-      "dest": "/api/blogRoutes.js"
+      "dest": "/api/index.js"
     }
     
   ]
