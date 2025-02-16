@@ -13,53 +13,51 @@
   "routes": [
     {
       "src": "^/home$",
-      "dest": "/api/index.js"
+      "dest": "/api/routes/index.js"
     },
     {
       "src": "^/how-to-play$",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "^/blogs$",
-      "dest": "/api/blogRoutes.js"
+      "dest": "/api/routes/index.js"
     },
     {
       "src": "^/about$",
-      "dest": "/api/index.js"
+      "dest": "/api/routes/index.js"
     },
     {
       "src": "^/contact$",
-      "dest": "/api/index.js"
+      "dest": "/api/routes/index.js"
     },
     {
       "src": "^/winners$",
-      "dest": "/api/index.js"
+      "dest": "/api/routes/index.js"
+    },
+    {
+      "src": "^/blogs$",
+      "dest": "/api/routes/blogRoutes.js"
     },
     {
       "src": "^/blogs/.*$",
-      "dest": "/api/blogRoutes.js"
+      "dest": "/api/routes/blogRoutes.js"
     },
     {
       "src": "^/robots\\.txt$",
-      "dest": "/api/index.js"
+      "dest": "/api/routes/index.js"
     },
     {
       "src": "^/sitemap\\.xml$",
-      "dest": "/api/index.js"
+      "dest": "/api/routes/index.js"
     },
     {
       "src": "^/$",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/public/$1"
+      "dest": "/api/routes/index.js"
     },
     {
       "src": "/uploads/(.*)",
       "dest": "/public/uploads/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/public/$1"
     }
   ]
 }
-
-
