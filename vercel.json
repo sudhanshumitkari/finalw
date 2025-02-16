@@ -12,44 +12,48 @@
   ],
   "routes": [
     {
-      "src": "^/home$",
-      "dest": "/api/routes/index.js"
-    },
-    {
-      "src": "^/how-to-play$",
-      "dest": "/api/routes/index.js"
-    },
-    {
-      "src": "^/about$",
-      "dest": "/api/routes/index.js"
-    },
-    {
-      "src": "^/contact$",
-      "dest": "/api/routes/index.js"
-    },
-    {
-      "src": "^/winners$",
-      "dest": "/api/routes/index.js"
+      "src": "^/api/(.*)$",
+      "dest": "/api/index.js"
     },
     {
       "src": "^/blogs$",
-      "dest": "/api/routes/blogRoutes.js"
+      "dest": "/api/blogRoutes.js"
     },
     {
       "src": "^/blogs/.*$",
-      "dest": "/api/routes/blogRoutes.js"
+      "dest": "/api/blogRoutes.js"
+    },
+    {
+      "src": "^/home$",
+      "dest": "/public/home.html"
+    },
+    {
+      "src": "^/how-to-play$",
+      "dest": "/public/how-to-play.html"
+    },
+    {
+      "src": "^/about$",
+      "dest": "/public/about.html"
+    },
+    {
+      "src": "^/contact$",
+      "dest": "/public/contact.html"
+    },
+    {
+      "src": "^/winners$",
+      "dest": "/public/winners.html"
     },
     {
       "src": "^/robots\\.txt$",
-      "dest": "/api/routes/index.js"
+      "dest": "/public/robots.txt"
     },
     {
       "src": "^/sitemap\\.xml$",
-      "dest": "/api/routes/index.js"
+      "dest": "/public/sitemap.xml"
     },
     {
       "src": "^/$",
-      "dest": "/api/routes/index.js"
+      "dest": "/public/index.html"
     },
     {
       "src": "/uploads/(.*)",
@@ -61,4 +65,3 @@
     }
   ]
 }
-
