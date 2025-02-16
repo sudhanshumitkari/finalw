@@ -326,6 +326,33 @@ app.delete("/api/blogs/:id", async (req, res) => {
 
 // ✅ Serve individual blog pages
 
+
+// ✅ Serve Individual Blog Pages
+app.get("/api/blog/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ error: "❌ Invalid blog ID format" });
+    }
+
+    const blog = await Blog.findById(id);
+    if (!blog) {
+      return res.status(404).json({ error: "❌ Blog not found" });
+    }
+
+    res.json(blog); // ✅ Send JSON response
+  } catch (error) {
+    res.status(500).json({ error: "❌ Internal Server Error" });
+  }
+});
+
+// ✅ Default Route for Health Check
+app.get("/", (req, res) => {
+  res.send("API is running...");
+});
+
+
 // ✅ Serve Individual Blog Pages (Including News Items)
 // ✅ Serve Individual Blog Pages (Including Additional Content)
 app.get("/blog/:id", async (req, res) => {

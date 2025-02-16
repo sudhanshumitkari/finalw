@@ -42,7 +42,6 @@ const BlogSchema = new mongoose.Schema(
     slug: {
       type: String,
       unique: true,
-      sparse: true, // ✅ Allows multiple null values in unique index
     },
     content: {
       type: String,
@@ -59,8 +58,8 @@ const BlogSchema = new mongoose.Schema(
         message: "Invalid image URL format",
       },
     },
-    additionalContent: [AdditionalContentSchema],
-    newsItems: [NewsItemSchema],
+    additionalContent: [AdditionalContentSchema], // ✅ Stores dynamic content (headings, paragraphs, images)
+    newsItems: [NewsItemSchema], // ✅ Stores multiple news items for a blog
   },
   { timestamps: true }
 );
@@ -70,12 +69,24 @@ BlogSchema.pre("save", function (next) {
   if (!this.slug || this.isModified("title")) {
     this.slug = slugify(this.title, { lower: true, strict: true });
   }
-  if (!this.slug) {
-    return next(new Error("❌ Slug generation failed. Cannot save blog."));
-  }
   next();
 });
 
-// ✅ Prevent OverwriteModelError
-const Blog = mongoose.models.Blog || mongoose.model("blog", BlogSchema);
-module.exports = Blog;
+// ✅ Indexing for Better Performance
+BlogSchema.index({ title: 1, slug: 1 });
+
+/** 🔥 FIX: Ensure news items can be added dynamically */
+BlogSchema.methods.addNewsItem = async function (newsItem) {
+  this.newsItems.push(newsItem);
+  await this.save();
+  return this;
+};
+
+/** 🔥 FIX: Ensure old news can be removed dynamically */
+BlogSchema.methods.removeNewsItem = async function (newsId) {
+  this.newsItems = this.newsItems.filter(item => item._id.toString() !== newsId);
+  await this.save();
+  return this;
+};
+
+
