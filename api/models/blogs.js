@@ -89,4 +89,4 @@ BlogSchema.methods.removeNewsItem = async function (newsId) {
   return this;
 };
 
-
+module.exports = mongoose.model("blog", BlogSchema);
