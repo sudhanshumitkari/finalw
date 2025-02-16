@@ -1,8 +1,37 @@
 const mongoose = require("mongoose");
 const slugify = require("slugify");
 
-// ✅ Prevent Model Overwrite
-const blogs = mongoose.models.blogs || mongoose.model("blogs", new mongoose.Schema(
+// ✅ Define Schema for Additional Content (Headings, Paragraphs, Images)
+const AdditionalContentSchema = new mongoose.Schema({
+  type: {
+    type: String,
+    enum: ["heading", "paragraph", "image"],
+    required: true,
+  },
+  value: {
+    type: String,
+    required: true,
+  },
+});
+
+// ✅ Define Schema for News Items
+const NewsItemSchema = new mongoose.Schema({
+  title: {
+    type: String,
+    required: [true, "News title is required"],
+    trim: true,
+  },
+  description: {
+    type: String,
+    required: [true, "News description is required"],
+  },
+  date: {
+    type: Date,
+    default: Date.now,
+  },
+});
+
+const BlogSchema = new mongoose.Schema(
   {
     title: {
       type: String,
@@ -13,6 +42,7 @@ const blogs = mongoose.models.blogs || mongoose.model("blogs", new mongoose.Sche
     slug: {
       type: String,
       unique: true,
+      sparse: true, // ✅ Allows multiple null values in unique index
     },
     content: {
       type: String,
@@ -29,43 +59,23 @@ const blogs = mongoose.models.blogs || mongoose.model("blogs", new mongoose.Sche
         message: "Invalid image URL format",
       },
     },
-    additionalContent: [{
-      type: {
-        type: String,
-        enum: ["heading", "paragraph", "image"],
-        required: true,
-      },
-      value: {
-        type: String,
-        required: true,
-      },
-    }],
-    newsItems: [{
-      title: {
-        type: String,
-        required: [true, "News title is required"],
-        trim: true,
-      },
-      description: {
-        type: String,
-        required: [true, "News description is required"],
-      },
-      date: {
-        type: Date,
-        default: Date.now,
-      },
-    }],
+    additionalContent: [AdditionalContentSchema],
+    newsItems: [NewsItemSchema],
   },
   { timestamps: true }
-));
+);
 
 // ✅ Pre-save Hook to Generate Slug
-blogs.schema.pre("save", function (next) {
+BlogSchema.pre("save", function (next) {
   if (!this.slug || this.isModified("title")) {
     this.slug = slugify(this.title, { lower: true, strict: true });
+  }
+  if (!this.slug) {
+    return next(new Error("❌ Slug generation failed. Cannot save blog."));
   }
   next();
 });
 
-// ✅ Prevent Overwriting Blog Model
-module.exports = blogs;
+// ✅ Prevent OverwriteModelError
+const Blog = mongoose.models.Blog || mongoose.model("blog", BlogSchema);
+module.exports = Blog;
