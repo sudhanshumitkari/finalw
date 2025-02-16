@@ -11,14 +11,13 @@
     }
   ],
   
-  "rewrites": [
-    {
-      "source": "/blog/:id",
-      "destination": "/index.html"
-    }
-  ],
+
 
   "routes": [
+    {
+      "src": "/blog/:id",
+      "dest": "/index.html"
+    },
     {
       "src": "^/home$",
       "dest": "/api/index.js"
