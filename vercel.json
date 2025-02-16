@@ -2,7 +2,7 @@
   "version": 2,
   "builds": [
     {
-      "src": "api/index.js",
+      "src": "index.js",
       "use": "@vercel/node"
     },
     {
@@ -22,7 +22,7 @@
     },
     {
       "src": "^/home$",
-      "dest": "/api/index.js"
+      "dest": "index.js"
     },
     {
       "src": "^/how-to-play$",
@@ -46,7 +46,7 @@
     },
     {
       "src": "^/blogs/.*$",
-      "dest": "/api/index.js"
+      "dest": "index.js"
     },
     {
       "src": "^/api/(.*)$",
