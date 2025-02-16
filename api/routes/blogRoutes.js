@@ -1,5 +1,6 @@
 const express = require("express");
 const multer = require("multer");
+const mongoose = require("mongoose");
 const { S3Client, PutObjectCommand, DeleteObjectCommand } = require("@aws-sdk/client-s3");
 const auth = require("../middleware/auth");
 const Blog = require("../models/blogs"); // ✅ Correct import
@@ -139,15 +140,24 @@ router.get("/all", async (req, res) => {
 });
 
 // ✅ Get Single Blog by ID (Now Includes News Items)
+// ✅ Serve Individual Blog Pages
 router.get("/:id", async (req, res) => {
   try {
-    const blog = await Blog.findById(req.params.id);
-    if (!blog) return res.status(404).json({ message: "Blog not found" });
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ error: "❌ Invalid blog ID format" });
+    }
+
+    const blog = await Blog.findById(id);
+    if (!blog) {
+      return res.status(404).json({ error: "❌ Blog not found" });
+    }
 
     res.json(blog);
   } catch (error) {
-    console.error("❌ Error Fetching Blog:", error);
-    res.status(500).json({ message: "Server Error", error: error.message });
+    console.error(error);
+    res.status(500).json({ error: "❌ Server Error" });
   }
 });
 
