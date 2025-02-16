@@ -10,7 +10,12 @@
       "use": "@vercel/static"
     }
   ],
-  
+  "rewrites": [
+    {
+      "source": "/blog/:id",
+      "destination": "/api/blog/:id"
+    }
+  ],
   "routes": [
     {
       "src": "/api/blog/:id",
@@ -90,7 +95,7 @@
     },
     {
       "src": "^/blog/([a-zA-Z0-9]+)$",
-      "dest": "/api/routes/blogRoutes.js"
+      "dest": "/api/blog/:id"
     },
     {
       "src": "^/api/blog/([a-fA-F0-9]{24})$",
@@ -99,11 +104,10 @@
     {
       "src": "^/api/(.*)$",
       "dest": "/api/index.js"
-    } ,
-     {
+    },
+    {
       "src": "/blog/(.*)",
       "dest": "/api/blog/$1"
     }
-
   ]
 }

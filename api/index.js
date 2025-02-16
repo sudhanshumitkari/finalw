@@ -11,9 +11,10 @@ const dotenv = require("dotenv");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const multerS3 = require("multer-s3");
+const blogRoutes = require("./routes/blogRoutes"); 
+
 
 // Import routes after defining app
-const blogRoutes = require("./routes/blogRoutes"); 
 
 dotenv.config();
 
