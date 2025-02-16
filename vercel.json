@@ -13,6 +13,14 @@
   
   "routes": [
     {
+      "src": "/api/blog/:id",
+      "dest": "/api/routes/blogRoutes.js"
+    },
+    {
+      "src": "/blog/:id",
+      "dest": "/api/routes/blogRoutes.js"
+    },
+    {
       "src": "^/home$",
       "dest": "/api/index.js"
     },
