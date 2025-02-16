@@ -53,6 +53,10 @@
       "dest": "/api/index.js"
     },
     {
+      "src": "/api/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
       "src": "^/blogs$",
       "dest": "/api/blogRoutes.js"
     },
@@ -95,6 +99,10 @@
     {
       "src": "^/api/(.*)$",
       "dest": "/api/index.js"
+    } ,
+     {
+      "src": "/blog/(.*)",
+      "dest": "/api/blog/$1"
     }
 
   ]
