@@ -159,7 +159,6 @@ const blogSchema = new mongoose.Schema(
 );
 const Blog = mongoose.model("Blog", blogSchema);
 
-
 // ✅ Upload Blog API (Supports Additional Content)
 // ✅ Upload Blog API (Supports News Items)
 app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImages" }]), async (req, res) => {
@@ -325,12 +324,9 @@ app.delete("/api/blogs/:id", async (req, res) => {
 
 // ✅ Serve individual blog pages
 
-
-
-
 // ✅ Serve Individual Blog Pages (Including News Items)
 // ✅ Serve Individual Blog Pages (Including Additional Content)
-app.get("/blog/:id", async (req, res) => {
+app.get("/blogs/:id", async (req, res) => {
   try {
     const { id } = req.params;
 
