@@ -23,13 +23,7 @@ app.use(compression());
 app.use(bodyParser.json());
 
 
-// Import Routes
-const blogRoutes = require("./blogRoutes");
-const adminRoutes = require("./adminRoutes");
 
-// Use Routes
-app.use("/api/blogs", blogRoutes);
-app.use("/api/admin", adminRoutes);
 
 // ✅ Ensure JWT Secret is Set
 if (!process.env.JWT_SECRET) {
