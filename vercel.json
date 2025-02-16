@@ -11,6 +11,36 @@
     }
   ],
   "routes": [
+
+    { 
+      "src": "^/home$", 
+      "dest": "/api/index.js" 
+    },
+    { 
+      "src": "^/how-to-play$", 
+      "dest": "/api/index.js" 
+    },
+    { 
+      "src": "^/blogs$", 
+      "dest": "/api/index.js" 
+    },
+    { 
+      "src": "^/about$", 
+      "dest": "/api/index.js" 
+    },
+    { 
+      "src": "^/contact$", 
+      "dest": "/api/index.js" 
+    },
+    { 
+      "src": "^/winners$", 
+      "dest": "/api/index.js" 
+    },
+    { 
+      "src": "^/blogs/.*$", 
+      "dest": "/api/index.js" 
+    },
+
     {
       "src": "^/api/(.*)$",
       "dest": "/api/index.js"
@@ -22,30 +52,6 @@
     {
       "src": "^/blogs/.*$",
       "dest": "/api/blogRoutes.js"
-    },
-    {
-      "src": "^/home$",
-      "dest": "/public/home.html"
-    },
-    {
-      "src": "^/how-to-play$",
-      "dest": "/public/how-to-play.html"
-    },
-    {
-      "src": "/blogs",
-      "dest": "/blogs.html"
-    },
-    {
-      "src": "^/about$",
-      "dest": "/public/about.html"
-    },
-    {
-      "src": "^/contact$",
-      "dest": "/public/contact.html"
-    },
-    {
-      "src": "^/winners$",
-      "dest": "/public/winners.html"
     },
     {
       "src": "^/robots\\.txt$",
