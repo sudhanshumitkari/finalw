@@ -10,13 +10,11 @@
       "use": "@vercel/static"
     }
   ],
-  "rewrites": [
+  "routes": [
     {
       "source": "/blog/:id",
       "destination": "/api/blog/:id"
-    }
-  ],
-  "routes": [
+    },
     {
       "src": "/api/blog/:id",
       "dest": "/api/routes/blogRoutes.js"
