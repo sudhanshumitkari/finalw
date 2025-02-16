@@ -10,13 +10,16 @@
       "use": "@vercel/static"
     }
   ],
-  
 
 
   "routes": [
     {
       "src": "/blog/:id",
-      "dest": "/api/index.js"
+      "dest": "/api/routes/blogRoutes.js"
+    },    
+    {
+      "src": "/api/blog/:id",
+      "dest": "/api/routes/blogRoutes.js"
     },
     {
       "src": "^/home$",
