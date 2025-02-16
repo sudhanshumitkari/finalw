@@ -18,6 +18,7 @@ const options = {
   maxPoolSize: 20, // ✅ Increased for better handling of concurrent requests
   serverSelectionTimeoutMS: 5000, // ✅ Prevents hanging connections
   socketTimeoutMS: 45000, // ✅ Ensures stable long-running connections
+  autoIndex: process.env.NODE_ENV !== "production", // ✅ Disable autoIndex in production for performance
 };
 
 // ✅ Enable Strict Query Mode (Ensures Mongoose follows schema rules)
@@ -29,7 +30,8 @@ const connectDB = async () => {
     await mongoose.connect(MONGO_URI, options);
     console.log(`✅ MongoDB Connected: ${mongoose.connection.host}`);
   } catch (error) {
-    console.error("❌ MongoDB Connection Error:", error);
+    console.error("❌ Initial MongoDB Connection Error:", error.message);
+    console.warn("🔄 Retrying connection in 5 seconds...");
     setTimeout(connectDB, 5000); // 🔄 Retry Connection in 5 Seconds
   }
 };
@@ -39,12 +41,12 @@ connectDB();
 
 // ✅ Handle MongoDB Errors & Reconnection
 mongoose.connection.on("disconnected", () => {
-  console.warn("⚠️ MongoDB Disconnected! Retrying...");
+  console.warn("⚠️ MongoDB Disconnected! Attempting Reconnect...");
   setTimeout(connectDB, 5000);
 });
 
 mongoose.connection.on("error", (err) => {
-  console.error("❌ MongoDB Error:", err);
+  console.error("❌ MongoDB Runtime Error:", err.message);
 });
 
 module.exports = mongoose;
