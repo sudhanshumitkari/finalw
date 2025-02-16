@@ -11,33 +11,33 @@
     }
   ],
   "routes": [
-    { 
-      "src": "^/home$", 
-      "dest": "/api/index.js" 
+    {
+      "src": "^/home$",
+      "dest": "/api/index.js"
     },
-    { 
-      "src": "^/how-to-play$", 
-      "dest": "/api/index.js" 
-    },       
-    { 
-      "src": "^/blogs$", 
-      "dest": "/api/index.js" 
+    {
+      "src": "^/how-to-play$",
+      "dest": "/api/index.js"
     },
-    { 
-      "src": "^/about$", 
-      "dest": "/api/index.js" 
+    {
+      "src": "^/blogs$",
+      "dest": "/api/index.js"
     },
-    { 
-      "src": "^/contact$", 
-      "dest": "/api/index.js" 
+    {
+      "src": "^/about$",
+      "dest": "/api/index.js"
     },
-    { 
-      "src": "^/winners$", 
-      "dest": "/api/index.js" 
+    {
+      "src": "^/contact$",
+      "dest": "/api/index.js"
     },
-    { 
-      "src": "^/blogs/.*$", 
-      "dest": "/api/index.js" 
+    {
+      "src": "^/winners$",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "^/blogs/.*$",
+      "dest": "/api/index.js"
     },
     {
       "src": "^/api/(.*)$",
@@ -73,11 +73,11 @@
     },
     {
       "src": "^/api/blog/(.*)$",
-      "dest": "/api/blogRoutes.js"
+      "dest": "/api/routes/blogRoutes.js"
     },
     {
       "src": "^/blog/([a-zA-Z0-9]+)$",
-      "dest": "/api/blogRoutes.js"
+      "dest": "/api/routes/blogRoutes.js"
     },
     {
       "src": "^/api/(.*)$",
