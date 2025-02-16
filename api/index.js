@@ -12,11 +12,13 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const multerS3 = require("multer-s3");
 
-
+// Import routes after defining app
+const blogRoutes = require("./routes/blogRoutes"); 
 
 dotenv.config();
 
 const app = express();
+app.use("/api/blog", blogRoutes); // ✅ Now this works
 app.use(express.json());
 app.use(cors());
 app.use(compression());
