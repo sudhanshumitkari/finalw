@@ -76,7 +76,7 @@
       "dest": "/public/$1"
     },
     {
-      "src": "^/blog/([a-zA-Z0-9]+)$",
+      "src": "^/blog//([a-zA-Z0-9]+)$",
       "dest": "/api/index.js"
     }
     
