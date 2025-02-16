@@ -15,6 +15,6 @@ const auth = (req, res, next) => {
   } catch (error) {
     res.status(403).json({ message: "❌ Invalid or Expired Token" });
   }
-};zz
+};
 
 module.exports = auth;

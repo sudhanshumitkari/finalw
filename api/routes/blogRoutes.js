@@ -1,7 +1,6 @@
 const express = require("express");
 const multer = require("multer");
 const { S3Client, PutObjectCommand, DeleteObjectCommand } = require("@aws-sdk/client-s3");
-const Blog = require("../models/Blog");
 const auth = require("../middleware/auth");
 
 const router = express.Router();
