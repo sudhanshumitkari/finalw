@@ -52,10 +52,6 @@
       "dest": "/api/blogRoutes.js"
     },
     {
-      "src": "^/blogs/([a-zA-Z0-9]+)$",
-      "dest": "/api/blogRoutes.js"
-    },
-    {
       "src": "^/robots\\.txt$",
       "dest": "/public/robots.txt"
     },
@@ -74,11 +70,6 @@
     {
       "src": "/(.*)",
       "dest": "/public/$1"
-    },
-    {
-      "src": "^/blog//([a-zA-Z0-9]+)$",
-      "dest": "/api/index.js"
     }
-    
   ]
 }
