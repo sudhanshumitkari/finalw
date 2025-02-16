@@ -24,48 +24,44 @@
       "dest": "/api/blogRoutes.js"
     },
     {
-      "src": "^/home$",
-      "dest": "/public/home.html"
-    },
-    {
       "src": "^/how-to-play$",
-      "dest": "/public/how-to-play.html"
+      "dest": "/how-to-play.html"
     },
     {
-      "src": "/blogs",
-      "dest": "/blogs.html"
+      "src": "^/home$",
+      "dest": "/index.html"
     },
     {
       "src": "^/about$",
-      "dest": "/public/about.html"
+      "dest": "/about.html"
     },
     {
       "src": "^/contact$",
-      "dest": "/public/contact.html"
+      "dest": "/contact.html"
     },
     {
       "src": "^/winners$",
-      "dest": "/public/winners.html"
+      "dest": "/winners.html"
     },
     {
       "src": "^/robots\\.txt$",
-      "dest": "/public/robots.txt"
+      "dest": "/robots.txt"
     },
     {
       "src": "^/sitemap\\.xml$",
-      "dest": "/public/sitemap.xml"
+      "dest": "/sitemap.xml"
     },
     {
       "src": "^/$",
-      "dest": "/public/index.html"
+      "dest": "/index.html"
     },
     {
       "src": "/uploads/(.*)",
-      "dest": "/public/uploads/$1"
+      "dest": "/uploads/$1"
     },
     {
       "src": "/(.*)",
-      "dest": "/public/$1"
+      "dest": "/$1"
     }
   ]
 }
