@@ -12,8 +12,8 @@
   ],
   "routes": [
     {
-      "source": "/blog/:id",
-      "destination": "/api/blog/:id"
+      "src": "/blog/:id",
+      "dest": "/api/blog/:id"
     },
     {
       "src": "/api/blog/:id",
