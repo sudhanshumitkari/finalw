@@ -20,7 +20,7 @@
       "dest": "/api/index.js" 
     },
     {
-      "src": "^/blog/(.*)$",
+      "src": "^/api/blog/(.*)$",
       "dest": "/api/blogRoutes.js"
     },    
     { 
