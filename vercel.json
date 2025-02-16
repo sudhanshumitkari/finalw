@@ -10,6 +10,14 @@
       "use": "@vercel/static"
     }
   ],
+  
+  "rewrites": [
+    {
+      "source": "/blog/:id",
+      "destination": "/index.html"
+    }
+  ],
+
   "routes": [
     {
       "src": "^/home$",
@@ -17,10 +25,6 @@
     },
     {
       "src": "^/how-to-play$",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "^/blogs$",
       "dest": "/api/index.js"
     },
     {
@@ -36,20 +40,12 @@
       "dest": "/api/index.js"
     },
     {
-      "src": "^/blogs/.*$",
-      "dest": "/api/index.js"
+      "src": "^/api/blog/([a-fA-F0-9]{24})$",
+      "dest": "/api/routes/blogRoutes.js"
     },
     {
-      "src": "^/api/(.*)$",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "^/blogs$",
-      "dest": "/api/blogRoutes.js"
-    },
-    {
-      "src": "^/blogs/.*$",
-      "dest": "/api/blogRoutes.js"
+      "src": "^/api/blogs$",
+      "dest": "/api/routes/blogRoutes.js"
     },
     {
       "src": "^/robots\\.txt$",
@@ -70,22 +66,6 @@
     {
       "src": "/(.*)",
       "dest": "/public/$1"
-    },
-    {
-      "src": "^/api/blog/(.*)$",
-      "dest": "/api/routes/blogRoutes.js"
-    },
-    {
-      "src": "^/blog/([a-zA-Z0-9]+)$",
-      "dest": "/api/routes/blogRoutes.js"
-    },
-    {
-      "src": "^/api/blog/([a-fA-F0-9]{24})$",
-      "dest": "/api/blogRoutes.js"
-    },
-    {
-      "src": "^/api/(.*)$",
-      "dest": "/api/index.js"
     }
   ]
 }
