@@ -25,6 +25,7 @@ app.use(bodyParser.json());
 
 
 
+
 // ✅ Ensure JWT Secret is Set
 if (!process.env.JWT_SECRET) {
   console.error("❌ ERROR: JWT_SECRET is missing from .env file!");
