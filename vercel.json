@@ -52,7 +52,7 @@
       "dest": "/api/blogRoutes.js"
     },
     {
-       "src": "^/blog/.*$",
+      "src": "^/blog/([a-zA-Z0-9]+)$",
       "dest": "/api/blogRoutes.js"
     },
     {
