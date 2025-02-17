@@ -19,12 +19,11 @@ const blogRoutes = require("./routes/blogRoutes");
 dotenv.config();
 
 const app = express();
-app.use("/api/blog", blogRoutes); // ✅ Now this works
 app.use(express.json());
 app.use(cors());
 app.use(compression());
 app.use(bodyParser.json());
-
+app.use("/api/blogs", blogRoutes); 
 
 
 
@@ -325,8 +324,14 @@ app.delete("/api/blogs/:id", async (req, res) => {
   }
 });
 
+
+// Connect to MongoDB
+mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true });
+
 // ✅ Serve individual blog pages
 
+// ✅ Static File Serving & Redirects
+app.use(express.static(path.join(__dirname, "../public")));
 
 
 // ✅ Serve Individual Blog Pages (Including News Items)
@@ -749,8 +754,8 @@ app.get("/blog/:id", async (req, res) => {
 
 
 
-// ✅ Static File Serving & Redirects
-app.use(express.static(path.join(__dirname, "../public")));
+
+
 
 // ✅ Redirect Routes
 const redirects = {
