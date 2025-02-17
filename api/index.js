@@ -19,7 +19,7 @@ const blogRoutes = require("./routes/blogRoutes");
 dotenv.config();
 
 const app = express();
-app.use("/api/blog", blogRoutes); // ✅ Now this works
+app.use("/blog", blogRoutes); // ✅ Now this works
 app.use(express.json());
 app.use(cors());
 app.use(compression());
