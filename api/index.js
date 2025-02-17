@@ -11,7 +11,7 @@ const dotenv = require("dotenv");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const multerS3 = require("multer-s3");
-const blogRoutes = require("./routes/blogRoutes"); 
+const blogRoutes = require("./routes/blogRoutes");
 
 
 // Import routes after defining app
@@ -23,7 +23,7 @@ app.use(express.json());
 app.use(cors());
 app.use(compression());
 app.use(bodyParser.json());
-app.use("/api/blogs", blogRoutes); 
+app.use("/api/blogs", blogRoutes);
 
 
 
@@ -379,8 +379,7 @@ app.get("/blog/:id", async (req, res) => {
       )
       .join("");
 
-    // ✅ Send HTML Response
-    res.send(`
+    const htmlResponse = `
     <!DOCTYPE html>
       <html lang="en">
       <head>
@@ -741,12 +740,12 @@ app.get("/blog/:id", async (req, res) => {
     <script type="module" src="/js/scripts.js"></script>
 
 </body>
-</html>
+</html> `;
 
-
-
-    `);
+    // Send the HTML response
+    res.send(htmlResponse);
   } catch (error) {
+    console.error(error);
     res.status(500).json({ error: "❌ Internal Server Error" });
   }
 });
@@ -811,7 +810,7 @@ app.get("/robots.txt", (req, res) => {
 // ✅ Generate and Serve sitemap.xml
 app.get("/sitemap.xml", async (req, res) => {
   try {
-  
+
     const links = [
       { url: "/home", changefreq: "daily", priority: 1.0 },
       { url: "/how-to-play", changefreq: "weekly", priority: 0.8 },
