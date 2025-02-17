@@ -326,6 +326,11 @@ app.delete("/api/blogs/:id", async (req, res) => {
 });
 
 // ✅ Serve individual blog pages
+
+
+
+// ✅ Serve Individual Blog Pages (Including News Items)
+// ✅ Serve Individual Blog Pages (Including Additional Content)
 app.get("/blog/:id", async (req, res) => {
   try {
     const { id } = req.params;
