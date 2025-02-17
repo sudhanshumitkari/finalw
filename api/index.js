@@ -752,10 +752,6 @@ app.get("/blog/:id", async (req, res) => {
 
 
 
-
-
-
-
 // ✅ Redirect Routes
 const redirects = {
   "/index.html": "/home",
