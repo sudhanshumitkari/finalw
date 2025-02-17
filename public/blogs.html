@@ -206,7 +206,7 @@
         blogs = await response.json();
 
         if (blogs.length === 0) {
-          blogsContainer.innerHTML = '<p>No blogs available. Please add some blogs from the admin portal.</p>';
+          blogsContainer.innerHTML = '<p>No blogs available.</p>';
           return;
         }
 
