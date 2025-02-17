@@ -19,7 +19,7 @@ const blogRoutes = require("./routes/blogRoutes");
 dotenv.config();
 
 const app = express();
-app.use("/blog", blogRoutes); // ✅ Now this works
+app.use("/api/blog", blogRoutes); // ✅ Now this works
 app.use(express.json());
 app.use(cors());
 app.use(compression());
@@ -806,7 +806,9 @@ app.get("/robots.txt", (req, res) => {
 // ✅ Generate and Serve sitemap.xml
 app.get("/sitemap.xml", async (req, res) => {
   try {
-  
+    const blogPosts = await Blog.find({}, "title");
+    const blogLinks = blogPosts.map((post) => ({ url: `/blogs/${post._id}`, changefreq: "monthly", priority: 0.6 }));
+
     const links = [
       { url: "/home", changefreq: "daily", priority: 1.0 },
       { url: "/how-to-play", changefreq: "weekly", priority: 0.8 },
