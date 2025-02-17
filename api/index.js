@@ -750,10 +750,6 @@ app.get("/blog/:id", async (req, res) => {
   }
 });
 
-// Catch-all route (should be defined last)
-app.get('*', (req, res) => {
-  res.status(404).send('Page not found');
-});
 
 
 
