@@ -346,11 +346,15 @@
 </head>
 
 <body>
-
-    <header>
-        <h2>Admin Panel</h2>
-        <button onclick="logout()">Logout</button>
+    
+    <header style="display: flex; justify-content: flex-end; padding: 10px; background: rgba(0, 0, 0, 0.1);">
+        <button id="authButton" 
+            style="padding: 10px 20px; border: none; border-radius: 5px; background-color: #007acc; color: #fff; cursor: pointer; font-size: 1rem;" 
+            onclick="logout()">
+            Logout
+        </button>
     </header>
+    
 
     <div class="container">
         <a href="blogs.html" target="_blank">View Published Blogs</a>
