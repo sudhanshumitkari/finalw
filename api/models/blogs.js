@@ -31,6 +31,7 @@ const NewsItemSchema = new mongoose.Schema({
   },
 });
 
+// ✅ Define Blog Schema
 const BlogSchema = new mongoose.Schema(
   {
     title: {
@@ -46,20 +47,17 @@ const BlogSchema = new mongoose.Schema(
     content: {
       type: String,
       required: [true, "Content is required"],
-      minlength: [20, "Content must be at least 20 characters long"],
     },
     imageUrl: {
       type: String,
       required: [true, "Image URL is required"],
       validate: {
-        validator: function (v) {
-          return /^https?:\/\/.+\.(jpg|jpeg|png|webp|svg|gif)$/i.test(v);
-        },
+        validator: (v) => /^https?:\/\/.+\.(jpg|jpeg|png|webp|svg|gif)$/i.test(v),
         message: "Invalid image URL format",
       },
     },
-    additionalContent: [AdditionalContentSchema], // ✅ Stores dynamic content (headings, paragraphs, images)
-    newsItems: [NewsItemSchema], // ✅ Stores multiple news items for a blog
+    additionalContent: [AdditionalContentSchema], // ✅ Dynamic content (headings, paragraphs, images)
+    newsItems: [NewsItemSchema], // ✅ Multiple news items for a blog
   },
   { timestamps: true }
 );
@@ -72,21 +70,24 @@ BlogSchema.pre("save", function (next) {
   next();
 });
 
-// ✅ Indexing for Better Performance
+// ✅ Indexing for Performance
 BlogSchema.index({ title: 1, slug: 1 });
 
-/** 🔥 FIX: Ensure news items can be added dynamically */
+/** 🔥 Ensure news items can be added dynamically */
 BlogSchema.methods.addNewsItem = async function (newsItem) {
   this.newsItems.push(newsItem);
   await this.save();
   return this;
 };
 
-/** 🔥 FIX: Ensure old news can be removed dynamically */
+/** 🔥 Ensure old news items can be removed dynamically */
 BlogSchema.methods.removeNewsItem = async function (newsId) {
-  this.newsItems = this.newsItems.filter(item => item._id.toString() !== newsId);
+  this.newsItems = this.newsItems.filter((item) => item._id.toString() !== newsId);
   await this.save();
   return this;
 };
 
-module.exports = mongoose.model("blog", BlogSchema);
+// ✅ Fix: Prevent multiple model declaration errors
+const Blog = mongoose.models.Blog || mongoose.model("Blog", BlogSchema);
+
+module.exports = Blog;

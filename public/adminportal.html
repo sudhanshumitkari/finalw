@@ -346,15 +346,15 @@
 </head>
 
 <body>
-    
+
     <header style="display: flex; justify-content: flex-end; padding: 10px; background: rgba(0, 0, 0, 0.1);">
-        <button id="authButton" 
-            style="padding: 10px 20px; border: none; border-radius: 5px; background-color: #007acc; color: #fff; cursor: pointer; font-size: 1rem;" 
+        <button id="authButton"
+            style="padding: 10px 20px; border: none; border-radius: 5px; background-color: #007acc; color: #fff; cursor: pointer; font-size: 1rem;"
             onclick="logout()">
             Logout
         </button>
     </header>
-    
+
 
     <div class="container">
         <a href="blogs.html" target="_blank">View Published Blogs</a>
@@ -555,7 +555,6 @@
             document.getElementById("editModal").style.display = "block";
         }
 
-        // Save Edited Blog
         document.getElementById("editForm").addEventListener("submit", async (e) => {
             e.preventDefault();
 
@@ -563,32 +562,49 @@
             const formData = new FormData();
             formData.append("title", document.getElementById("editTitle").value);
             formData.append("content", document.getElementById("editContent").value);
-            const imageFile = document.getElementById("editImage").files[0];
-            if (imageFile) {
-                formData.append("image", imageFile);
+
+            // ✅ Handle Main Image Update (Replace, Not Append)
+            const imageInput = document.getElementById("editImage");
+            if (imageInput.files.length > 0) {
+                const file = imageInput.files[0];
+
+                // ✅ Check Image Size (Max 400KB)
+                if (file.size > 400 * 1024) {
+                    alert("❌ Image size must be under 400KB.");
+                    return;
+                }
+
+                formData.append("image", file);
+            } else {
+                formData.append("keepExistingImage", "true"); // Avoid duplicate uploads
             }
 
-            // Collect additional edited content
+            // ✅ Handle Additional Content (Images + Text)
             const additionalContent = [];
             document.querySelectorAll("#additionalContentItems .additional-content-item").forEach(item => {
                 const type = item.dataset.type;
                 if (type === "image") {
                     const fileInput = item.querySelector("input[type='file']");
-                    if (fileInput.files[0]) {
-                        additionalContent.push({ type, value: fileInput.files[0] });
+                    if (fileInput.files.length > 0) {
+                        const file = fileInput.files[0];
+
+                        // ✅ Validate Image Size (Max 400KB)
+                        if (file.size > 400 * 1024) {
+                            alert("❌ Image size must be under 400KB.");
+                            return;
+                        }
+
+                        formData.append("additionalImages", file);
                     }
                 } else {
                     additionalContent.push({ type, value: item.querySelector("textarea").value });
                 }
             });
 
+            // ✅ Append Additional Content to FormData
             additionalContent.forEach((content, index) => {
-                if (content.type === "image") {
-                    formData.append(`additionalImages`, content.value);
-                } else {
-                    formData.append(`additionalContent[${index}][type]`, content.type);
-                    formData.append(`additionalContent[${index}][value]`, content.value);
-                }
+                formData.append(`additionalContent[${index}][type]`, content.type);
+                formData.append(`additionalContent[${index}][value]`, content.value);
             });
 
             try {
@@ -606,6 +622,7 @@
                 console.error("❌ Error updating blog:", error);
             }
         });
+
 
         // Close Modal
         document.getElementById("closeEditModal").addEventListener("click", () => {
