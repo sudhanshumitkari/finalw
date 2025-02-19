@@ -21,7 +21,13 @@ dotenv.config();
 const app = express();
 app.use("/api/blog", blogRoutes); // ✅ Now this works
 app.use(express.json());
-app.use(cors());
+// ✅ Enable CORS (Allow S3 Access)
+app.use(cors({
+  origin: "*", // Or specify your frontend URL instead of "*"
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
 app.use(compression());
 app.use(bodyParser.json());
 
