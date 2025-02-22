@@ -12,6 +12,10 @@ const AdditionalContentSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  order: {
+    type: Number, // ✅ Added order field to maintain sequence
+    required: true,
+  },
 });
 
 // ✅ Define Schema for News Items
@@ -31,7 +35,6 @@ const NewsItemSchema = new mongoose.Schema({
   },
 });
 
-// ✅ Define Blog Schema
 const BlogSchema = new mongoose.Schema(
   {
     title: {
@@ -47,17 +50,20 @@ const BlogSchema = new mongoose.Schema(
     content: {
       type: String,
       required: [true, "Content is required"],
+      minlength: [20, "Content must be at least 20 characters long"],
     },
     imageUrl: {
       type: String,
       required: [true, "Image URL is required"],
       validate: {
-        validator: (v) => /^https?:\/\/.+\.(jpg|jpeg|png|webp|svg|gif)$/i.test(v),
+        validator: function (v) {
+          return /^https?:\/\/.+\.(jpg|jpeg|png|webp|svg|gif)$/i.test(v);
+        },
         message: "Invalid image URL format",
       },
     },
-    additionalContent: [AdditionalContentSchema], // ✅ Dynamic content (headings, paragraphs, images)
-    newsItems: [NewsItemSchema], // ✅ Multiple news items for a blog
+    additionalContent: [AdditionalContentSchema], // ✅ Stores dynamic content (headings, paragraphs, images)
+    newsItems: [NewsItemSchema], // ✅ Stores multiple news items for a blog
   },
   { timestamps: true }
 );
@@ -70,24 +76,28 @@ BlogSchema.pre("save", function (next) {
   next();
 });
 
-// ✅ Indexing for Performance
+// ✅ Indexing for Better Performance
 BlogSchema.index({ title: 1, slug: 1 });
 
-/** 🔥 Ensure news items can be added dynamically */
+/** 🔥 FIX: Ensure news items can be added dynamically */
 BlogSchema.methods.addNewsItem = async function (newsItem) {
   this.newsItems.push(newsItem);
   await this.save();
   return this;
 };
 
-/** 🔥 Ensure old news items can be removed dynamically */
+/** 🔥 FIX: Ensure old news can be removed dynamically */
 BlogSchema.methods.removeNewsItem = async function (newsId) {
-  this.newsItems = this.newsItems.filter((item) => item._id.toString() !== newsId);
+  this.newsItems = this.newsItems.filter(item => item._id.toString() !== newsId);
   await this.save();
   return this;
 };
 
-// ✅ Fix: Prevent multiple model declaration errors
-const Blog = mongoose.models.Blog || mongoose.model("Blog", BlogSchema);
+/** 🔥 FIX: Ensure additional content follows order */
+BlogSchema.methods.sortAdditionalContent = async function () {
+  this.additionalContent = this.additionalContent.sort((a, b) => a.order - b.order);
+  await this.save();
+  return this;
+};
 
-module.exports = Blog;
+module.exports = mongoose.model("blog", BlogSchema);

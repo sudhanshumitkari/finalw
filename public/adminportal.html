@@ -347,14 +347,10 @@
 
 <body>
 
-    <header style="display: flex; justify-content: flex-end; padding: 10px; background: rgba(0, 0, 0, 0.1);">
-        <button id="authButton"
-            style="padding: 10px 20px; border: none; border-radius: 5px; background-color: #007acc; color: #fff; cursor: pointer; font-size: 1rem;"
-            onclick="logout()">
-            Logout
-        </button>
+    <header>
+        <h2>Admin Panel</h2>
+        <button onclick="logout()">Logout</button>
     </header>
-
 
     <div class="container">
         <a href="blogs.html" target="_blank">View Published Blogs</a>
@@ -401,7 +397,12 @@
             <label>Title:</label>
             <input type="text" id="editTitle" required>
 
-            <label>Upload New Main Image:</label>
+            <label>Current Main Image:</label>
+            <div id="editMainImageContainer">
+                <img id="editMainImage" src="" alt="Current Image" width="200">
+            </div>
+
+            <label>Replace Main Image:</label>
             <input type="file" id="editImage" accept="image/*">
 
             <label>Content:</label>
@@ -409,7 +410,6 @@
 
             <h3>Additional Content</h3>
             <div id="additionalContentItems"></div>
-            <button type="button" id="addContentItem">Add Content</button>
 
             <button type="submit">Save Changes</button>
             <button type="button" id="closeEditModal">Cancel</button>
@@ -436,12 +436,9 @@
         }
 
 
-
         document.addEventListener("DOMContentLoaded", () => {
             loadBlogs();
         });
-
-
 
         function addAdditionalContent(type) {
             const container = document.getElementById("additionalContent");
@@ -471,7 +468,6 @@
         document.getElementById("addParagraph").addEventListener("click", () => addAdditionalContent("paragraph"));
         document.getElementById("addImage").addEventListener("click", () => addAdditionalContent("image"));
 
-        // ✅ Load Blogs
         async function loadBlogs() {
             try {
                 const response = await fetch("/api/blogs");
@@ -479,7 +475,7 @@
 
                 const blogs = await response.json();
                 const blogsList = document.getElementById("blogsList");
-                blogsList.innerHTML = "";
+                blogsList.innerHTML = ""; // ✅ Clear previous blogs
 
                 blogs.forEach(blog => {
                     const blogItem = document.createElement("div");
@@ -523,10 +519,16 @@
             }
         }
 
+        // ✅ Open Edit Modal and Load Existing Data
         function openEditModal(blog) {
             document.getElementById("editId").value = blog._id;
             document.getElementById("editTitle").value = blog.title;
             document.getElementById("editContent").value = blog.content;
+
+            // ✅ Load existing main image
+            const mainImageContainer = document.getElementById("editMainImageContainer");
+            mainImageContainer.innerHTML = blog.imageUrl ?
+                `<img src="${blog.imageUrl}" alt="Current Image" width="200">` : "No image available";
 
             const additionalContentContainer = document.getElementById("additionalContentItems");
             additionalContentContainer.innerHTML = "";
@@ -538,10 +540,17 @@
 
                 let contentHtml = "";
                 if (content.type === "image") {
-                    contentHtml = `<label>Upload New Image:</label><input type="file" accept="image/*">`;
+                    contentHtml = `
+                <label>Current Image:</label>
+                <img src="${content.value}" alt="Current Image" width="200">
+                <label>Replace Image:</label>
+                <input type="file" class="editImageInput" accept="image/*">
+            `;
                 } else {
-                    contentHtml = `<label>${content.type.charAt(0).toUpperCase() + content.type.slice(1)}:</label>
-                           <textarea rows="3">${content.value}</textarea>`;
+                    contentHtml = `
+                <label>${content.type.charAt(0).toUpperCase() + content.type.slice(1)}:</label>
+                <textarea rows="3">${content.value}</textarea>
+            `;
                 }
 
                 div.innerHTML = `${contentHtml} <button type="button" class="remove-btn">Remove</button>`;
@@ -555,6 +564,9 @@
             document.getElementById("editModal").style.display = "block";
         }
 
+        // Save Edited Blog
+
+        // ✅ Save Edited Blog
         document.getElementById("editForm").addEventListener("submit", async (e) => {
             e.preventDefault();
 
@@ -563,49 +575,46 @@
             formData.append("title", document.getElementById("editTitle").value);
             formData.append("content", document.getElementById("editContent").value);
 
-            // ✅ Handle Main Image Update (Replace, Not Append)
-            const imageInput = document.getElementById("editImage");
-            if (imageInput.files.length > 0) {
-                const file = imageInput.files[0];
-
-                // ✅ Check Image Size (Max 400KB)
-                if (file.size > 400 * 1024) {
-                    alert("❌ Image size must be under 400KB.");
-                    return;
-                }
-
-                formData.append("image", file);
-            } else {
-                formData.append("keepExistingImage", "true"); // Avoid duplicate uploads
+            // ✅ Handle Main Image Replacement
+            const mainImageInput = document.getElementById("editImage");
+            if (mainImageInput.files.length > 0) {
+                formData.append("image", mainImageInput.files[0]);
             }
 
-            // ✅ Handle Additional Content (Images + Text)
+            // ✅ Collect Updated Additional Content
             const additionalContent = [];
+            const updatedImages = [];
+
             document.querySelectorAll("#additionalContentItems .additional-content-item").forEach(item => {
                 const type = item.dataset.type;
                 if (type === "image") {
-                    const fileInput = item.querySelector("input[type='file']");
+                    const fileInput = item.querySelector(".editImageInput");
                     if (fileInput.files.length > 0) {
-                        const file = fileInput.files[0];
-
-                        // ✅ Validate Image Size (Max 400KB)
-                        if (file.size > 400 * 1024) {
-                            alert("❌ Image size must be under 400KB.");
-                            return;
-                        }
-
-                        formData.append("additionalImages", file);
+                        updatedImages.push(fileInput.files[0]);
+                        additionalContent.push({
+                            type: "image",
+                            value: `image_${updatedImages.length - 1}`
+                        });
+                    } else {
+                        additionalContent.push({
+                            type: "image",
+                            value: item.querySelector("img").src
+                        });
                     }
                 } else {
-                    additionalContent.push({ type, value: item.querySelector("textarea").value });
+                    additionalContent.push({
+                        type,
+                        value: item.querySelector("textarea").value.trim()
+                    });
                 }
             });
 
-            // ✅ Append Additional Content to FormData
-            additionalContent.forEach((content, index) => {
-                formData.append(`additionalContent[${index}][type]`, content.type);
-                formData.append(`additionalContent[${index}][value]`, content.value);
+            // ✅ Append Updated Images
+            updatedImages.forEach((file) => {
+                formData.append("updatedImages", file);
             });
+
+            formData.append("additionalContent", JSON.stringify(additionalContent));
 
             try {
                 const response = await fetch(`/api/blogs/${blogId}`, {
@@ -623,11 +632,11 @@
             }
         });
 
-
-        // Close Modal
+        // ✅ Close Modal Without Saving
         document.getElementById("closeEditModal").addEventListener("click", () => {
             document.getElementById("editModal").style.display = "none";
         });
+
 
         // ✅ Add News Item Dynamically
         document.getElementById("addNewsItem").addEventListener("click", () => {
@@ -648,7 +657,6 @@
                 newsDiv.remove();
             });
         });
-
 
         document.getElementById("blogForm").addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -676,26 +684,32 @@
 
             // ✅ Collect Additional Content Fields Dynamically
             const additionalContent = [];
+            const additionalImages = [];
+
             document.querySelectorAll(".additional-content-item").forEach(item => {
                 const type = item.dataset.type;
                 if (type === "image") {
                     const fileInput = item.querySelector("input[type='file']");
                     if (fileInput.files.length > 0) {
-                        formData.append("additionalImages", fileInput.files[0]);
+                        additionalImages.push(fileInput.files[0]);
+                        additionalContent.push({
+                            type: "image",
+                            value: `image_${additionalImages.length - 1}`,
+                        });
                     }
                 } else {
                     additionalContent.push({
                         type,
-                        value: item.querySelector("textarea, input").value,
+                        value: item.querySelector("textarea").value.trim(),
                     });
                 }
             });
 
-            // Append additional content to FormData
-            additionalContent.forEach((content, index) => {
-                formData.append(`additionalContent[${index}][type]`, content.type);
-                formData.append(`additionalContent[${index}][value]`, content.value);
+            additionalImages.forEach((file) => {
+                formData.append("additionalImages", file);
             });
+
+            formData.append("additionalContent", JSON.stringify(additionalContent));
 
             try {
                 const response = await fetch("/api/blogs", {
@@ -709,9 +723,13 @@
                 }
 
                 alert("✅ Blog added successfully!");
-                document.getElementById("blogForm").reset(); // Clear form fields
-                document.getElementById("rightSectionContent").innerHTML = ""; // Clear added news items
-                loadBlogs(); // Reload the blogs list
+
+                // ✅ Reset form fields properly
+                document.getElementById("blogForm").reset();
+                document.getElementById("rightSectionContent").innerHTML = ""; // ✅ Clear added news items
+                document.getElementById("additionalContent").innerHTML = ""; // ✅ Clear additional content to prevent duplication
+
+                loadBlogs(); // ✅ Reload blogs to update UI
             } catch (error) {
                 console.error("❌ Error:", error);
                 alert("❌ Something went wrong. Please try again.");

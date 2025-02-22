@@ -11,10 +11,8 @@ const dotenv = require("dotenv");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const multerS3 = require("multer-s3");
-const blogRoutes = require("./routes/blogRoutes"); 
-const Blog = require("./models/blogs");
-const router = express.Router();
-const upload = multer({ storage: multer.memoryStorage() });
+const blogRoutes = require("./routes/blogRoutes");
+
 
 // Import routes after defining app
 
@@ -23,13 +21,7 @@ dotenv.config();
 const app = express();
 app.use("/api/blog", blogRoutes); // ✅ Now this works
 app.use(express.json());
-// ✅ Enable CORS (Allow S3 Access)
-app.use(cors({
-  origin: "*", // Or specify your frontend URL instead of "*"
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  allowedHeaders: ["Content-Type", "Authorization"]
-}));
-
+app.use(cors());
 app.use(compression());
 app.use(bodyParser.json());
 
@@ -134,7 +126,23 @@ const s3 = new S3Client({
   },
 });
 
+// ✅ Multer Storage for S3
+const upload = multer({
+  storage: multerS3({
+    s3: s3,
+    bucket: process.env.AWS_BUCKET_NAME,
+    key: (req, file, cb) => {
+      cb(null, Date.now().toString() + "_" + file.originalname);
+    },
+  }),
+});
 
+// ✅ Define allowed fields
+const uploadFields = upload.fields([
+  { name: "image", maxCount: 1 }, // Main image
+  { name: "updatedImages", maxCount: 10 }, // Updated images during edit
+  { name: "additionalImages", maxCount: 10 }, // Additional images during blog creation
+]);
 
 // ✅ MongoDB Schema for Blog
 const blogSchema = new mongoose.Schema(
@@ -159,84 +167,58 @@ const blogSchema = new mongoose.Schema(
   },
   { collection: "blogs" }
 );
-const blogs = mongoose.models.blogs || mongoose.model("blogs", blogSchema);
+const Blog = mongoose.model("Blog", blogSchema);
 
 
-// ✅ Upload Blog API (Supports Additional Content)
-// ✅ Upload Blog API (Supports News Items)
+// ✅ Upload Blog API
+// ✅ Upload Blog API
+// ✅ Upload Blog API (Fixed Carryover Issue)
 app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImages" }]), async (req, res) => {
   try {
-    console.log("Request Body:", req.body);
-    console.log("Uploaded Files:", req.files);
-
     const { title, content, additionalContent, newsItems } = req.body;
 
-    // ✅ Ensure Required Fields Exist
-    if (!title || !content) {
-      return res.status(400).json({ error: "❌ Title and content are required" });
-    }
-
-    // ✅ Ensure Main Image Exists
     if (!req.files || !req.files.image || req.files.image.length === 0) {
       return res.status(400).json({ error: "❌ Main image upload failed" });
     }
 
-    // ✅ Upload Main Image to S3
-    const mainImageKey = `blogs/${Date.now()}-${req.files.image[0].originalname}`;
-    await s3.send(new PutObjectCommand({
-      Bucket: process.env.AWS_BUCKET_NAME,
-      Key: mainImageKey,
-      Body: req.files.image[0].buffer,
-      ContentType: req.files.image[0].mimetype,
-    }));
-
-    const imageUrl = `https://${process.env.AWS_BUCKET_NAME}.s3.amazonaws.com/${mainImageKey}`;
-
-    // ✅ Parse Additional Content
     let additionalContentArray = [];
+    let parsedNewsItems = [];
+
+    // ✅ Ensure additionalContent is correctly parsed
     if (additionalContent) {
       try {
         additionalContentArray = typeof additionalContent === "string" ? JSON.parse(additionalContent) : additionalContent;
-      } catch (error) {
-        console.error("❌ JSON Parsing Error:", error.message);
-        return res.status(400).json({ error: "Invalid additionalContent format" });
+      } catch (err) {
+        return res.status(400).json({ error: "Invalid additionalContent format. Ensure it is valid JSON." });
       }
     }
 
-    // ✅ Handle Additional Images (if provided)
-    if (req.files.additionalImages) {
-      for (const file of req.files.additionalImages) {
-        const imageKey = `blogs/additional/${Date.now()}-${file.originalname}`;
-        await s3.send(new PutObjectCommand({
-          Bucket: process.env.AWS_BUCKET_NAME,
-          Key: imageKey,
-          Body: file.buffer,
-          ContentType: file.mimetype,
-        }));
-
-        additionalContentArray.push({
-          type: "image",
-          value: `https://${process.env.AWS_BUCKET_NAME}.s3.amazonaws.com/${imageKey}`,
-        });
-      }
-    }
-
-    // ✅ Parse News Items
-    let parsedNewsItems = [];
+    // ✅ Ensure newsItems is correctly parsed
     if (newsItems) {
       try {
         parsedNewsItems = typeof newsItems === "string" ? JSON.parse(newsItems) : newsItems;
-      } catch (error) {
-        console.error("❌ JSON Parsing Error (newsItems):", error.message);
+      } catch (err) {
         return res.status(400).json({ error: "Invalid newsItems format" });
       }
     }
 
-    // ✅ Create and Save the Blog Post
+    // ✅ Handle Additional Images
+    if (req.files.additionalImages) {
+      req.files.additionalImages.forEach((file, index) => {
+        const placeholderIndex = additionalContentArray.findIndex(item => item.type === "image" && item.value === `image_${index}`);
+        if (placeholderIndex !== -1) {
+          additionalContentArray[placeholderIndex].value = file.location;
+        } else {
+          additionalContentArray.push({ type: "image", value: file.location });
+        }
+      });
+    }
+
+    // ✅ Create a fresh blog entry (without carrying over previous content)
     const newBlog = new Blog({
       title,
       content,
-      imageUrl, // ✅ AWS S3 Main Image URL
+      imageUrl: req.files.image[0].location,
       additionalContent: additionalContentArray,
       newsItems: parsedNewsItems,
     });
@@ -245,11 +227,9 @@ app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImag
     res.status(201).json({ message: "✅ Blog uploaded successfully", blog: newBlog });
 
   } catch (error) {
-    console.error("❌ Error saving blog:", error);
-    res.status(500).json({ error: "❌ Server error while saving blog" });
+    res.status(500).json({ error: "❌ Server error while saving blog: " + error.message });
   }
 });
-
 
 // ✅ Get All Blogs API
 app.get("/api/blogs", async (_, res) => {
@@ -261,86 +241,61 @@ app.get("/api/blogs", async (_, res) => {
   }
 });
 
-
-
-// ✅ Edit Blog API (Supports News Items & Multiple Images)
-router.put("/api/blogs/:id", upload.fields([{ name: "image" }, { name: "additionalImages" }]), async (req, res) => {
+// ✅ Edit Blog API (Supports Replacing Existing Images in Additional Content)
+// ✅ Edit Blog API (Fixed Accidental Content Carryover)
+app.put("/api/blogs/:id", upload.fields([{ name: "image" }, { name: "additionalImages" }]), async (req, res) => {
   try {
     const { title, content, additionalContent, newsItems } = req.body;
     const blog = await Blog.findById(req.params.id);
     if (!blog) return res.status(404).json({ error: "❌ Blog not found" });
 
-    // ✅ Validate Inputs
     if (!title || !content) {
       return res.status(400).json({ error: "❌ Title and content cannot be empty" });
     }
 
-    // ✅ Parse Additional Content
-    let additionalContentArray = blog.additionalContent || [];
+    let additionalContentArray = [];
+    let parsedNewsItems = [];
+
+    // ✅ Ensure fresh parsing of additionalContent
     if (additionalContent) {
       try {
         additionalContentArray = typeof additionalContent === "string" ? JSON.parse(additionalContent) : additionalContent;
       } catch (error) {
-        return res.status(400).json({ error: "❌ Invalid additionalContent format" });
+        return res.status(400).json({ error: "Invalid additionalContent format" });
       }
     }
 
-    // ✅ Delete Old Additional Images Before Replacing
-    if (req.files?.additionalImages?.length) {
-      for (const item of blog.additionalContent) {
-        if (item.type === "image") {
-          const oldImageKey = item.value.split(".com/")[1];
-          await s3.send(new DeleteObjectCommand({ Bucket: process.env.AWS_BUCKET_NAME, Key: oldImageKey }));
-        }
-      }
-
-      // ✅ Upload New Additional Images
-      const newAdditionalImages = [];
-      for (const file of req.files.additionalImages) {
-        const imageKey = `blogs/additional/${Date.now()}-${file.originalname}`;
-        await s3.send(new PutObjectCommand({
-          Bucket: process.env.AWS_BUCKET_NAME,
-          Key: imageKey,
-          Body: file.buffer,
-          ContentType: file.mimetype,
-        }));
-        newAdditionalImages.push({ type: "image", value: `https://${process.env.AWS_BUCKET_NAME}.s3.amazonaws.com/${imageKey}` });
-      }
-
-      // ✅ Replace Old Images with New Ones
-      additionalContentArray = additionalContentArray.filter(item => item.type !== "image").concat(newAdditionalImages);
-    }
-
-    // ✅ Parse and Update News Items
-    let parsedNewsItems = blog.newsItems || [];
+    // ✅ Ensure fresh parsing of newsItems
     if (newsItems) {
       try {
         parsedNewsItems = typeof newsItems === "string" ? JSON.parse(newsItems) : newsItems;
       } catch (error) {
-        return res.status(400).json({ error: "❌ Invalid newsItems format" });
+        return res.status(400).json({ error: "Invalid newsItems format" });
       }
     }
 
-    // ✅ Delete Old Main Image If a New One Is Uploaded
-    if (req.files?.image?.length) {
-      if (blog.imageUrl) {
-        const oldImageKey = blog.imageUrl.split(".com/")[1];
-        await s3.send(new DeleteObjectCommand({ Bucket: process.env.AWS_BUCKET_NAME, Key: oldImageKey }));
-      }
-
-      // ✅ Upload New Main Image
-      const mainImageKey = `blogs/${Date.now()}-${req.files.image[0].originalname}`;
-      await s3.send(new PutObjectCommand({
-        Bucket: process.env.AWS_BUCKET_NAME,
-        Key: mainImageKey,
-        Body: req.files.image[0].buffer,
-        ContentType: req.files.image[0].mimetype,
-      }));
-
-      blog.imageUrl = `https://${process.env.AWS_BUCKET_NAME}.s3.amazonaws.com/${mainImageKey}`;
+    // ✅ Handle additionalImages (Replace or Add New)
+    if (req.files.additionalImages) {
+      req.files.additionalImages.forEach((file, index) => {
+        const existingIndex = additionalContentArray.findIndex(item => item.type === "image" && item.value.includes(".com/"));
+        if (existingIndex !== -1) {
+          const oldImageKey = additionalContentArray[existingIndex].value.split(".com/")[1];
+          s3.send(new DeleteObjectCommand({ Bucket: process.env.AWS_BUCKET_NAME, Key: oldImageKey }));
+          additionalContentArray[existingIndex].value = file.location;
+        } else {
+          additionalContentArray.push({ type: "image", value: file.location });
+        }
+      });
     }
 
-    // ✅ Update Blog Fields
+    // ✅ Handle Main Image Replacement
+    if (req.files.image) {
+      const oldImageKey = blog.imageUrl.split(".com/")[1];
+      await s3.send(new DeleteObjectCommand({ Bucket: process.env.AWS_BUCKET_NAME, Key: oldImageKey }));
+      blog.imageUrl = req.files.image[0].location;
+    }
+
+    // ✅ Update Blog with Fresh Data
     blog.title = title;
     blog.content = content;
     blog.additionalContent = additionalContentArray;
@@ -350,39 +305,60 @@ router.put("/api/blogs/:id", upload.fields([{ name: "image" }, { name: "addition
     res.status(200).json({ message: "✅ Blog updated successfully", blog });
 
   } catch (error) {
-    console.error("❌ Error updating blog:", error);
     res.status(500).json({ error: "❌ Server error while updating blog" });
   }
 });
 
-
-
+// ✅ Delete Blog API (Including S3 Image & Additional Images)
+// ✅ Delete Blog API (Including S3 Image & Additional Images)
 // ✅ Delete Blog API (Including S3 Image & Additional Images)
 app.delete("/api/blogs/:id", async (req, res) => {
   try {
     const blog = await Blog.findById(req.params.id);
-    if (!blog) return res.status(404).json({ error: "Blog not found" });
+    if (!blog) return res.status(404).json({ error: "❌ Blog not found" });
 
-    // 🔥 Remove Main Blog Image from S3
-    const mainImageKey = blog.imageUrl.split(".com/")[1];
-    await s3.send(new DeleteObjectCommand({ Bucket: process.env.AWS_BUCKET_NAME, Key: mainImageKey }));
+    const deleteOperations = [];
 
-    // 🔥 Remove Additional Images from S3
-    for (const content of blog.additionalContent) {
-      if (content.type === "image") {
-        const imageKey = content.value.split(".com/")[1];
-        await s3.send(new DeleteObjectCommand({ Bucket: process.env.AWS_BUCKET_NAME, Key: imageKey }));
-      }
+    if (blog.imageUrl && blog.imageUrl.includes(".com/")) {
+      const mainImageKey = blog.imageUrl.split(".com/")[1];
+      deleteOperations.push(
+        s3.send(new DeleteObjectCommand({ Bucket: process.env.AWS_BUCKET_NAME, Key: mainImageKey }))
+          .catch(err => console.error("❌ S3 Deletion Error (Main Image):", err))
+      );
     }
 
+    if (Array.isArray(blog.additionalContent)) {
+      blog.additionalContent.forEach((content) => {
+        if (content.type === "image" && typeof content.value === "string" && content.value.includes(".com/")) {
+          const imageKey = content.value.split(".com/")[1];
+          if (imageKey) {
+            deleteOperations.push(
+              s3.send(new DeleteObjectCommand({ Bucket: process.env.AWS_BUCKET_NAME, Key: imageKey }))
+                .catch(err => console.error("❌ S3 Deletion Error (Additional Image):", err))
+            );
+          }
+        }
+      });
+    }
+
+    await Promise.all(deleteOperations);
     await Blog.findByIdAndDelete(req.params.id);
+
     res.status(200).json({ message: "✅ Blog deleted successfully" });
+
   } catch (error) {
-    res.status(500).json({ error: "❌ Error deleting blog" });
+    console.error("❌ Error deleting blog:", error);
+    res.status(500).json({ error: "❌ Server error while deleting blog: " + error.message });
   }
 });
 
+
+
 // ✅ Serve individual blog pages
+
+
+
+// ✅ Serve Individual Blog Pages (Including News Items)
 // ✅ Serve Individual Blog Pages (Including Additional Content)
 app.get("/blog/:id", async (req, res) => {
   try {
@@ -895,4 +871,3 @@ app.get("/sitemap.xml", async (req, res) => {
 // ✅ Start the Server
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
-
