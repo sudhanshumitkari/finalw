@@ -137,11 +137,10 @@ const upload = multer({
   }),
 });
 
-// ✅ Define allowed fields
 const uploadFields = upload.fields([
-  { name: "image", maxCount: 1 }, // Main image
-  { name: "updatedImages", maxCount: 10 }, // Updated images during edit
-  { name: "additionalImages", maxCount: 10 }, // Additional images during blog creation
+  { name: "image", maxCount: 1 },
+  { name: "updatedImages", maxCount: 10 },
+  { name: "additionalImages", maxCount: 10 },
 ]);
 
 // ✅ MongoDB Schema for Blog
@@ -149,11 +148,11 @@ const blogSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },
     content: { type: String, required: true },
-    imageUrl: { type: String, required: true }, // Main Blog Image URL
+    imageUrl: { type: String, required: true },
     additionalContent: [
       {
         type: { type: String, enum: ["title", "heading", "paragraph", "image"] },
-        value: { type: String, required: true }, // Text or Image URL
+        value: { type: String, required: true },
       },
     ],
     newsItems: [
@@ -172,41 +171,32 @@ const Blog = mongoose.model("Blog", blogSchema);
 
 // ✅ Upload Blog API
 // ✅ Upload Blog API
-app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImages" }]), async (req, res) => {
+app.post("/api/blogs", uploadFields, async (req, res) => {
   try {
-    const { title, content, additionalContent, newsItems } = req.body;
+    let { title, content, additionalContent, newsItems } = req.body;
 
     if (!req.files || !req.files.image || req.files.image.length === 0) {
       return res.status(400).json({ error: "❌ Main image upload failed" });
     }
 
-    // ✅ Ensure fresh parsing of additionalContent
     let additionalContentArray = [];
     if (additionalContent) {
       try {
-        additionalContentArray = typeof additionalContent === "string" ? JSON.parse(additionalContent) : [...additionalContent];
+        additionalContentArray = JSON.parse(additionalContent);
       } catch (err) {
-        return res.status(400).json({ error: "Invalid additionalContent format. Ensure it is valid JSON." });
+        return res.status(400).json({ error: "Invalid additionalContent format." });
       }
     }
 
-    // ✅ Ensure fresh parsing of newsItems
     let parsedNewsItems = [];
     if (newsItems) {
       try {
-        parsedNewsItems = typeof newsItems === "string" ? JSON.parse(newsItems) : [...newsItems];
+        parsedNewsItems = JSON.parse(newsItems);
       } catch (err) {
         return res.status(400).json({ error: "Invalid newsItems format" });
       }
     }
 
-    // ✅ Ensure additionalContentArray is completely reset per request
-    additionalContentArray = additionalContentArray.map((item) => ({
-      type: item.type,
-      value: item.value,
-    }));
-
-    // ✅ Handle Additional Images
     if (req.files.additionalImages) {
       req.files.additionalImages.forEach((file, index) => {
         const placeholderIndex = additionalContentArray.findIndex(item => item.type === "image" && item.value === `image_${index}`);
@@ -218,18 +208,25 @@ app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImag
       });
     }
 
-    // ✅ Create a fresh blog entry (without carrying over previous content)
     const newBlog = new Blog({
       title,
       content,
       imageUrl: req.files.image[0].location,
-      additionalContent: additionalContentArray,  // Ensuring it's fresh
-      newsItems: parsedNewsItems,  // Ensuring it's fresh
+      additionalContent: additionalContentArray,
+      newsItems: parsedNewsItems,
     });
 
     await newBlog.save();
-    res.status(201).json({ message: "✅ Blog uploaded successfully", blog: newBlog });
 
+    // ✅ Clear variables after saving the blog to ensure no carryover
+    title = "";
+    content = "";
+    additionalContentArray = [];
+    parsedNewsItems = [];
+    req.body = {};
+    req.files = {};
+
+    res.status(201).json({ message: "✅ Blog uploaded successfully", blog: newBlog });
   } catch (error) {
     res.status(500).json({ error: "❌ Server error while saving blog: " + error.message });
   }
