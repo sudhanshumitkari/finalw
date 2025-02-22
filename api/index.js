@@ -172,7 +172,6 @@ const Blog = mongoose.model("Blog", blogSchema);
 
 // ✅ Upload Blog API
 // ✅ Upload Blog API
-// ✅ Upload Blog API (Fixed Carryover Issue)
 app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImages" }]), async (req, res) => {
   try {
     const { title, content, additionalContent, newsItems } = req.body;
@@ -181,26 +180,31 @@ app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImag
       return res.status(400).json({ error: "❌ Main image upload failed" });
     }
 
+    // ✅ Ensure fresh parsing of additionalContent
     let additionalContentArray = [];
-    let parsedNewsItems = [];
-
-    // ✅ Ensure additionalContent is correctly parsed
     if (additionalContent) {
       try {
-        additionalContentArray = typeof additionalContent === "string" ? JSON.parse(additionalContent) : additionalContent;
+        additionalContentArray = typeof additionalContent === "string" ? JSON.parse(additionalContent) : [...additionalContent];
       } catch (err) {
         return res.status(400).json({ error: "Invalid additionalContent format. Ensure it is valid JSON." });
       }
     }
 
-    // ✅ Ensure newsItems is correctly parsed
+    // ✅ Ensure fresh parsing of newsItems
+    let parsedNewsItems = [];
     if (newsItems) {
       try {
-        parsedNewsItems = typeof newsItems === "string" ? JSON.parse(newsItems) : newsItems;
+        parsedNewsItems = typeof newsItems === "string" ? JSON.parse(newsItems) : [...newsItems];
       } catch (err) {
         return res.status(400).json({ error: "Invalid newsItems format" });
       }
     }
+
+    // ✅ Ensure additionalContentArray is completely reset per request
+    additionalContentArray = additionalContentArray.map((item) => ({
+      type: item.type,
+      value: item.value,
+    }));
 
     // ✅ Handle Additional Images
     if (req.files.additionalImages) {
@@ -219,8 +223,8 @@ app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImag
       title,
       content,
       imageUrl: req.files.image[0].location,
-      additionalContent: additionalContentArray,
-      newsItems: parsedNewsItems,
+      additionalContent: additionalContentArray,  // Ensuring it's fresh
+      newsItems: parsedNewsItems,  // Ensuring it's fresh
     });
 
     await newBlog.save();
