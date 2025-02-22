@@ -59,6 +59,9 @@ router.post("/add", auth, upload.fields([{ name: "image" }, { name: "additionalI
     const newBlog = new Blog({ title, content, imageUrl: mainImageUrl, additionalContent: additionalContentArray, newsItems: newsItemsArray });
     await newBlog.save();
 
+    // ✅ Clear Variables to Prevent Data Carryover
+    newBlog.clearFieldsAfterSave();
+
     res.status(201).json({ message: "✅ Blog added successfully", blog: newBlog });
   } catch (error) {
     console.error("❌ Error Uploading Blog:", error);
