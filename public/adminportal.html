@@ -699,12 +699,13 @@
                     }
                 } else {
                     const value = item.querySelector("textarea").value.trim();
-                    if (value) {
+                    if (value) {  // ✅ Prevent empty values from being added
                         additionalContent.push({ type, value });
                     }
                 }
             });
 
+            // ✅ Append additional images
             additionalImages.forEach((file) => {
                 formData.append("additionalImages", file);
             });
@@ -724,16 +725,10 @@
 
                 alert("✅ Blog added successfully!");
 
-                // ✅ Completely reset the form and variables
+                // ✅ Fix: Reset additional content container after each submission
                 document.getElementById("blogForm").reset();
                 document.getElementById("rightSectionContent").innerHTML = ""; // ✅ Clear added news items
-                document.getElementById("additionalContent").innerHTML = ""; // ✅ Clear additional content
-                document.getElementById("image").value = ""; // ✅ Clear main image input
-
-                // ✅ Clear dynamically added images
-                document.querySelectorAll(".additional-content-item input[type='file']").forEach(input => {
-                    input.value = "";
-                });
+                document.getElementById("additionalContent").innerHTML = ""; // ✅ Clear additional content to prevent duplication
 
                 loadBlogs(); // ✅ Reload blogs to update UI
             } catch (error) {

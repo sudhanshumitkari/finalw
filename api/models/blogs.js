@@ -100,4 +100,13 @@ BlogSchema.methods.sortAdditionalContent = async function () {
   return this;
 };
 
-module.exports = mongoose.model("blog", BlogSchema);
+/** 🔥 FIX: Clear variables after saving */
+BlogSchema.methods.clearFieldsAfterSave = function () {
+  this.title = "";
+  this.content = "";
+  this.imageUrl = "";
+  this.additionalContent = [];
+  this.newsItems = [];
+};
+
+module.exports = mongoose.model("Blog", BlogSchema);

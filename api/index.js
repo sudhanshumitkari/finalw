@@ -137,10 +137,11 @@ const upload = multer({
   }),
 });
 
+// ✅ Define allowed fields
 const uploadFields = upload.fields([
-  { name: "image", maxCount: 1 },
-  { name: "updatedImages", maxCount: 10 },
-  { name: "additionalImages", maxCount: 10 },
+  { name: "image", maxCount: 1 }, // Main image
+  { name: "updatedImages", maxCount: 10 }, // Updated images during edit
+  { name: "additionalImages", maxCount: 10 }, // Additional images during blog creation
 ]);
 
 // ✅ MongoDB Schema for Blog
@@ -148,11 +149,11 @@ const blogSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },
     content: { type: String, required: true },
-    imageUrl: { type: String, required: true },
+    imageUrl: { type: String, required: true }, // Main Blog Image URL
     additionalContent: [
       {
         type: { type: String, enum: ["title", "heading", "paragraph", "image"] },
-        value: { type: String, required: true },
+        value: { type: String, required: true }, // Text or Image URL
       },
     ],
     newsItems: [
@@ -171,32 +172,37 @@ const Blog = mongoose.model("Blog", blogSchema);
 
 // ✅ Upload Blog API
 // ✅ Upload Blog API
-app.post("/api/blogs", uploadFields, async (req, res) => {
+// ✅ Upload Blog API (Fixed Carryover Issue)
+app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImages" }]), async (req, res) => {
   try {
-    let { title, content, additionalContent, newsItems } = req.body;
+    const { title, content, additionalContent, newsItems } = req.body;
 
     if (!req.files || !req.files.image || req.files.image.length === 0) {
       return res.status(400).json({ error: "❌ Main image upload failed" });
     }
 
     let additionalContentArray = [];
+    let parsedNewsItems = [];
+
+    // ✅ Ensure additionalContent is correctly parsed
     if (additionalContent) {
       try {
-        additionalContentArray = JSON.parse(additionalContent);
+        additionalContentArray = typeof additionalContent === "string" ? JSON.parse(additionalContent) : additionalContent;
       } catch (err) {
-        return res.status(400).json({ error: "Invalid additionalContent format." });
+        return res.status(400).json({ error: "Invalid additionalContent format. Ensure it is valid JSON." });
       }
     }
 
-    let parsedNewsItems = [];
+    // ✅ Ensure newsItems is correctly parsed
     if (newsItems) {
       try {
-        parsedNewsItems = JSON.parse(newsItems);
+        parsedNewsItems = typeof newsItems === "string" ? JSON.parse(newsItems) : newsItems;
       } catch (err) {
         return res.status(400).json({ error: "Invalid newsItems format" });
       }
     }
 
+    // ✅ Handle Additional Images
     if (req.files.additionalImages) {
       req.files.additionalImages.forEach((file, index) => {
         const placeholderIndex = additionalContentArray.findIndex(item => item.type === "image" && item.value === `image_${index}`);
@@ -208,6 +214,7 @@ app.post("/api/blogs", uploadFields, async (req, res) => {
       });
     }
 
+    // ✅ Create a fresh blog entry (without carrying over previous content)
     const newBlog = new Blog({
       title,
       content,
@@ -217,16 +224,8 @@ app.post("/api/blogs", uploadFields, async (req, res) => {
     });
 
     await newBlog.save();
-
-    // ✅ Clear variables after saving the blog to ensure no carryover
-    title = "";
-    content = "";
-    additionalContentArray = [];
-    parsedNewsItems = [];
-    req.body = {};
-    req.files = {};
-
     res.status(201).json({ message: "✅ Blog uploaded successfully", blog: newBlog });
+
   } catch (error) {
     res.status(500).json({ error: "❌ Server error while saving blog: " + error.message });
   }
