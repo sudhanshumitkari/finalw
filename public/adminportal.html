@@ -347,70 +347,80 @@
 
 <body>
 
-    <header>
-        <h2>Admin Panel</h2>
-        <button onclick="logout()">Logout</button>
+    <header style="display: flex; justify-content: space-between; align-items: center; padding: 10px; background: rgba(0, 0, 0, 0.1);">
+        <h2 style="margin: 0; font-size: 1.5rem; color: #333;"></h2>
+        <button onclick="logout()" 
+            style="padding: 10px 20px; border: none; border-radius: 5px; background-color: #007acc; color: #fff; cursor: pointer; font-size: 1rem;">
+            Logout
+        </button>
     </header>
+    
 
     <div class="container">
         <a href="blogs.html" target="_blank">View Published Blogs</a>
-
+    
         <h1>Admin Portal</h1>
         <form id="blogForm" enctype="multipart/form-data">
             <h3>Blogs Card</h3>
-
+    
             <label>Blog Title:</label>
             <input type="text" id="title" name="title" required>
-
+    
+            <label>Written by:</label>
+            <input type="text" id="author" name="author" placeholder="Enter Author Name" required>
+    
             <label>Upload Main Image:</label>
             <input type="file" id="image" name="image" accept="image/*" required>
-
+    
             <label>Content:</label>
             <textarea id="content" name="content" rows="5" required></textarea>
-
+    
             <h3>Additional Content:</h3>
             <div id="additionalContent"></div>
-
+    
             <button type="button" id="addBlogTitleButton">Add Blog Title</button>
             <button type="button" id="addHeading">Add Heading</button>
             <button type="button" id="addParagraph">Add Paragraph</button>
             <button type="button" id="addImage">Add Image</button>
-
+    
             <div id="rightSectionContent"></div>
             <button type="button" id="addNewsItem">Add News Item</button>
-
+    
             <button type="submit">Add Blog</button>
         </form>
-
+    
         <h2>Existing Blogs</h2>
         <div id="blogsList">
             <p>Loading blogs...</p>
         </div>
     </div>
-
+    
     <div id="overlay"></div>
     <div id="editModal">
         <h2>Edit Blog</h2>
         <form id="editForm" enctype="multipart/form-data">
             <input type="hidden" id="editId" name="id">
-
+    
             <label>Title:</label>
             <input type="text" id="editTitle" required>
-
+    
+            <label>Written by:</label>
+            <input type="text" id="editAuthor" required>
+    
             <label>Current Main Image:</label>
             <div id="editMainImageContainer">
                 <img id="editMainImage" src="" alt="Current Image" width="200">
             </div>
-
+    
             <label>Replace Main Image:</label>
             <input type="file" id="editImage" accept="image/*">
-
+    
             <label>Content:</label>
             <textarea id="editContent" rows="5" required></textarea>
-
+    
             <h3>Additional Content</h3>
             <div id="additionalContentItems"></div>
-
+    
             <button type="submit">Save Changes</button>
             <button type="button" id="closeEditModal">Cancel</button>
         </form>
@@ -658,18 +668,19 @@
             });
         });
 
-        document.getElementById("blogForm").addEventListener("submit", async (e) => {
-            e.preventDefault();
+    document.getElementById("blogForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
 
-            const formData = new FormData();
-            formData.append("title", document.getElementById("title").value);
-            formData.append("content", document.getElementById("content").value);
+        const formData = new FormData();
+        formData.append("title", document.getElementById("title").value);
+        formData.append("author", document.getElementById("author").value);
+        formData.append("content", document.getElementById("content").value);
 
-            // ✅ Handle Main Image Upload
-            const imageInput = document.getElementById("image");
-            if (imageInput.files.length > 0) {
-                formData.append("image", imageInput.files[0]);
-            }
+        const imageInput = document.getElementById("image");
+        if (imageInput.files.length > 0) {
+            formData.append("image", imageInput.files[0]);
+        }
+
 
             // ✅ Collect Additional News Items
             const newsItems = [];
@@ -713,30 +724,26 @@
             formData.append("additionalContent", JSON.stringify(additionalContent));
 
             try {
-                const response = await fetch("/api/blogs", {
-                    method: "POST",
-                    body: formData,
-                });
+            const response = await fetch("/api/blogs", {
+                method: "POST",
+                body: formData,
+            });
 
-                if (!response.ok) {
-                    const errorText = await response.text();
-                    throw new Error(`Server error (${response.status}): ${errorText}`);
-                }
-
-                alert("✅ Blog added successfully!");
-
-                // ✅ Fix: Reset additional content container after each submission
-                document.getElementById("blogForm").reset();
-                document.getElementById("rightSectionContent").innerHTML = ""; // ✅ Clear added news items
-                document.getElementById("additionalContent").innerHTML = ""; // ✅ Clear additional content to prevent duplication
-
-                loadBlogs(); // ✅ Reload blogs to update UI
-            } catch (error) {
-                console.error("❌ Error:", error);
-                alert("❌ Something went wrong. Please try again.");
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(`Server error (${response.status}): ${errorText}`);
             }
-        });
 
+            alert("✅ Blog added successfully!");
+            document.getElementById("blogForm").reset();
+            document.getElementById("rightSectionContent").innerHTML = "";
+            document.getElementById("additionalContent").innerHTML = "";
+            loadBlogs();
+        } catch (error) {
+            console.error("❌ Error:", error);
+            alert("❌ Something went wrong. Please try again.");
+        }
+    });
 
 
     </script>

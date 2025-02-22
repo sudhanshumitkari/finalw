@@ -145,11 +145,13 @@ const uploadFields = upload.fields([
 ]);
 
 // ✅ MongoDB Schema for Blog
+// ✅ MongoDB Schema for Blog (Added Author Field)
 const blogSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },
     content: { type: String, required: true },
     imageUrl: { type: String, required: true }, // Main Blog Image URL
+    author: { type: String, required: false }, // ✅ New Author Placeholder
     additionalContent: [
       {
         type: { type: String, enum: ["title", "heading", "paragraph", "image"] },
@@ -169,13 +171,13 @@ const blogSchema = new mongoose.Schema(
 );
 const Blog = mongoose.model("Blog", blogSchema);
 
-
 // ✅ Upload Blog API
 // ✅ Upload Blog API
 // ✅ Upload Blog API (Fixed Carryover Issue)
+// ✅ Upload Blog API (Added Author Placeholder)
 app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImages" }]), async (req, res) => {
   try {
-    const { title, content, additionalContent, newsItems } = req.body;
+    const { title, content, additionalContent, newsItems, author } = req.body;
 
     if (!req.files || !req.files.image || req.files.image.length === 0) {
       return res.status(400).json({ error: "❌ Main image upload failed" });
@@ -184,7 +186,7 @@ app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImag
     let additionalContentArray = [];
     let parsedNewsItems = [];
 
-    // ✅ Ensure additionalContent is correctly parsed
+    // ✅ Parse additionalContent and newsItems safely
     if (additionalContent) {
       try {
         additionalContentArray = typeof additionalContent === "string" ? JSON.parse(additionalContent) : additionalContent;
@@ -193,7 +195,6 @@ app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImag
       }
     }
 
-    // ✅ Ensure newsItems is correctly parsed
     if (newsItems) {
       try {
         parsedNewsItems = typeof newsItems === "string" ? JSON.parse(newsItems) : newsItems;
@@ -214,11 +215,12 @@ app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImag
       });
     }
 
-    // ✅ Create a fresh blog entry (without carrying over previous content)
+    // ✅ Create a fresh blog entry
     const newBlog = new Blog({
       title,
       content,
       imageUrl: req.files.image[0].location,
+      author: author || "Unknown Author", // ✅ Default value if not provided
       additionalContent: additionalContentArray,
       newsItems: parsedNewsItems,
     });
@@ -242,10 +244,10 @@ app.get("/api/blogs", async (_, res) => {
 });
 
 // ✅ Edit Blog API (Supports Replacing Existing Images in Additional Content)
-// ✅ Edit Blog API (Fixed Accidental Content Carryover)
+// ✅ Edit Blog API (Added Author Placeholder)
 app.put("/api/blogs/:id", upload.fields([{ name: "image" }, { name: "additionalImages" }]), async (req, res) => {
   try {
-    const { title, content, additionalContent, newsItems } = req.body;
+    const { title, content, additionalContent, newsItems, author } = req.body;
     const blog = await Blog.findById(req.params.id);
     if (!blog) return res.status(404).json({ error: "❌ Blog not found" });
 
@@ -256,7 +258,7 @@ app.put("/api/blogs/:id", upload.fields([{ name: "image" }, { name: "additionalI
     let additionalContentArray = [];
     let parsedNewsItems = [];
 
-    // ✅ Ensure fresh parsing of additionalContent
+    // ✅ Ensure fresh parsing of additionalContent and newsItems
     if (additionalContent) {
       try {
         additionalContentArray = typeof additionalContent === "string" ? JSON.parse(additionalContent) : additionalContent;
@@ -265,7 +267,6 @@ app.put("/api/blogs/:id", upload.fields([{ name: "image" }, { name: "additionalI
       }
     }
 
-    // ✅ Ensure fresh parsing of newsItems
     if (newsItems) {
       try {
         parsedNewsItems = typeof newsItems === "string" ? JSON.parse(newsItems) : newsItems;
@@ -274,7 +275,7 @@ app.put("/api/blogs/:id", upload.fields([{ name: "image" }, { name: "additionalI
       }
     }
 
-    // ✅ Handle additionalImages (Replace or Add New)
+    // ✅ Handle additionalImages
     if (req.files.additionalImages) {
       req.files.additionalImages.forEach((file, index) => {
         const existingIndex = additionalContentArray.findIndex(item => item.type === "image" && item.value.includes(".com/"));
@@ -295,9 +296,10 @@ app.put("/api/blogs/:id", upload.fields([{ name: "image" }, { name: "additionalI
       blog.imageUrl = req.files.image[0].location;
     }
 
-    // ✅ Update Blog with Fresh Data
+    // ✅ Update Blog
     blog.title = title;
     blog.content = content;
+    blog.author = author || blog.author; // ✅ Keep existing author if not provided
     blog.additionalContent = additionalContentArray;
     blog.newsItems = parsedNewsItems;
 
@@ -683,23 +685,23 @@ app.get("/blog/:id", async (req, res) => {
     </header>
 
 
-      <div class="header1">${blog.title}</div>
-      <div class="container1">
-        <div class="left-section1">
-          <div class="top-story1">
-            <img src="${blog.imageUrl}" alt="${blog.title}">
+     <div class="header1">${blog.title}</div>
+<div class="container1">
+    <div class="left-section1">
+        <div class="top-story1">
+          
             <h1>${blog.title}</h1>
-            <p>${blog.content}</p>
             ${additionalContentHtml}  <!-- Insert additional content dynamically -->
-          </div>
+            <p class="author-info"><strong>Author:</strong> ${blog.author}</p>  <!-- ✅ Display Author -->
         </div>
-        <div class="right-section1">
-          <div class="latest-news1">
+    </div>
+    <div class="right-section1">
+        <div class="latest-news1">
             <h2>Latest News</h2>
             ${newsItemsHtml || "<p>No latest news available.</p>"}
-          </div>
         </div>
-      </div>
+    </div>
+</div>
 
      <!-- Footer Section -->
     <footer class="footer">
