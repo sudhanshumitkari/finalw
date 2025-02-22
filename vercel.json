@@ -17,6 +17,10 @@
       "dest": "/api/routes/blogRoutes.js"
     },
     {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    },
+    {
       "src": "/blog/:id",
       "dest": "/api/blog/:id"
     },
@@ -83,6 +87,10 @@
     {
       "src": "/(.*)",
       "dest": "/public/$1"
+    },
+    {
+      "src": "^/blog/([a-fA-F0-9]{24})$",
+      "dest": "/api/routes/blogRoutes.js"
     },
     {
       "src": "^/api/blog/(.*)$",

@@ -3,7 +3,7 @@ const multer = require("multer");
 const { S3Client, PutObjectCommand, DeleteObjectCommand } = require("@aws-sdk/client-s3");
 const auth = require("../middleware/auth");
 const Blog = require("../models/blogs"); // ✅ Correct import
-
+const mongoose = require("mongoose");
 
 const router = express.Router();
 const upload = multer({ storage: multer.memoryStorage() });
@@ -248,6 +248,25 @@ router.get("/:id/news", async (req, res) => {
   } catch (error) {
     console.error("❌ Error fetching news:", error);
     res.status(500).json({ message: "Server Error", error: error.message });
+  }
+});
+
+router.get("/blog/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ error: "Invalid blog ID format" });
+    }
+
+    const blog = await Blog.findById(id);
+    if (!blog) {
+      return res.status(404).json({ error: "Blog not found" });
+    }
+
+    res.json(blog);
+  } catch (error) {
+    res.status(500).json({ error: "Internal Server Error" });
   }
 });
 
