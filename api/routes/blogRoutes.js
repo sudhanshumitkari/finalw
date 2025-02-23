@@ -52,6 +52,8 @@ router.post("/add", auth, upload.fields([{ name: "image" }, { name: "additionalI
       }
     }
 
+    
+
     // ✅ Process News Items
     let newsItemsArray = newsItems ? JSON.parse(newsItems) : [];
 
