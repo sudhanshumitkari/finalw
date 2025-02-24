@@ -59,6 +59,51 @@
             background-color: #005f8a;
             transform: translateY(-2px);
         }
+        @media (max-width: 768px) {
+    body {
+        flex-direction: column;
+        padding: 40px 20px; /* Added padding for spacing */
+        height: auto;
+    }
+
+    .login-container {
+        width: 90%;
+        max-width: 350px;
+        padding: 20px;
+        margin: 20px auto; /* Ensuring some gap from top & bottom */
+    }
+
+    .login-container input {
+        padding: 12px;
+    }
+
+    .login-container button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-container {
+        width: 100%;
+        max-width: 300px;
+        padding: 15px;
+        margin: 30px auto; /* Increased gap for smaller screens */
+    }
+
+    .login-container h2 {
+        font-size: 1.2rem;
+    }
+
+    .login-container input {
+        padding: 10px;
+    }
+
+    .login-container button {
+        font-size: 0.9rem;
+        padding: 10px;
+    }
+}
+
     </style>
 </head>
 
