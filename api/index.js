@@ -296,6 +296,7 @@ app.put("/api/blogs/:id", upload.fields([{ name: "image" }, { name: "additionalI
       await s3.send(new DeleteObjectCommand({ Bucket: process.env.AWS_BUCKET_NAME, Key: oldImageKey }));
       blog.imageUrl = req.files.image[0].location;
     }
+    
 
     // ✅ Update Blog
     blog.title = title;
