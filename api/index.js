@@ -718,22 +718,22 @@ app.get("/blog/:id", async (req, res) => {
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <ul>
-                    <li><a href="SIP.html" class="lre"><i class="fas fa-calculator"></i>SIP Calculator</a></li>
+                    <li><a href="/SIP.html" class="lre"><i class="fas fa-calculator"></i>SIP Calculator</a></li>
                     <li><a href="#" class="lre"><i class="fas fa-book-open"></i>Webstories</a></li>
-                    <li><a href="sitemap.html" class="lre"><i class="fas fa-sitemap"></i>Sitemap</a></li>
+                    <li><a href="/sitemap.html" class="lre"><i class="fas fa-sitemap"></i>Sitemap</a></li>
                 </ul>
             </div>
 
             <div class="footer-section">
                 <h3>Profit11</h3>
                 <ul>
-                    <li><a href="aboutus.html" class="lre"><i class="fas fa-info-circle"></i>About Us</a></li>
-                    <li><a href="privacypolicy.html" class="lre"><i class="fas fa-file-contract"></i>Privacy Policy</a>
+                    <li><a href="/aboutus.html" class="lre"><i class="fas fa-info-circle"></i>About Us</a></li>
+                    <li><a href="/privacypolicy.html" class="lre"><i class="fas fa-file-contract"></i>Privacy Policy</a>
                     </li>
-                    <li><a href="termsandcondition.html" class="lre"><i class="fas fa-shield-alt"></i>Terms and
+                    <li><a href="/termsandcondition.html" class="lre"><i class="fas fa-shield-alt"></i>Terms and
                             conditions</a></li>
-                    <li><a href="blogs.html" class="lre"><i class="fas fa-blog"></i>Blogs</a></li>
-                    <li><a href="contact.html" class="lre"><i class="fas fa-headset"></i>Help & Support</a></li>
+                    <li><a href="/blogs.html" class="lre"><i class="fas fa-blog"></i>Blogs</a></li>
+                    <li><a href="/contact.html" class="lre"><i class="fas fa-headset"></i>Help & Support</a></li>
                 </ul>
             </div>
 
