@@ -87,7 +87,7 @@ app.post("/api/admin/login", async (req, res) => {
     }
 
     // ✅ Generate JWT Token
-    const token = jwt.sign({ id: admin._id }, process.env.JWT_SECRET, { expiresIn: "1h" });
+    const token = jwt.sign({ id: admin._id }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
     console.log("✅ Login Successful - Token Generated");
     res.json({ token, message: "✅ Login Successful", redirect: "/adminportal.html" });

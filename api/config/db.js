@@ -15,6 +15,7 @@ const MONGO_URI = process.env.MONGO_URI;
 const options = {
   useNewUrlParser: true,
   useUnifiedTopology: true,
+  keepAlive: true,
   maxPoolSize: 20, // ✅ Increased for better handling of concurrent requests
   serverSelectionTimeoutMS: 5000, // ✅ Prevents hanging connections
   socketTimeoutMS: 45000, // ✅ Ensures stable long-running connections
