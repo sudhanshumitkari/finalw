@@ -20,7 +20,7 @@ const blogRoutes = require("./routes/blogRoutes");
 dotenv.config();
 
 const app = express();
-app.use("/api/blog", blogRoutes); 
+app.use("/api/blog", blogRoutes);
 app.use(express.json());
 app.use(cors());
 app.use(compression());
@@ -296,7 +296,7 @@ app.put("/api/blogs/:id", upload.fields([{ name: "image" }, { name: "additionalI
       await s3.send(new DeleteObjectCommand({ Bucket: process.env.AWS_BUCKET_NAME, Key: oldImageKey }));
       blog.imageUrl = req.files.image[0].location;
     }
-    
+
 
     // ✅ Update Blog
     blog.title = title;
@@ -503,11 +503,19 @@ app.get("/blog/:id", async (req, res) => {
         }
 
         .section1 h3 {
-            font-size: 1.5rem;
-            color: #222;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
+    font-size: 1.5rem;
+    color: #333; /* Deep Charcoal */
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+    
+.additional-heading h2 {
+    font-size: 1.5rem;
+    color: #333; /* Deep Charcoal */
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
 
         .section1 p {
             font-size: 1rem;
@@ -533,7 +541,7 @@ app.get("/blog/:id", async (req, res) => {
 
         .news-item1 span {
             font-size: 0.85rem;
-            color: #999;
+            color: #666;
             display: block;
             margin-bottom: 5px;
         }
@@ -698,7 +706,7 @@ app.get("/blog/:id", async (req, res) => {
     </div>
     <div class="right-section1">
         <div class="latest-news1">
-            <h2>Latest News</h2>
+            <h2>Visit On</h2>
             ${newsItemsHtml || "<p>No latest news available.</p>"}
         </div>
     </div>
