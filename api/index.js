@@ -357,7 +357,6 @@ app.delete("/api/blogs/:id", async (req, res) => {
 });
 
 
-
 // ✅ Serve individual blog pages
 
 
