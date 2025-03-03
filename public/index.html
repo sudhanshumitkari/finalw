@@ -405,20 +405,6 @@
         </div>
     </div>
 
-    <div>
-        <script type="text/javascript">
-            atOptions = {
-                'key': '5a83a5f10102b54f9ffc99a55247c8a6',
-                'format': 'iframe',
-                'height': 60,
-                'width': 250,
-                'params': {}
-            };
-        </script>
-
-        <script type="text/javascript"
-            src="//www.highperformanceformat.com/5a83a5f10102b54f9ffc99a55247c8a6/invoke.js"></script>
-    </div>
 
     <div id="testimonials-container" class="testimonials-container">
         <div id="testimonials-header" class="testimonials-header">
@@ -492,17 +478,41 @@
         </div>
     </div>
 
-    <script type="text/javascript">
-        atOptions = {
-            'key': '5a83a5f10102b54f9ffc99a55247c8a6',
-            'format': 'iframe',
-            'height': 60,
-            'width': 250,
-            'params': {}
-        };
-    </script>
-    <script type="text/javascript"
-        src="//www.highperformanceformat.com/5a83a5f10102b54f9ffc99a55247c8a6/invoke.js"></script>
+    <div id="adsterra-responsive" style="max-width: 100%; text-align: center;">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '5a83a5f10102b54f9ffc99a55247c8a6',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+    
+            function loadAd() {
+                let screenWidth = window.innerWidth;
+                let adContainer = document.getElementById("adsterra-responsive");
+    
+                if (screenWidth < 768) { 
+                    // Mobile View
+                    atOptions.width = 320;
+                    atOptions.height = 50;
+                } else {
+                    // Desktop View
+                    atOptions.width = 468;
+                    atOptions.height = 60;
+                }
+    
+                let script = document.createElement("script");
+                script.type = "text/javascript";
+                script.src = "//www.highperformanceformat.com/5a83a5f10102b54f9ffc99a55247c8a6/invoke.js";
+                adContainer.appendChild(script);
+            }
+    
+            window.onload = loadAd;
+            window.onresize = loadAd; // Reload ad when window resizes
+        </script>
+    </div>
+    
 
     <section id="secure-payment-section">
         <div class="payment-container">
