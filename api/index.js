@@ -703,6 +703,8 @@ app.get("/blog/:id", async (req, res) => {
             ${additionalContentHtml}  <!-- Insert additional content dynamically -->
             <p class="author-info"><strong>Author:</strong> ${blog.author}</p>  <!-- ✅ Display Author -->
         </div>
+        <script async="async" data-cfasync="false" src="//popslowergrocer.com/4a2b57823963890cf0fa5a2830c317f6/invoke.js"></script>
+<div id="container-4a2b57823963890cf0fa5a2830c317f6"></div>
     </div>
     <div class="right-section1">
         <div class="latest-news1">
