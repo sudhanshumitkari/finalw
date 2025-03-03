@@ -746,6 +746,7 @@ app.get("/blog/:id", async (req, res) => {
                 </ul>
             </div>
 
+
             <div class="footer-section">
                 <h3>Follow Us</h3>
                 <div class="social-icons">
