@@ -693,16 +693,7 @@ app.get("/blog/:id", async (req, res) => {
         </div>
     </header>
 
-<script type="text/javascript">
-	atOptions = {
-		'key' : '5a83a5f10102b54f9ffc99a55247c8a6',
-		'format' : 'iframe',
-		'height' : 60,
-		'width' : 468,
-		'params' : {}
-	};
-</script>
-<script type="text/javascript" src="//popslowergrocer.com/5a83a5f10102b54f9ffc99a55247c8a6/invoke.js"></script>
+
      <div class="header1">${blog.title}</div>
 <div class="container1">
     <div class="left-section1">
@@ -712,34 +703,16 @@ app.get("/blog/:id", async (req, res) => {
             ${additionalContentHtml}  <!-- Insert additional content dynamically -->
             <p class="author-info"><strong>Author:</strong> ${blog.author}</p>  <!-- ✅ Display Author -->
         </div>
+        
     </div>
     <div class="right-section1">
         <div class="latest-news1">
             <h2>Visit On</h2>
             ${newsItemsHtml || "<p>No latest news available.</p>"}
         </div>
-        <script type="text/javascript">
-	atOptions = {
-		'key' : '5a83a5f10102b54f9ffc99a55247c8a6',
-		'format' : 'iframe',
-		'height' : 60,
-		'width' : 468,
-		'params' : {}
-	};
-</script>
-<script type="text/javascript" src="//popslowergrocer.com/5a83a5f10102b54f9ffc99a55247c8a6/invoke.js"></script>
     </div>
 </div>
-<script type="text/javascript">
-	atOptions = {
-		'key' : '5a83a5f10102b54f9ffc99a55247c8a6',
-		'format' : 'iframe',
-		'height' : 60,
-		'width' : 468,
-		'params' : {}
-	};
-</script>
-<script type="text/javascript" src="//popslowergrocer.com/5a83a5f10102b54f9ffc99a55247c8a6/invoke.js"></script>
+
      <!-- Footer Section -->
     <footer class="footer">
         <div class="container2">
