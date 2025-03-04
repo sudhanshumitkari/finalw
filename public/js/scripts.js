@@ -86,7 +86,6 @@ getDoc(stockDocRef).then((docSnap) => {
                 "TRENT": "/images/company logo/TRENT.png",
                 "ULTRACEMCO": "/images/company logo/ULTRACEMCO.png",
                 "WIPRO": "/images/company logo/WIPRO.png",
-                "AUROPHARMA": "/images/company logo/Aurobindo_pharma_logo.svg.png",
                 "IOC": "/images/company logo/IOC.png",
                 "ADANIENSOL": "/images/company logo/adanieng.jpg",
                 "ADANIGREEN": "/images/company logo/adaniGREEN.png",
@@ -97,8 +96,8 @@ getDoc(stockDocRef).then((docSnap) => {
                 "LUPIN": "/images/company logo/LUPIN.png",
                 "JUBLFOOD": "/images/company logo/JUBLFOOD.jpg",
                 "ASHOKLEY": "/images/company logo/ASHOKLEY.jpg",
-                "GAIL": "/images/company logo/GAIL.png"
-
+                "GAIL": "/images/company logo/GAIL.png",
+                   "AUROPHARMA": "/images/company logo/AUROPHARMA.png"
                 // Add more stock-image mappings as needed
             };
 
