@@ -754,6 +754,7 @@ routes.forEach((route) => {
   });
 });
 
+
 // ✅ Serve robots.txt
 app.get("/robots.txt", (req, res) => {
   res.type("text/plain").send("User-agent: *\nAllow: /");
