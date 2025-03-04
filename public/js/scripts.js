@@ -96,8 +96,8 @@ getDoc(stockDocRef).then((docSnap) => {
                 "HINDZINC": "/images/company logo/HINDZINC.png",
                 "LUPIN": "/images/company logo/LUPIN.png",
                 "JUBLFOOD": "/images/company logo/JUBLFOOD.jpg",
-
-
+                "ASHOKLEY": "/images/company logo/ASHOKLEY.jpg",
+                "GAIL": "/images/company logo/GAIL.png"
 
                 // Add more stock-image mappings as needed
             };
@@ -305,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         },
         {
-            threshold: 0.1, 
+            threshold: 0.1,
         }
     );
 
@@ -321,10 +321,10 @@ buttons.forEach(button => {
     button.addEventListener('click', () => {
         // Trigger the rocket animation on the button click
         button.classList.add('rocket-anim');
-        
+
         // Show the full-page animation
         downloadAnimation.classList.add('active');
-        
+
         // Set the appropriate download icon and text
         if (button.classList.contains('ios')) {
             downloadIcon.src = '/images/downloadicon.png';  // Replace with your actual iOS icon
@@ -333,7 +333,7 @@ buttons.forEach(button => {
             downloadIcon.src = '/images/downloadicon.png';  // Replace with your actual Android icon
             downloadingText.textContent = 'Downloading Android...';
         }
-        
+
         // Remove the animation class after the rocket animation finishes
         setTimeout(() => {
             button.classList.remove('rocket-anim');
@@ -427,43 +427,43 @@ document.querySelectorAll('.faq-question1').forEach(button => {
 });
 
 const scrollContainer = document.getElementById('testimonials-scroll');
-    const dotsContainer = document.getElementById('testimonials-dots');
-    const testimonials = document.querySelectorAll('.testimonial-box');
+const dotsContainer = document.getElementById('testimonials-dots');
+const testimonials = document.querySelectorAll('.testimonial-box');
 
-    testimonials.forEach((_, index) => {
-      const dot = document.createElement('div');
-      dot.classList.add('dot');
-      if (index === 0) dot.classList.add('active');
-      dot.addEventListener('click', () => {
+testimonials.forEach((_, index) => {
+    const dot = document.createElement('div');
+    dot.classList.add('dot');
+    if (index === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => {
         scrollContainer.scrollTo({
-          left: index * 280,
-          behavior: 'smooth',
+            left: index * 280,
+            behavior: 'smooth',
         });
-      });
-      dotsContainer.appendChild(dot);
     });
+    dotsContainer.appendChild(dot);
+});
 
-    scrollContainer.addEventListener('scroll', () => {
-      const scrollLeft = scrollContainer.scrollLeft;
-      const boxWidth = 280;
-      const activeIndex = Math.round(scrollLeft / boxWidth);
+scrollContainer.addEventListener('scroll', () => {
+    const scrollLeft = scrollContainer.scrollLeft;
+    const boxWidth = 280;
+    const activeIndex = Math.round(scrollLeft / boxWidth);
 
-      document.querySelectorAll('.dot').forEach((dot, index) => {
+    document.querySelectorAll('.dot').forEach((dot, index) => {
         dot.classList.toggle('active', index === activeIndex);
-      });
     });
+});
 
 
 
-  // Animation when scrolling into view
-  const observer = new IntersectionObserver(entries => {
+// Animation when scrolling into view
+const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
     });
-  });
+});
 
-  document.querySelectorAll('.step_card').forEach(card => {
+document.querySelectorAll('.step_card').forEach(card => {
     observer.observe(card);
-  });
+});
