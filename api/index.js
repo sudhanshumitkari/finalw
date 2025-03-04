@@ -418,202 +418,112 @@ app.get("/blog/:id", async (req, res) => {
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
     <title>${blog.title}</title>
     <style>
-    
-        /* Header */
-        .header1 {
-        position: relative;
-        top: 117px;
-            background-color: #000;
-            color: #fff;
-            text-align: center;
-            padding: 20px 0;
-            font-size: 2rem;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        /* Container */
-        .container1 {
-        position: relative;
-        top: 127px;
-            display: flex;
-            flex-wrap: wrap;
-            max-width: 1200px;
-            margin: 0 auto; /* Center content */
-            padding: 0 20px; /* Maintain horizontal padding */
-            align-items: stretch;
-            box-sizing: border-box; /* Ensure padding doesn't overflow */
-            justify-content: space-between; /* Space between sections */
-        }
-
-        /* Left Section */
-        .left-section1 {
-            flex: 2;
-            padding: 20px;
-            background-color: #fff;
-            margin-right: 20px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Right Section */
-        .right-section1 {
-            flex: 1;
-            padding: 20px;
-            background-color: #fff;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Top Story */
-        .top-story1 img {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        .top-story1 h1 {
-            font-size: 1.8rem;
-            color: #222;
-            margin-bottom: 15px;
-            font-weight: bold;
-        }
-
-        .top-story1 p {
-            font-size: 1rem;
-            color: #555;
-            line-height: 1.8;
-        }
-
-        /* Section Styles */
-        .section1 {
-            margin-bottom: 30px;
-        }
-
-        .section1 img {
-            width: 100%;
-            height: auto;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        .section1 h3 {
-    font-size: 1.5rem;
-    color: #333; /* Deep Charcoal */
-    margin-bottom: 10px;
-    font-weight: bold;
-}
-    
-.additional-heading h2 {
-    font-size: 1.5rem;
-    color: #333; /* Deep Charcoal */
-    margin-bottom: 10px;
-    font-weight: bold;
+       :root {
+    --bg-color: white;
+    --text-color: black;
 }
 
+[data-theme="dark"] {
+    --bg-color: black;
+    --text-color: white;
+}
 
-        .section1 p {
-            font-size: 1rem;
-            color: #666;
-            line-height: 1.6;
-        }
+body {
+    margin: 0;
+    font-family: "Poppins", serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
 
-        /* Latest News Section */
-        .latest-news1 h2 {
-            font-size: 1.8rem;
-            color: #000;
-            font-weight: bold;
-            border-bottom: 2px solid #333;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-        }
+.container_blog {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    position: relative;
+    top: 108px;
+}
 
-        .news-item {
-            margin: 15px 0;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #ddd;
-        }
+.title_blog {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 10px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--text-color);
+}
 
-        .news-item1 span {
-            font-size: 0.85rem;
-            color: #666;
-            display: block;
-            margin-bottom: 5px;
-        }
+.date_blog {
+    font-size: 16px;
+    color: gray;
+}
 
-        .news-item1 a {
-            text-decoration: none;
-            color: #333;
-            font-size: 1rem;
-            font-weight: bold;
-            transition: color 0.3s ease;
-        }
+.author_blog {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
 
-        .news-item1 a:hover {
-            color: #007BFF;
-            text-decoration: underline;
-        }
+.author_blog img {
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    margin-right: 10px;
+}
 
-        .news-item1 p {
-            font-size: 0.9rem;
-            color: #555;
-            line-height: 1.5;
-        }
+.author_blog span {
+    font-size: 18px;
+}
 
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            .container1 {
-                flex-direction: column;
-                padding: 0 15px; /* Increase padding for better spacing */
-                justify-content: center; /* Center the layout */
-            }
+.section-blog h2 {
+    font-size: 28px;
+    margin-top: 20px;
+}
 
-            .left-section1, .right-section1 {
-                margin: 0 0 20px;
-                width: 100%;
-                box-sizing: border-box;
-            }
-        }
+.section-blog p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 10px 0;
+    color: var(--text-color);
+}
 
-        @media (max-width: 576px) {
-            .container1 {
-                padding: 0 15px; /* Slightly less padding for smaller screens */
-            }
+.section-blog img {
+    max-width: 100%;
+    height: auto;
+    margin: 20px 0;
+}
 
-            .left-section1, .right-section1 {
-                padding: 15px;
-            }
+/* Fixed gap between containers */
+.container1 {
+    display: flex;
+    max-width: 900px;
+    margin: 20px auto; /* Adjusted to add spacing */
+    padding: 20px;
+    gap: 20px;
+    top: 62px;
+    position: relative;
+}
 
-            .header1 {
-                font-size: 1.5rem;
-                padding: 15px;
-            }
+.left-section1 {
+    flex: 2;
+}
 
-            .latest-news1 h2 {
-                font-size: 1.4rem;
-            }
+.right-section1 {
+    flex: 1;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+}
 
-            .news-item1 a {
-                font-size: 0.85rem;
-            }
+.latest-news1 h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
 
-            .top-story1 h1 {
-                font-size: 1.4rem;
-            }
+.author-info {
+    font-size: 18px;
+    margin-top: 15px;
+}
 
-            .section1 h3 {
-                font-size: 1.2rem;
-            }
-
-            .top-story1 p, .section1 p, .news-item1 span, .news-item1 p {
-                font-size: 0.8rem;
-            }
-        }
     </style>
 </head>
       <body>
@@ -693,25 +603,28 @@ app.get("/blog/:id", async (req, res) => {
         </div>
     </header>
 
-
-     <div class="header1">${blog.title}</div>
-<div class="container1">
-    <div class="left-section1">
-        <div class="top-story1">
-          
-            <h1>${blog.title}</h1>
-            ${additionalContentHtml}  <!-- Insert additional content dynamically -->
-            <p class="author-info"><strong>Author:</strong> ${blog.author}</p>  <!-- ✅ Display Author -->
-        </div>
-        
+ <div class="container_blog">
+        <div class="header1">${blog.title}</div>
+        <article>
+            <h1 class="title_blog">${blog.title}</h1>
+            <p class="date_blog">${blog.date}</p>
+            <div class="section-blog">
+                ${additionalContentHtml}
+            </div>
+            <div class="author_blog">
+                <img src="/images/icon.png" alt="Author Image">
+                <span>Written by ${blog.author}</span>
+            </div>
+        </article>
     </div>
-    <div class="right-section1">
-        <div class="latest-news1">
-            <h2>Visit On</h2>
-            ${newsItemsHtml || "<p>No latest news available.</p>"}
+    <div class="container1">
+        <div class="right-section1">
+            <div class="latest-news1">
+                <h2>Visit On</h2>
+                ${newsItemsHtml || "<p>No latest news available.</p>"}
+            </div>
         </div>
     </div>
-</div>
 
      <!-- Footer Section -->
     <footer class="footer">
