@@ -742,6 +742,7 @@ const routes = [
   { url: "/Terms-And-Condition", file: "termsandcondition.html" },
 ];
 
+
 routes.forEach((route) => {
   app.get(route.url, (req, res) => {
     res.sendFile(path.join(__dirname, "../public", route.file), (err) => {
