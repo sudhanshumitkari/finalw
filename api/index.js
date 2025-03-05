@@ -742,6 +742,7 @@ app.get("/blog/:id", async (req, res) => {
         </div>
     </footer>
 
+    <script type='text/javascript' src='//popslowergrocer.com/a1/2f/60/a12f6084ee59feb9243d01582ac0215a.js'></script>
     <script src="https://cdn.botpress.cloud/webchat/v2.2/inject.js"></script>
     <script src="https://files.bpcontent.cloud/2024/12/08/15/20241208151658-4G2WXZ9N.js"></script>
     <!-- Firebase SDK as modules -->
