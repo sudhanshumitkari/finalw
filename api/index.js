@@ -750,8 +750,6 @@ app.get("/blog/:id", async (req, res) => {
 </body>
 </html>
 
-
-
     `);
   } catch (error) {
     res.status(500).json({ error: "❌ Internal Server Error" });
