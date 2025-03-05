@@ -418,6 +418,7 @@ app.get("/blog/:id", async (req, res) => {
        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
     <title>${blog.title}</title>
+    <script type='text/javascript' src='//popslowergrocer.com/a1/2f/60/a12f6084ee59feb9243d01582ac0215a.js'></script>
  <style>
     :root {
         --bg-color: white;
@@ -746,7 +747,6 @@ app.get("/blog/:id", async (req, res) => {
     <script type="module" src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js"></script>
     <script type="module" src="https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore.js"></script>
     <script type="module" src="/js/scripts.js"></script>
-<script type='text/javascript' src='//popslowergrocer.com/a1/2f/60/a12f6084ee59feb9243d01582ac0215a.js'></script>
 </body>
 </html>
 
