@@ -417,6 +417,8 @@ app.get("/blog/:id", async (req, res) => {
       <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <script type='text/javascript' src='//popslowergrocer.com/d7/a5/37/d7a537c36191a8e6e2e1c15c1c65383e.js'></script>
+
     <title>${blog.title}</title>
  <style>
     :root {
@@ -746,7 +748,6 @@ app.get("/blog/:id", async (req, res) => {
     <script type="module" src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js"></script>
     <script type="module" src="https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore.js"></script>
     <script type="module" src="/js/scripts.js"></script>
-     <script type='text/javascript' src='//popslowergrocer.com/d7/a5/37/d7a537c36191a8e6e2e1c15c1c65383e.js'></script>
 </body>
 </html>
 
