@@ -12,7 +12,8 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const multerS3 = require("multer-s3");
 const blogRoutes = require("./routes/blogRoutes");
-
+const axios = require("axios");
+const cron = require("node-cron");
 
 // Import routes after defining app
 
@@ -851,6 +852,48 @@ app.get("/sitemap.xml", async (req, res) => {
   } catch (err) {
     res.status(500).send("Error generating sitemap");
   }
+});
+
+// Replace with your valid API key
+const API_KEY = "pub_736897049219cb6dadf7324feced7aadf13f4";  // Replace with the new API key
+const API_URL = `https://newsdata.io/api/1/latest?apikey=${API_KEY}&q=IN`;
+
+// Function to fetch news
+const fetchNews = async () => {
+    try {
+        const response = await axios.get(API_URL, {
+            headers: {
+                "User-Agent": "Mozilla/5.0",
+                "Accept": "application/json"
+            }
+        });
+
+        // Check if response contains news data
+        if (response.data && response.data.results) {
+            latestNews = response.data.results;
+            console.log("News updated at:", new Date().toLocaleTimeString());
+        } else {
+            console.log("No news data received.");
+        }
+    } catch (error) {
+        console.error("Error fetching news:", error.response ? error.response.data : error.message);
+    }
+};
+
+// Fetch news initially on server start
+fetchNews();
+
+// Schedule news fetch every 3 hours 36 minutes (216 minutes)
+cron.schedule("*/216 * * * *", fetchNews);
+
+// API route to serve news data
+app.get("/news", (req, res) => {
+    res.json(latestNews);
+});
+
+// ✅ Serve `index.html` for the root route `/`
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "../public", "index.html"));
 });
 
 // ✅ Start the Server

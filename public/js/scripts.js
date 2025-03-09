@@ -97,7 +97,7 @@ getDoc(stockDocRef).then((docSnap) => {
                 "JUBLFOOD": "/images/company logo/JUBLFOOD.jpg",
                 "ASHOKLEY": "/images/company logo/ASHOKLEY.jpg",
                 "GAIL": "/images/company logo/GAIL.png",
-                   "AUROPHARMA": "/images/company logo/AUROPHARMA.png"
+                "AUROPHARMA": "/images/company logo/AUROPHARMA.png"
                 // Add more stock-image mappings as needed
             };
 
