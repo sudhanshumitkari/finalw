@@ -893,7 +893,7 @@ app.get("/news", (req, res) => {
 
 // ✅ Serve `index.html` for the root route `/`
 app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "../public", "index.html"));
+    res.sendFile(path.join(__dirname, "../public", "/index.html"));
 });
 
 // ✅ Start the Server

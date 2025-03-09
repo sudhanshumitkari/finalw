@@ -90,7 +90,7 @@
 
  async function fetchNews() {
   try {
-      const response = await fetch("http://localhost:4000/news");
+      const response = await fetch("https://profit11.in/news");
       const newsData = await response.json();
 
       const newsContainer = document.getElementById("news-content-wrapper");
