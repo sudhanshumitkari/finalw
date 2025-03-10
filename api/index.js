@@ -887,9 +887,17 @@ const fetchNews = async () => {
 // Fetch news initially on server start
 fetchNews();
 
+// Schedule news fetching every 4 hours
+setInterval(fetchNews, 4 * 60 * 60 * 1000); // 4 hours = 14,400,000 ms
+
 // API route to serve news data
 app.get("/news", (req, res) => {
-  res.json({ results: latestNews });  // Wrap in "results"
+    res.json({ results: latestNews }); // Wrap in "results"
+});
+
+// Serve `index.html` for the root route `/`
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "../public", "/index.html"));
 });
 
 // Serve `index.html` for the root route `/`
