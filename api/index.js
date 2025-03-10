@@ -888,6 +888,9 @@ const fetchNews = async () => {
 // Fetch news initially on server start
 fetchNews();
 
+// Set an interval to refresh news every 30 minutes
+setInterval(fetchNews, 30 * 60 * 1000);
+
 // API route to serve news data
 app.get("/news", (req, res) => {
   res.json({ results: latestNews });  // Wrap in "results"
@@ -897,7 +900,6 @@ app.get("/news", (req, res) => {
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "../public", "/index.html"));
 });
-
 
 // ✅ Start the Server
 const PORT = process.env.PORT || 4000;

@@ -109,7 +109,9 @@
           newsItem.classList.add("news-card");
 
           const newsDate = new Date(news.pubDate || Date.now());
-          const formattedDate = newsDate.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+          const formattedDate = newsDate.toLocaleDateString(undefined, { 
+              weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
+          });
 
           newsItem.innerHTML = `
               <div class="news-card-header">
@@ -131,4 +133,5 @@
   }
 }
 
+// Fetch news on page load
 fetchNews();
