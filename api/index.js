@@ -23,10 +23,7 @@ dotenv.config();
 const app = express();
 app.use("/api/blog", blogRoutes);
 app.use(express.json());
-app.use(cors({
-  origin: "https://profit11.in", // Allow only requests from your domain
-  methods: ["GET"],
-}));
+app.use(cors());
 app.use(compression());
 app.use(bodyParser.json());
 
@@ -857,6 +854,7 @@ app.get("/sitemap.xml", async (req, res) => {
   }
 });
 
+app.use(express.static(path.join(__dirname, "../public")));
 
 // Store latest news data
 let latestNews = [];
@@ -891,12 +889,12 @@ fetchNews();
 
 // API route to serve news data
 app.get("/news", (req, res) => {
-    res.json(latestNews);
+  res.json({ results: latestNews });  // Wrap in "results"
 });
 
 // Serve `index.html` for the root route `/`
 app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "public", "index.html"));
+    res.sendFile(path.join(__dirname, "../public", "/index.html"));
 });
 
 

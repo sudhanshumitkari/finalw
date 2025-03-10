@@ -90,49 +90,45 @@
 
  async function fetchNews() {
   try {
-      const response = await fetch("https://profit11.in/news");
+      const response = await fetch("/news");
       const newsData = await response.json();
 
-      const newsContainer = document.getElementById("news-content-wrapper");
-      newsContainer.innerHTML = ""; // Clear previous news
+      console.log("Fetched News Data:", newsData);  // Debugging
 
-      if (newsData.length === 0) {
+      const newsContainer = document.getElementById("news-content-wrapper");
+      newsContainer.innerHTML = "";
+
+      if (!newsData.results || newsData.results.length === 0) {
+          console.log("No news available");  // Debugging
           newsContainer.innerHTML = "<p>No news available.</p>";
           return;
       }
 
-      newsData.forEach(news => {
+      newsData.results.forEach(news => {
           const newsItem = document.createElement("div");
           newsItem.classList.add("news-card");
 
-          // Get the date and day
-          const newsDate = new Date(news.date || Date.now()); // Use provided date or current date
-          const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-          const formattedDate = newsDate.toLocaleDateString(undefined, options);
+          const newsDate = new Date(news.pubDate || Date.now());
+          const formattedDate = newsDate.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
           newsItem.innerHTML = `
-          <div class="news-card-header">
-              <img src="${news.logo || '/images/icon.png'}" alt="Logo" class="news-logo">
-              <span class="news-date-text">${formattedDate}</span>
-          </div>
-          <div class="news-card-content">
-              <h2 class="news-card-title">${news.title}</h2>
-              <p class="news-card-description">${news.description || "No description available."}</p>
-              <a href="${news.link}" target="_blank" class="news-read-more">Read more</a>
-          </div>
-      `;
-          
+              <div class="news-card-header">
+                  <img src="${news.image_url || '/images/icon.png'}" alt="Logo" class="news-logo">
+                  <span class="news-date-text">${formattedDate}</span>
+              </div>
+              <div class="news-card-content">
+                  <h2 class="news-card-title">${news.title}</h2>
+                  <p class="news-card-description">${news.description || "No description available."}</p>
+                  <a href="${news.link}" target="_blank" class="news-read-more">Read more</a>
+              </div>
+          `;
+
           newsContainer.appendChild(newsItem);
       });
-
   } catch (error) {
       console.error("Error fetching news:", error);
       document.getElementById("news-content-wrapper").innerHTML = "<p>Failed to load news. Please try again later.</p>";
   }
 }
 
-// Fetch news when the page loads
 fetchNews();
-
-// Refresh news every 3 hours 36 minutes
-setInterval(fetchNews, 216 * 60 * 1000);
