@@ -3518,7 +3518,8 @@ ul.sitemap ul.sitemap {
   margin-top: 4vw;
   margin-bottom: 2vw;
   color: #00aaff;
-  background: linear-gradient(90deg, #007bff, #00aaff);
+  /* background: linear-gradient(90deg, #007bff, #00aaff); */
+  background-color: rgb(255, 255, 255);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -3603,7 +3604,7 @@ ul.sitemap ul.sitemap {
 /* ✅ Icon inside the card */
 .card-y i {
   font-size: 60px;
-  color: #00aaff;
+  color: #ffffff;
   margin-bottom: 20px;
   transition: transform 0.4s ease-in-out;
 }

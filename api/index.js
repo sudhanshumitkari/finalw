@@ -857,8 +857,9 @@ app.get("/sitemap.xml", async (req, res) => {
 
 app.use(express.static(path.join(__dirname, "../public")));
 
-// Store latest news data
+// Store latest and previous news data
 let latestNews = [];
+let previousNews = [];
 
 // Replace with your valid API key
 const API_KEY = process.env.NEWS_API_KEY;
@@ -875,6 +876,7 @@ const fetchNews = async () => {
         });
 
         if (response.data && response.data.results) {
+            previousNews = [...latestNews]; // Save current news to previousNews before updating
             latestNews = response.data.results;
             console.log("News updated at:", new Date().toLocaleTimeString());
         } else {
@@ -888,18 +890,22 @@ const fetchNews = async () => {
 // Fetch news initially on server start
 fetchNews();
 
-// Set an interval to refresh news every 30 minutes
-setInterval(fetchNews, 30 * 60 * 1000);
+// Set an interval to refresh news every 1 hour
+setInterval(fetchNews, 60 * 60 * 1000);
 
 // API route to serve news data
 app.get("/news", (req, res) => {
-  res.json({ results: latestNews });  // Wrap in "results"
+    res.json({
+        latest: latestNews,
+        previous: previousNews // Serve previous news alongside latest
+    });
 });
 
 // Serve index.html for the root route /
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "../public", "/index.html"));
 });
+
 
 // ✅ Start the Server
 const PORT = process.env.PORT || 4000;
