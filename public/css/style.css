@@ -3512,6 +3512,8 @@ ul.sitemap ul.sitemap {
 
 /* ✅ Title Styling */
 .title-xyz {
+  position: relative;
+  bottom: 59px;
   font-size: 6vw; /* Scales with viewport width */
   font-weight: bold;
   text-align: center;
@@ -3539,6 +3541,8 @@ ul.sitemap ul.sitemap {
     font-size: 8vw;
     margin-top: 6vw;
     margin-bottom: 4vw;
+    position: relative;
+    bottom: 43px;
   }
 }
 
@@ -3546,7 +3550,8 @@ ul.sitemap ul.sitemap {
 /* ✅ Container for all cards */
 .card-container-y {
   position: relative;
-  top: 20px;
+  /* top: 10px; */
+  bottom: 49px;
   /* Reduced top value to move cards closer to the title */
   display: grid;
   grid-template-columns: repeat(2, 1fr);
