@@ -3512,18 +3512,35 @@ ul.sitemap ul.sitemap {
 
 /* ✅ Title Styling */
 .title-xyz {
-  font-size: 48px;
+  font-size: 6vw; /* Scales with viewport width */
   font-weight: bold;
   text-align: center;
-  margin-top: 20px;
-  /* Reduced margin for less gap */
-  margin-bottom: 10px;
-  /* Added margin below the title */
+  margin-top: 4vw;
+  margin-bottom: 2vw;
   color: #00aaff;
   background: linear-gradient(90deg, #007bff, #00aaff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+/* Adjust for smaller screens */
+@media (max-width: 768px) {
+  .title-xyz {
+    font-size: 7vw;
+    margin-top: 5vw;
+    margin-bottom: 3vw;
+  }
+}
+
+/* Adjust for very small screens (mobile) */
+@media (max-width: 480px) {
+  .title-xyz {
+    font-size: 8vw;
+    margin-top: 6vw;
+    margin-bottom: 4vw;
+  }
+}
+
 
 /* ✅ Container for all cards */
 .card-container-y {
@@ -3544,7 +3561,7 @@ ul.sitemap ul.sitemap {
 
 /* ✅ Individual card styles */
 .card-y {
-  background: linear-gradient(90deg, #000, #0e0e3a);
+  /* background: linear-gradient(90deg, #000, #0e0e3a); */
   border-radius: 20px;
   padding: 40px;
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
