@@ -862,7 +862,7 @@ let latestNews = [];
 
 // Replace with your valid API key
 const API_KEY = process.env.NEWS_API_KEY;
-const API_URL = `https://newsdata.io/api/1/latest?apikey=${API_KEY}&q=IN`;
+const API_URL = `https://newsdata.io/api/1/latest?apikey=${API_KEY}&q=India%20stock%20market`;
 
 // Function to fetch news
 const fetchNews = async () => {

@@ -1744,6 +1744,7 @@ td {
   align-items: center;
   position: relative;
   top: 90px;
+  padding: 20px;
 }
 
 .container_contact {
@@ -1753,6 +1754,7 @@ td {
   border-radius: 8px;
   overflow: hidden;
   max-width: 900px;
+  width: 100%;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
@@ -1819,12 +1821,13 @@ td {
 .form-group textarea,
 .form-group select {
   width: 100%;
-  padding: 10px;
+  padding: 12px;
   border: 1px solid #666;
-  border-radius: 4px;
+  border-radius: 6px;
   background-color: #2e2e2e;
   color: #fff;
   box-sizing: border-box;
+  font-size: 16px;
 }
 
 .form-group.row input {
@@ -1833,21 +1836,24 @@ td {
 
 textarea {
   resize: none;
+  min-height: 120px;
 }
 
 .btn-submit_contact {
-  padding: 10px 20px;
+  padding: 12px 20px;
   background-color: #ff4500;
   border: none;
   color: #fff;
-  border-radius: 4px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: background 0.3s, transform 0.2s;
   align-self: flex-start;
+  font-size: 16px;
 }
 
 .btn-submit_contact:hover {
   background-color: #e63900;
+  transform: scale(1.05);
 }
 
 .btn-submit_contact:focus {
@@ -1856,9 +1862,27 @@ textarea {
 }
 
 /* Responsive Design */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+  .wrapper_contact {
+    top: 50px;
+  }
+
   .container_contact {
     flex-direction: column;
+    max-width: 100%;
+  }
+
+  .contact-info,
+  .form-container {
+    width: 100%;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrapper_contact {
+    padding: 10px;
+    top: 30px;
   }
 
   .contact-info,
@@ -1870,7 +1894,41 @@ textarea {
     flex-direction: column;
     gap: 10px;
   }
+
+  .btn-submit_contact {
+    width: 100%;
+    text-align: center;
+  }
 }
+
+@media (max-width: 480px) {
+  .wrapper_contact {
+    top: 110px;
+    padding: 5px;
+  }
+
+  .container_contact {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .contact-info,
+  .form-container {
+    padding: 10px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .btn-submit_contact {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
 
 
 /* Styling for popup message */
@@ -3451,19 +3509,40 @@ ul.sitemap ul.sitemap {
 }
 
 
+
+/* ✅ Title Styling */
+.title-xyz {
+  font-size: 48px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20px;
+  /* Reduced margin for less gap */
+  margin-bottom: 10px;
+  /* Added margin below the title */
+  color: #00aaff;
+  background: linear-gradient(90deg, #007bff, #00aaff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ✅ Container for all cards */
 .card-container-y {
   position: relative;
-  top: 56px;
+  top: 20px;
+  /* Reduced top value to move cards closer to the title */
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  /* 2 cards per row by default */
   gap: 30px;
   max-width: 1200px;
   width: 100%;
-  margin: 40px auto;
+  margin: 0 auto;
   padding: 0 20px;
+  grid-auto-rows: 1fr;
+  /* Ensures equal row height */
 }
 
-
+/* ✅ Individual card styles */
 .card-y {
   background: linear-gradient(90deg, #000, #0e0e3a);
   border-radius: 20px;
@@ -3474,7 +3553,15 @@ ul.sitemap ul.sitemap {
   overflow: hidden;
   text-align: center;
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  /* Aligns content at the top */
+  height: 100%;
+  /* Equal height for all cards */
 }
+
+/* ✅ Hover effect with glow */
 .card-y::before {
   content: '';
   position: absolute;
@@ -3485,61 +3572,132 @@ ul.sitemap ul.sitemap {
   background: radial-gradient(circle, rgba(0, 170, 255, 0.3) 0%, transparent 70%);
   transition: all 0.6s ease;
 }
+
 .card-y:hover::before {
   top: 0%;
   left: 0%;
 }
+
 .card-y:hover {
   transform: translateY(-10px) scale(1.05);
   box-shadow: 0 18px 35px rgba(0, 170, 255, 0.6);
 }
+
+/* ✅ Icon inside the card */
 .card-y i {
   font-size: 60px;
   color: #00aaff;
   margin-bottom: 20px;
   transition: transform 0.4s ease-in-out;
 }
+
 .card-y:hover i {
   transform: rotateY(360deg) scale(1.2);
 }
+
+/* ✅ Card title */
 .card-title-y {
   font-size: 24px;
   font-weight: bold;
   margin-bottom: 15px;
-  background:#007bff;
+  background: #007bff;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  position: relative;
+  z-index: 2;
 }
+
+/* ✅ Wrapping content below the title */
+.card-content-y {
+  flex-grow: 1;
+  /* Makes content take up remaining space */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ✅ Card description */
 .card-description-y {
   font-size: 16px;
   color: #bbbbbb;
   line-height: 1.6;
   text-align: left;
 }
+
 .card-description-y ul {
   padding-left: 20px;
 }
+
 .card-description-y li {
   margin-bottom: 8px;
 }
-@media (max-width: 768px) {
+
+/* ✅ Consistent card height */
+.card-container-y>.card-y {
+  height: auto;
+  /* Auto height without overflow */
+  min-height: 350px;
+  /* Minimum height to prevent small content from breaking */
+}
+
+/* ✅ Laptop/Desktop View (default - no changes) */
+@media (min-width: 1024px) {
   .card-container-y {
-      grid-template-columns: 1fr;
-      padding: 0 10px;
-  }
-  .card-y {
-      padding: 30px;
-  }
-  .card-y i {
-      font-size: 50px;
-  }
-  .card-title-y {
-      font-size: 20px;
-  }
-  .card-description-y {
-      font-size: 14px;
+    grid-template-columns: repeat(2, 1fr);
+    /* 2 cards per row */
   }
 }
+
+/* ✅ Tablet View (landscape and portrait) */
+@media (max-width: 1024px) {
+  .card-container-y {
+    grid-template-columns: repeat(2, 1fr);
+    /* 2 columns for tablet */
+    padding: 0 15px;
+  }
+}
+
+/* ✅ Mobile View (portrait mode) */
+@media (max-width: 768px) {
+  .card-container-y {
+    grid-template-columns: 1fr;
+    /* 1 column for mobile */
+    padding: 0 10px;
+  }
+
+  .card-y {
+    padding: 30px;
+    min-height: 300px;
+    /* Minimum height for small devices */
+  }
+
+  .card-y i {
+    font-size: 50px;
+  }
+
+  .card-title-y {
+    font-size: 20px;
+  }
+
+  .card-description-y {
+    font-size: 14px;
+  }
+}
+
+/* ✅ Small Mobile View (extra small screens) */
+@media (max-width: 480px) {
+  .card-container-y {
+    grid-template-columns: 1fr;
+    /* Still 1 column for very small devices */
+    padding: 0 5px;
+  }
+
+  .card-y {
+    padding: 25px;
+    min-height: 280px;
+  }
+}
+
 
 
 .stock-container {
@@ -3683,10 +3841,11 @@ h2.stock-subtitle {
 
 /* Container for News */
 .news-container {
-  background: #111;
+  /* background: #111; */
+  background-color: transparent;
   padding: 20px;
   border-radius: 10px;
-  border: 1px solid #444;
+  /* border: 1px solid #444; */
 }
 
 /* News Container */
@@ -3792,62 +3951,62 @@ h2.stock-subtitle {
 /* Responsive Adjustments */
 @media (max-width: 768px) {
   #news-content-wrapper {
-      grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
-      padding: 15px;
+    grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+    padding: 15px;
   }
 
   .news-card {
-      height: auto;
-      padding: 20px;
+    height: auto;
+    padding: 20px;
   }
 
   .news-card-header {
-      flex-direction: row;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 5px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
   }
 
   .news-logo {
-      width: 35px;
-      height: 35px;
+    width: 35px;
+    height: 35px;
   }
 
   .news-date-text {
-      font-size: 11px;
-      white-space: normal;
+    font-size: 11px;
+    white-space: normal;
   }
 
   .news-subtitle {
-      font-size: 12px;
+    font-size: 12px;
   }
 }
 
 @media (max-width: 480px) {
   .news-card-header {
-      flex-direction: column;
-      align-items: flex-start;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .news-logo {
-      width: 30px;
-      height: 30px;
+    width: 30px;
+    height: 30px;
   }
 
   .news-date-text {
-      font-size: 10px;
-      margin-left: 5px;
+    font-size: 10px;
+    margin-left: 5px;
   }
 
   .news-card-title {
-      font-size: 14px;
+    font-size: 14px;
   }
 
   .news-card-description {
-      font-size: 13px;
+    font-size: 13px;
   }
 
   .news-source {
-      font-size: 11px;
+    font-size: 11px;
   }
 }

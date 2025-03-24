@@ -208,7 +208,8 @@
             <div class="store-buttons">
                 <a href="/apk/app.apk">
                     <div class="playstore">
-                        <img src="/images/playstore (2).png" alt="Download on Play Store" href="https://play.google.com/store/apps/details?id=com.fantasy.profit11">
+                        <img src="/images/playstore (2).png" alt="Download on Play Store"
+                            href="https://play.google.com/store/apps/details?id=com.fantasy.profit11">
                     </div>
                 </a>
                 <div class="macstore">
@@ -309,7 +310,7 @@
         </div>
     </section>
 
-    <section class="stats-section">
+    <!-- <section class="stats-section">
         <div class="stats-container">
             <h2>Our Trusted Users and stats</h2>
             <div class="stat-item upper">
@@ -344,9 +345,10 @@
                 </div>
             </div>
         </div>
-    </section>
-    
-     <div class="card-container-y">
+    </section> -->
+
+    <div class="title-xyz">XYZ</div>
+    <div class="card-container-y">
         <div class="card-y">
             <i class="fas fa-chart-line"></i>
             <div class="card-title-y">Simulated Stock Market</div>
@@ -407,24 +409,24 @@
         <section class="stock-section">
 
             <h2 class="stock-subtitle">Indian Stocks</h2>
-          
-          <div class="stock-grid-container" id="stock-grid"></div>
-          <div class="stock-button-container">
-            <button id="show-more" aria-label="Show more stocks">Show More ▼</button>
-            <button id="show-less" style="display: none;" aria-label="Show fewer stocks">Show Less ▲</button>
-          </div>
+
+            <div class="stock-grid-container" id="stock-grid"></div>
+            <div class="stock-button-container">
+                <button id="show-more" aria-label="Show more stocks">Show More ▼</button>
+                <button id="show-less" style="display: none;" aria-label="Show fewer stocks">Show Less ▲</button>
+            </div>
         </section>
-      </div>
+    </div>
 
 
 
-      <section id="news-main-section" class="news-container">
+    <section id="news-main-section" class="news-container">
         <h1>Indian News</h1>
-        <p class="news-subtitle">Stay informed with the latest updates</p>
+        <!-- <p class="news-subtitle">Stay informed with the latest updates</p> -->
         <div id="news-content-wrapper"></div>
     </section>
 
-    
+
 
     <div id="testimonials-container" class="testimonials-container">
         <div id="testimonials-header" class="testimonials-header">
@@ -440,7 +442,7 @@
                     <img src="/images/rohitb.jpg" alt="User photo">
                     <h4>Rohit Bade</h4>
                     <div class="stars">
-                        <span>★</span><span>★</span><span>★</span><span>★</span><span>½</span>
+                        <span>★</span><span>★</span><span>★</span><span>★</span></span>
                     </div>
                 </div>
             </div>
@@ -454,7 +456,7 @@
                     <img src="/images/photo.jpg" alt="User photo">
                     <h4>Jayesh Patil</h4>
                     <div class="stars">
-                        <span>★</span><span>★</span><span>★</span><span>★</span><span>½</span>
+                        <span>★</span><span>★</span><span>★</span><span>★</span></span>
                     </div>
                 </div>
             </div>
@@ -465,7 +467,7 @@
                     <img src="/images/sudhanshu.jpg" alt="User photo">
                     <h4>Sudhanshu Mitkari</h4>
                     <div class="stars">
-                        <span>★</span><span>★</span><span>★</span><span>★</span><span>☆</span>
+                        <span>★</span><span>★</span><span>★</span><span>★</span></span>
                     </div>
                 </div>
             </div>
@@ -504,18 +506,18 @@
     <div id="adsterra-responsive" style="max-width: 100%; text-align: center; overflow: hidden;">
         <script type="text/javascript">
             atOptions = {
-                'key' : '5a83a5f10102b54f9ffc99a55247c8a6',
-                'format' : 'iframe',
-                'height' : 60,
-                'width' : 468,
-                'params' : {}
+                'key': '5a83a5f10102b54f9ffc99a55247c8a6',
+                'format': 'iframe',
+                'height': 60,
+                'width': 468,
+                'params': {}
             };
-    
+
             function loadAd() {
                 let screenWidth = window.innerWidth;
                 let adContainer = document.getElementById("adsterra-responsive");
-    
-                if (screenWidth < 768) { 
+
+                if (screenWidth < 768) {
                     // Mobile View
                     atOptions.width = Math.min(320, screenWidth - 20); // Keep ad inside screen
                     atOptions.height = 50;
@@ -524,20 +526,20 @@
                     atOptions.width = 468;
                     atOptions.height = 60;
                 }
-    
+
                 // Clear previous ad script before appending a new one
                 adContainer.innerHTML = "";
-    
+
                 let script = document.createElement("script");
                 script.type = "text/javascript";
                 script.src = "//www.highperformanceformat.com/5a83a5f10102b54f9ffc99a55247c8a6/invoke.js";
                 adContainer.appendChild(script);
             }
-    
+
             window.onload = loadAd;
             window.onresize = loadAd; // Reload ad when window resizes
         </script>
-    
+
         <!-- Extra CSS for responsive max-width -->
         <style>
             #adsterra-responsive iframe {
@@ -548,7 +550,7 @@
             }
         </style>
     </div>
-    
+
 
     <section id="secure-payment-section">
         <div class="payment-container">
