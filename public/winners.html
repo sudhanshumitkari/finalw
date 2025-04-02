@@ -118,405 +118,149 @@
     <!-- Breadcrumbs will be dynamically populated -->
   </nav>
 
-  <div class="image-container_winnersrank">
+  <!-- <div class="image-container_winnersrank">
 
     <img src="/images/winnersrank.png" alt="winnersrank" class="responsive-img_winnersrank">
 
 
     <img src="/images/winnerrank2.png" alt="winnersrank-large" class="large-img_winnersrank">
-  </div>
+  </div> -->
 
-  <div class="winners-section">
-    <div class="tabs">
-      <div class="tab active" data-target="daily-winners">Daily Winners</div>
-      <div class="tab" data-target="monthly-winners">Monthly Winners</div>
+
+
+  <div class="WI_container">
+    <div class="WI_header">
+        <h1>Our Stock Champions</h1>
     </div>
-
-    <div class="info">
-      Check out the winners of our contests! Click on the tabs above to view either today's top winners or the champions
-      of the month. Stay tuned for the latest updates.
-    </div>
-
-    <!-- Daily Winners -->
-    <div id="daily-winners" class="table-container active">
-      <table>
-        <thead>
-          <tr>
-            <th>Sr No</th>
-            <th>User Name</th>
-            <th>Rank</th>
-            <th>Price Amount (₹)</th>
-          </tr>
-        </thead>
-        <tbody id="daily-winners-body">
-          <!-- Rows will be added dynamically -->
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Monthly Winners -->
-    <div id="monthly-winners" class="table-container">
-      <div class="filter-container">
-        <label for="date-select">Select Date: </label>
-        <select id="date-select">
-          <!-- Dates will be added dynamically -->
+    <div class="WI_filters">
+        <div class="WI_search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search winners...">
+        </div>
+        <select class="WI_filter-select" id="WI_contest-filter">
+            <option value="all">All Contests</option>
+            <option value="weekly">Weekly Challenge</option>
+            <option value="monthly">Monthly Showdown</option>
+            <option value="beginner">Beginner's Luck</option>
+            <option value="pro">Pro Traders</option>
         </select>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Sr No</th>
-            <th>User Name</th>
-            <th>Rank</th>
-            <th>Price Amount (₹)</th>
-          </tr>
-        </thead>
-        <tbody id="monthly-winners-body">
-          <!-- Rows will be added dynamically -->
-        </tbody>
-      </table>
+        <select class="WI_filter-select" id="WI_time-filter">
+            <option value="all">All Time</option>
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+            <option value="year">This Year</option>
+        </select>
     </div>
-  </div>
 
-
-  <section class="winners_section">
-    <div class="icon">📈</div>
-    <h2>What is Stock Market?</h2>
-    <h3>A Place for Investment Opportunities</h3>
-    <p>
-      The stock market is a platform where shares of companies are traded. It facilitates capital raising for
-      businesses and wealth creation for investors.
-      Companies invite normal people like you and me to put some money into their company so that they can run it
-      efficiently, and in return,
-      investors get a share of whatever profit they make.
-    </p>
-  </section>
-
-  <section class="winners_section">
-    <div class="icon">📊</div>
-    <h2>About Stock Market</h2>
-    <h3>India's Financial Ecosystem</h3>
-    <p>
-      The stock market is a platform where buyers and sellers trade shares of publicly traded companies. The goal
-      of stock trading is to profit from price fluctuations by buying and selling financial instruments like
-      stocks and bonds.
-    </p>
-    <ul style="text-align: left; padding-left: 20px; color: #ddd; line-height: 1.8; list-style: none;">
-      <li><span style="color: #FFD700;">⚙️</span> <strong>How it works:</strong> The stock market operates on the
-        principle of supply and demand. Share prices fluctuate based on the perceived value of the company and
-        the overall market conditions.</li>
-      <li><span style="color: #00bcd4;">📈</span> <strong>Stock trading:</strong> Stock trading is a dynamic
-        process that's influenced by market trends, economic factors, and investor behavior.</li>
-      <li><span style="color: #FF4500;">🏛️</span> <strong>Stock exchanges:</strong> Stock exchanges are platforms
-        where buyers and sellers trade financial assets. In India, the Bombay Stock Exchange (BSE) is the
-        largest stock exchange and the National Stock Exchange (NSE) was the first to implement electronic
-        trading.</li>
-      <li><span style="color: #8A2BE2;">🔄</span> <strong>Types of stock markets:</strong> There are two types of
-        stock markets:
-        <ul style="padding-left: 20px;">
-          <li>📊 <strong>Primary market:</strong> Where companies float new stock options and bonds for the
-            general public to acquire.</li>
-          <li>📈 <strong>Secondary market:</strong> Where existing stocks are traded among investors.</li>
-        </ul>
-      </li>
-      <li><span style="color: #32CD32;">💡</span> <strong>Investing tips:</strong> Some tips for beginners
-        include:
-        <ul style="padding-left: 20px;">
-          <li>❌ Avoiding individual stocks.</li>
-          <li>📊 Creating a diversified portfolio.</li>
-          <li>📉 Being prepared for a downturn.</li>
-          <li>🎮 Trying a stock market simulator before investing real money.</li>
-          <li>🤖 Considering using an online broker or robo-advisor.</li>
-        </ul>
-      </li>
-    </ul>
-  </section>
-
-  <section class="winners_section">
-    <div class="icon">📚</div>
-    <h2>How to Learn Stock Market</h2>
-    <h3>Step into the World of Trading</h3>
-    <p>
-      Learning the stock market requires patience, dedication, and a systematic approach. Here are key steps and
-      strategies that can help you master the basics and succeed as an investor:
-    </p>
-    <ul style="text-align: left; padding-left: 20px; color: #ddd; line-height: 1.8; list-style: none;">
-      <li><span style="color: #FFD700;">📂</span> Open a Demat account.</li>
-      <li><span style="color: #00bcd4;">📈</span> Buy the right investment.</li>
-      <li><span style="color: #FFA500;">🌟</span> Follow successful investors.</li>
-      <li><span style="color: #FF5733;">⚖️</span> Manage risk effectively.</li>
-      <li><span style="color: #008000;">🎓</span> Take online courses to build knowledge.</li>
-      <li><span style="color: #FF1493;">📊</span> Analyse the market trends and patterns.</li>
-      <li><span style="color: #4B0082;">🚫</span> Avoid individual stocks if you're a beginner.</li>
-      <li><span style="color: #800000;">🛠️</span> DIY investing to gain firsthand experience.</li>
-      <li><span style="color: #20B2AA;">🤝</span> Find a mentor who can guide you.</li>
-      <li><span style="color: #8A2BE2;">🔍</span> Learn fundamental analysis in stocks.</li>
-      <li><span style="color: #FF4500;">🎤</span> Attend seminars to gain practical insights.</li>
-      <li><span style="color: #1E90FF;">📜</span> Study past trends for better market predictions.</li>
-      <li><span style="color: #32CD32;">📚</span> Read books written by market experts.</li>
-      <li><span style="color: #FFD700;">🌐</span> Explore online articles for daily learning.</li>
-    </ul>
-  </section>
-
-
-  <section class="winners_section">
-    <div class="icon">⚙️</div>
-    <h2>How Stock Market Works</h2>
-    <h3>Driven by Supply and Demand</h3>
-    <p>
-      A stock market functions as a platform where investors buy and sell shares (stocks) of publicly listed
-      companies. Prices fluctuate based on supply and demand, reflecting the perceived value of a company.
-      Companies initially issue shares to the public through an Initial Public Offering (IPO) in the primary
-      market. Once issued, these shares are traded among investors in the secondary market, where most daily
-      trading occurs. Stock exchanges facilitate this process by matching buy and sell orders, allowing for
-      efficient trading of securities.
-    </p>
-    <ul style="text-align: left; padding-left: 20px; color: #ddd; line-height: 1.8; list-style: disc;">
-      <li>
-        <strong>Companies and Shares:</strong> When a company wants to raise capital, it can issue shares of its
-        ownership, called stocks, which are then listed on a stock exchange, making them available for purchase
-        by investors.
-      </li>
-      <li>
-        <strong>Supply and Demand:</strong> The price of a stock is determined by how many people want to buy it
-        (demand) compared to how many want to sell it (supply).
-      </li>
-      <li>
-        <strong>Stock Exchanges:</strong> These are marketplaces where buyers and sellers meet to trade stocks,
-        with platforms like the New York Stock Exchange (NYSE) facilitating the process.
-      </li>
-      <li>
-        <strong>Primary Market vs. Secondary Market:</strong>
-        <ul style="padding-left: 20px; list-style: disc;">
-          <li>
-            <strong>Primary Market:</strong> Where a company first sells its shares to the public through an
-            IPO.
-          </li>
-          <li>
-            <strong>Secondary Market:</strong> Where existing shares are traded between investors.
-          </li>
-        </ul>
-      </li>
-      <li>
-        <strong>Brokers:</strong> Individuals or companies that act as intermediaries, helping investors buy and
-        sell stocks on their behalf.
-      </li>
-      <li>
-        <strong>Market Indices:</strong> A collection of stocks representing a particular sector or the overall
-        market, used to track market performance (e.g., S&P 500).
-      </li>
-    </ul>
-  </section>
-
-
-
-
-  <section class="winners_section">
-    <div class="icon">💼</div>
-    <h2>What is Stock?</h2>
-    <h3>Ownership in a Business</h3>
-    <p>
-      Stocks are simply an investment method to build wealth. When you invest in the stock of a company, it means
-      you own a share in the company that issued the stock.
-    </p>
-    <p>Here are some key points about stocks:</p>
-    <ul style="text-align: left; padding-left: 20px; color: #ddd; line-height: 1.8; list-style: none;">
-      <li><span style="color: #FFD700; margin-right: 10px;">📌</span><strong>Ownership:</strong> Stocks represent
-        partial ownership in a company. By buying stocks, you become a shareholder.</li>
-      <li><span style="color: #FFD700; margin-right: 10px;">💰</span><strong>Profit Sharing:</strong> As a
-        shareholder, you can benefit from the company's profits through dividends or an increase in stock value.
-      </li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🗳️</span><strong>Voting Rights:</strong> Owning
-        stocks often gives you the right to vote in company decisions, depending on the type of stock.</li>
-      <li><span style="color: #FFD700; margin-right: 10px;">📊</span><strong>Types of Stocks:</strong> Stocks are
-        broadly classified into common stocks (with voting rights) and preferred stocks (with fixed dividends).
-      </li>
-      <li><span style="color: #FFD700; margin-right: 10px;">📈</span><strong>Market Dynamics:</strong> Stock
-        prices fluctuate based on supply, demand, and the company's performance.</li>
-    </ul>
-  </section>
-
-
-
-
-  <!-- Section 6: Rules and Regulations -->
-  <section class="winners_section">
-    <div class="icon">🛡️</div>
-    <h2>Rules and Regulations</h2>
-    <h3>Ensuring Fair Practices</h3>
-    <p>
-      The stock market operates under strict rules and regulations to ensure transparency, protect investors, and
-      maintain market integrity. Here are the key regulations:
-    </p>
-    <ul style="text-align: left; padding-left: 20px; color: #ddd; line-height: 1.8; list-style: none;">
-      <li><span style="color: #FFD700; margin-right: 10px;">📜</span><strong>Securities Contracts (Regulation)
-          Act, 1956 (SCRA):</strong> Regulates securities contracts, including listing and trading of
-        securities, registration and regulation of stockbrokers, and prohibition of insider trading.</li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🏢</span><strong>Companies Act:</strong> Governs the
-        incorporation, operation, and management of companies. Requires disclosure of material information and
-        filing of annual reports.</li>
-      <li><span style="color: #FFD700; margin-right: 10px;">⚖️</span><strong>Prohibition of Fraudulent and Unfair
-          Trade Practices Regulations:</strong> Prevents market manipulation and fraudulent activities.</li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🚫</span><strong>Prohibition of Insider Trading
-          Regulations:</strong> Prohibits insider trading to ensure fair practices.</li>
-      <li><span style="color: #FFD700; margin-right: 10px;">📈</span><strong>Substantial Acquisition of Shares and
-          Takeovers Regulations:</strong> Ensures that acquisitions and management changes allow public
-        shareholders an exit opportunity.</li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🔢</span><strong>Five Percent Rule:</strong> Prohibits
-        commissions, markups, and markdowns exceeding 5% on standard trades.</li>
-    </ul>
-    <p>Other important stock market rules include:</p>
-    <ul style="text-align: left; padding-left: 20px; color: #ddd; line-height: 1.8; list-style: none;">
-      <li><span style="color: #FFD700; margin-right: 10px;">⏰</span><strong>Trading Hours:</strong> From 9 AM to 5
-        PM.</li>
-      <li><span style="color: #FFD700; margin-right: 10px;">📅</span><strong>Day Count Convention:</strong> Uses
-        the Actual/Actual day count convention for interest rate calculations.</li>
-      <li><span style="color: #FFD700; margin-right: 10px;">💹</span><strong>Price Quotes:</strong> Stock
-        exchanges must provide clean price, dirty price, and yield price quotes.</li>
-      <li><span style="color: #FFD700; margin-right: 10px;">❌</span><strong>No Shut Period:</strong> There is no
-        shut period for trades and transfers for payment of interest or part redemptions.</li>
-      <li><span style="color: #FFD700; margin-right: 10px;">📆</span><strong>Record Dates:</strong> Fixed no more
-        than 15 days before the date of corporate action.</li>
-      <li><span style="color: #FFD700; margin-right: 10px;">📝</span><strong>Reporting Trades:</strong> Negotiated
-        trades by debt segment members must be reported to the stock exchange within 30 minutes.</li>
-    </ul>
-    <p style="margin-top: 20px; text-align: center;">
-      <a href="https://example.com/rules-and-regulations" target="_blank"
-        style="color: #00bcd4; text-decoration: none; font-weight: bold;">
-        Learn more about rules and regulations →
-      </a>
-    </p>
-  </section>
-
-
-
-  <section class="winners_section">
-    <div class="icon">💰</div>
-    <h2>About Tax in Stock Market</h2>
-    <h3>Plan Your Investments Wisely</h3>
-    <p>
-      Taxes on stock market transactions and gains are an important consideration for investors. Below are some
-      key topics related to stock market taxes:
-    </p>
-    <ul style="text-align: left; padding-left: 20px; color: #ddd; line-height: 1.8; list-style: none;">
-      <li><span style="color: #FFD700; margin-right: 10px;">🔗</span><a href="#"
-          style="color: #00bcd4; text-decoration: none;">What are Capital Gains Tax on Shares?</a></li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🔗</span><a href="#"
-          style="color: #00bcd4; text-decoration: none;">Short-term Capital Gain Tax on Sale of Shares</a>
-      </li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🔗</span><a href="#"
-          style="color: #00bcd4; text-decoration: none;">Long-term Capital Gain Tax on Sale of Shares</a></li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🔗</span><a href="#"
-          style="color: #00bcd4; text-decoration: none;">Capital Gain from Shares in 2024 - Tax
-          Implications</a></li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🔗</span><a href="#"
-          style="color: #00bcd4; text-decoration: none;">LTCG and STCG Rates in 2023-24 and 2024-25 -
-          Comparison</a></li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🔗</span><a href="#"
-          style="color: #00bcd4; text-decoration: none;">How to Calculate Short-Term Capital Gains Tax on
-          Equity Shares?</a></li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🔗</span><a href="#"
-          style="color: #00bcd4; text-decoration: none;">How to Calculate Long-Term Capital Gains Tax on
-          Equity Shares?</a></li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🔗</span><a href="#"
-          style="color: #00bcd4; text-decoration: none;">Short-term and Long-term Capital Loss from Equity
-          Shares</a></li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🔗</span><a href="#"
-          style="color: #00bcd4; text-decoration: none;">What is Securities Transaction Tax (STT)?</a></li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🔗</span><a href="#"
-          style="color: #00bcd4; text-decoration: none;">Grandfathering Clause Formula</a></li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🔗</span><a href="#"
-          style="color: #00bcd4; text-decoration: none;">What are the Securities Transaction Tax Rate in
-          India?</a></li>
-      <li><span style="color: #FFD700; margin-right: 10px;">🔗</span><a href="#"
-          style="color: #00bcd4; text-decoration: none;">What is the Eligibility for Tax Relief in Long-Term
-          Assets?</a></li>
-    </ul>
-    <p style="margin-top: 20px; text-align: center;">
-      <a href="https://example.com/taxation-details" target="_blank"
-        style="color: #00bcd4; text-decoration: none; font-weight: bold;">
-        Learn more about taxation →
-      </a>
-    </p>
-  </section>
-
-
-
-
-  <section id="secure-payment-section">
-    <div class="payment-container">
-      <h2>Your money is safe with us</h2>
-      <div class="secure-payment-content">
-        <div class="security-certificates">
-          <h3>Security & Certificates</h3>
-          <div class="certificates-images">
-            <img src="/images/payments.png" alt="DigiCert">
-          </div>
-        </div>
-        <div class="payment-methods">
-          <h3>Payment Methods</h3>
-          <div class="payment-images">
-            <img src="/images/payments.png" alt="payment-images">
-          </div>
-        </div>
-      </div>
+    <div class="WI_tabs">
+        <button class="WI_tab-btn WI_active" data-tab="all">All Winners</button>
+        <button class="WI_tab-btn" data-tab="weekly">Weekly</button>
+        <button class="WI_tab-btn" data-tab="monthly">Monthly</button>
+        <button class="WI_tab-btn" data-tab="featured">Featured</button>
     </div>
-  </section>
+
+    <div class="WI_winners-container" id="WI_winners-grid">
+        <!-- Winner cards will be inserted here by JavaScript -->
+    </div>
+
+    <div class="WI_view-more">
+        <button class="WI_view-more-btn" id="WI_load-more">Load More Winners</button>
+    </div>
+</div>
+  
+
+
+  <div class="faq-section1">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item1">
+        <button class="faq-question1"> How can I add money to my account?<span class="toggle-icon1">+</span></button>
+        <div class="faq-answer1">
+            <p>Go to the "Wallet" section, choose your payment method, and complete the transaction.</p>
+        </div>
+    </div>
+    <div class="faq-item1">
+        <button class="faq-question1">What are the withdrawal options?<span class="toggle-icon1">+</span></button>
+        <div class="faq-answer1">
+            <p>You can withdraw funds to your [bank account, UPI, etc.] after verifying your account.</p>
+        </div>
+    </div>
+    <div class="faq-item1">
+        <button class="faq-question1"> Are there any transaction fees? <span class="toggle-icon1">+</span></button>
+        <div class="faq-answer1">
+            <p>There is no transaction fees but there will be 30% TDS cut off at time of withdrawal</p>
+        </div>
+    </div>
+</div>
 
   <!-- Footer Section -->
   <footer class="footer">
+    <div class="bg-circle-1 footer-bg-element"></div>
+    <div class="bg-circle-2 footer-bg-element"></div>
+
     <div class="container2">
-      <div class="footer-section">
-        <div class="logo-container">
-          <img src="/images/profitlogo.png" alt="Company Logo" class="logo">
+        <div class="footer-section">
+            <div class="footer_logo-container">
+                <img src="/images/profitlogo.png" alt="Profit11 Logo" class="footer_logo" loading="lazy">
+            </div>
+            <p class="footer-description">Learn, practice, and master trading strategies risk-free with our comprehensive platform.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>EUREKA INNOVATION AND INCUBATION CENTRE,<br>GHRCEM, Wagholi, Pune,<br>Maharashtra, 412207</span>
+                </div>
+            </div>
         </div>
-        <p>EUREKA INNOVATION AND INCUBATION CENTRE,<br> GHRCEM, Wagholi, Pune,<br>Pune, Maharashtra, 412207
-        </p>
-      </div>
 
-      <div class="footer-section">
-        <h3>Quick Links</h3>
-        <ul>
-          <li><a href="SIP.html" class="lre"><i class="fas fa-calculator"></i> SIP Calculator</a></li>
-          <li><a href="aboutcontest.html" class="lre"><i class="fas fa-book-open"></i> Webstories</a></li>
-          <li><a href="sitemap.html" class="lre"><i class="fas fa-sitemap"></i> Sitemap</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-section">
-        <h3>Profit11</h3>
-        <ul>
-          <li><a href="aboutus.html" class="lre"><i class="fas fa-info-circle"></i> About Us</a></li>
-          <li><a href="privacypolicy.html" class="lre"><i class="fas fa-file-contract"></i> Privacy Policy</a></li>
-          <li><a href="termsandcondition.html" class="lre"><i class="fas fa-shield-alt"></i>Terms and conditions</a></li>
-          <li><a href="blogs.html" class="lre"><i class="fas fa-blog"></i> Blogs</a></li>
-          <li><a href="contact.html" class="lre"><i class="fas fa-headset"></i> Help & Support</a></li>
-          <li><a href="Refundpolicy.html" class="lre"><i class="fas fa-receipt"></i> Refund Policies</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-section">
-        <h3>Follow Us</h3>
-        <div class="social-icons">
-          <a href="https://www.instagram.com/profit11.in?igsh=MW9xNTJqOXhlenN1dQ==" aria-label="Instagram"
-            class="social-icon l"><i class="fab fa-instagram"></i></a>
-          <a href="#" aria-label="Facebook" class="social-icon l"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://x.com/profit11_ind?t=0J3JzgjtQPnr5zn_CmKM_w&s=08" aria-label="Twitter"
-            class="social-icon l"><i class="fab fa-twitter"></i></a>
-          <a href="#" aria-label="LinkedIn" class="social-icon l"><i class="fab fa-linkedin-in"></i></a>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="SIP.html" class="lre"><i class="fas fa-calculator"></i>SIP Calculator</a></li>
+                <li><a href="#" class="lre"><i class="fas fa-book-open"></i>Webstories</a></li>
+                <li><a href="sitemap.html" class="lre"><i class="fas fa-sitemap"></i>Sitemap</a></li>
+            </ul>
         </div>
-      </div>
 
-      <div class="footer-section">
-        <h3>Contact</h3>
-        <p class="pre"><i class="fas fa-envelope"></i> Email: <br>profit11.in@gmail.com</p>
-        <p class="pre"><i class="fas fa-phone-alt"></i> Phone: <br>+91 9022052814</p>
-      </div>
+        <div class="footer-section">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="aboutus.html" class="lre"><i class="fas fa-info-circle"></i>About Us</a></li>
+                <li><a href="blogs.html" class="lre"><i class="fas fa-blog"></i>Blogs & Insights</a></li>
+                <li><a href="contact.html" class="lre"><i class="fas fa-headset"></i>Contact Support</a></li>
+                <li><a href="privacypolicy.html" class="lre"><i class="fas fa-file-contract"></i>Privacy Policy</a></li>
+                <li><a href="termsandcondition.html" class="lre"><i class="fas fa-shield-alt"></i>Terms & Conditions</a></li>
+                <li><a href="Refundpolicy.html" class="lre"><i class="fas fa-receipt"></i>Refund Policy</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Connect With Us</h3>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/profit11.in?igsh=MW9xNTJqOXhlenN1dQ==" aria-label="Instagram" class="social-icon" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook" class="social-icon" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://x.com/profit11_ind?t=0J3JzgjtQPnr5zn_CmKM_w&s=08" aria-label="Twitter" class="social-icon" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn" class="social-icon" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="YouTube" class="social-icon" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+            </div>
+
+            <div class="contact-info">
+                <h3>Direct Contact</h3>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:profit11.in@gmail.com">profit11.in@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <a href="tel:+919022052814">+91 9022052814</a>
+                </div>
+            </div>
+        </div>
     </div>
+
     <div class="footer-bottom">
-      <p class="pre">&copy; 2025 CANDLESTROKE TECHNOLOGIES Pvt ltd. All rights reserved.</p>
+        <p>&copy; 2025 CANDLESTROKE TECHNOLOGIES Pvt Ltd. All rights reserved.</p>
+        <p class="disclaimer">Disclaimer: Trading involves risk. Only trade with money you can afford to lose.</p>
     </div>
-  </footer>
+</footer>
 
   <!-- Firebase SDK as modules -->
   <script src="https://cdn.botpress.cloud/webchat/v2.2/inject.js"></script>

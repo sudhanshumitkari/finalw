@@ -215,24 +215,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-// Footer Animation
-const footer = document.querySelector(".footer");
-const sections = document.querySelectorAll(".footer-section");
-
-if (footer) {
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                footer.classList.add("show");
-                sections.forEach((section, index) => {
-                    setTimeout(() => section.classList.add("show"), index * 200);
-                });
-                observer.disconnect();
-            }
+   // Enhanced Footer Animation
+   document.addEventListener('DOMContentLoaded', function() {
+    const footer = document.querySelector(".footer");
+    const sections = document.querySelectorAll(".footer-section");
+    
+    if (footer) {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -100px 0px"
+        };
+        
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    footer.classList.add("show");
+                    
+                    // Staggered animation for sections
+                    sections.forEach((section, index) => {
+                        setTimeout(() => {
+                            section.classList.add("show");
+                        }, index * 150);
+                    });
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        observer.observe(footer);
+        
+        // Add hover effects for social icons
+        const socialIcons = document.querySelectorAll('.social-icon');
+        socialIcons.forEach(icon => {
+            icon.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            icon.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
         });
-    }, { threshold: 0.1 });
-    observer.observe(footer);
-}
+    }
+});
 
 document.addEventListener("DOMContentLoaded", () => {
     const hamburger = document.querySelector(".hamburger");
@@ -454,15 +478,58 @@ scrollContainer.addEventListener('scroll', () => {
 
 
 
-// Animation when scrolling into view
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-});
 
-document.querySelectorAll('.step_card').forEach(card => {
-    observer.observe(card);
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Create particles
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        particle.style.width = `${Math.random() * 3 + 1}px`;
+        particle.style.height = particle.style.width;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100 + 100}%`;
+        particle.style.opacity = Math.random() * 0.5;
+        particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        particlesContainer.appendChild(particle);
+    }
+
+    // Animate cards on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, index * 200); // Staggered delay
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    });
+
+    document.querySelectorAll('.step_card').forEach(card => {
+        observer.observe(card);
+    });
+
+    // Add hover effect for touch devices
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints;
+    if (isTouchDevice) {
+        document.querySelectorAll('.step_card').forEach(card => {
+            let tapped = false;
+            card.addEventListener('click', function() {
+                if (!tapped) {
+                    this.classList.add('hover-effect');
+                    tapped = true;
+                    setTimeout(() => {
+                        this.classList.remove('hover-effect');
+                        tapped = false;
+                    }, 1000);
+                }
+            });
+        });
+    }
 });

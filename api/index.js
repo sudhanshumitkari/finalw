@@ -896,15 +896,66 @@ setInterval(fetchNews, 60 * 60 * 1000);
 // API route to serve news data
 app.get("/news", (req, res) => {
     res.json({
-        latest: latestNews,
-        previous: previousNews // Serve previous news alongside latest
+        results: latestNews // ✅ Fix: Ensuring frontend receives expected "results" key
     });
 });
 
 // Serve index.html for the root route /
 app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "../public", "/index.html"));
+    res.sendFile(path.join(__dirname, "../public", "index.html"));
 });
+
+
+
+// US news 
+const US_API_KEY = process.env.US_API_KEY;
+
+if (!US_API_KEY) {
+    console.error("❌ ERROR: Missing API_KEY in .env file.");
+    process.exit(1);
+}
+
+let cachedNews = null;
+let lastFetchedTime = null;
+
+// Fetch News Function
+const fetchUSNews = async () => {
+    try {
+        console.log("⏳ Fetching latest news...");
+        const url = `https://www.alphavantage.co/query?function=NEWS_SENTIMENT&tickers=AAPL&apikey=${US_API_KEY}`;
+
+        const response = await axios.get(url, { headers: { 'User-Agent': 'request' } });
+
+        if (response.status !== 200) {
+            console.error("⚠️ Invalid response from API:", response.status);
+            return;
+        }
+
+        cachedNews = response.data;
+        lastFetchedTime = new Date();
+        console.log("✅ News updated successfully at", lastFetchedTime);
+    } catch (error) {
+        console.error("❌ Error fetching news:", error.message);
+    }
+};
+
+// Fetch news every 1 hour
+setInterval(fetchUSNews, 3600000);
+fetchUSNews();
+
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "../public", "blogs.html"));
+});
+
+
+// News Route - Serve Cached News
+app.get('/us-news', (req, res) => { 
+    if (!cachedNews) {
+        return res.status(503).json({ error: 'News not available yet. Please try again later.' });
+    }
+    res.json({ lastFetched: lastFetchedTime, data: cachedNews });
+});
+
 
 
 // ✅ Start the Server
