@@ -3376,13 +3376,16 @@ ul.sitemap ul.sitemap {
   text-align: center;
   margin: 2rem 0 1rem;
   padding: 0 1rem;
-  color: transparent;
-  background: linear-gradient(90deg, #ffffff, #cccccc, #ffffff);
+  /* color: transparent; */
+  color: #ffffff;
+  /* background: linear-gradient(90deg, #ffffff, #cccccc, #ffffff); */
+
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   animation: gradient 3s linear infinite;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  /* text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); */
+  
 }
 
 /* Container for all cards */
