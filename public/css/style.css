@@ -6089,19 +6089,23 @@ section.top-gainer-section {
 
 .HE_hero-container {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
   width: 100%;
-  gap: 2rem;
+  gap: 3rem;
 }
 
 .HE_hero-content {
-  flex: 1;
+  width: 100%;
   animation: HE_fadeInUp 0.8s ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .HE_hero-title {
-  font-size: 2.2rem; /* Reduced from 2.8rem */
+  font-size: 2.2rem;
   font-weight: 800;
   margin-bottom: 1.5rem;
   line-height: 1.2;
@@ -6112,7 +6116,7 @@ section.top-gainer-section {
 }
 
 .HE_hero-subtitle {
-  font-size: 0.95rem; /* Reduced from 1.1rem */
+  font-size: 0.95rem;
   color: #adb5bd;
   margin-bottom: 2rem;
   line-height: 1.6;
@@ -6122,13 +6126,15 @@ section.top-gainer-section {
 .HE_features-list {
   list-style: none;
   margin-bottom: 2rem;
+  width: 100%;
+  max-width: 600px;
 }
 
 .HE_feature-item {
   display: flex;
   align-items: center;
   margin-bottom: 1rem;
-  font-size: 0.9rem; /* Reduced from 1rem */
+  font-size: 0.9rem;
   opacity: 0;
   transform: translateX(-20px);
   animation: HE_fadeInRight 0.5s ease-out forwards;
@@ -6136,6 +6142,7 @@ section.top-gainer-section {
   transition: all 0.3s ease;
   padding: 0.5rem;
   border-radius: 8px;
+  justify-content: center;
 }
 
 .HE_feature-item:hover {
@@ -6149,8 +6156,8 @@ section.top-gainer-section {
 .HE_feature-item:nth-child(4) { animation-delay: 0.9s; }
 
 .HE_feature-icon {
-  width: 32px; /* Reduced from 36px */
-  height: 32px; /* Reduced from 36px */
+  width: 32px;
+  height: 32px;
   background: linear-gradient(135deg, #4169E1 0%, #6495ED 100%);
   border-radius: 50%;
   display: flex;
@@ -6174,18 +6181,22 @@ section.top-gainer-section {
   display: flex;
   gap: 1rem;
   margin-top: 1.5rem;
+  width: 100%;
+  max-width: 400px;
 }
 
 .HE_btn {
-  padding: 0.7rem 1.3rem; /* Slightly reduced */
+  padding: 0.7rem 1.3rem;
   border-radius: 8px;
   font-weight: 600;
-  font-size: 0.9rem; /* Added to reduce button text size */
+  font-size: 0.9rem;
   text-decoration: none;
   transition: all 0.3s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: 1; /* Added to make buttons flexible */
+  min-width: 120px; /* Minimum width for buttons */
 }
 
 .HE_btn-primary {
@@ -6210,16 +6221,17 @@ section.top-gainer-section {
 }
 
 .HE_hero-image {
-  flex: 0 0 500px;
+  width: 100%;
+  max-width: 500px;
   position: relative;
   animation: HE_float 8s ease-in-out infinite, HE_pulse 4s ease-in-out infinite alternate;
   transform-origin: center;
+  order: -1;
 }
 
 .HE_hero-image img {
   width: 100%;
   height: auto;
-  max-width: 500px;
   border-radius: 16px;
   transition: transform 0.5s ease, box-shadow 0.5s ease;
 }
@@ -6304,17 +6316,7 @@ section.top-gainer-section {
 }
 
 /* Responsive Design */
-@media (max-width: 1200px) {
-  .HE_hero-image {
-      flex: 0 0 450px;
-  }
-  
-  .HE_hero-image img {
-      max-width: 450px;
-  }
-}
-
-@media (max-width: 992px) {
+@media (min-width: 768px) {
   .HE_hero-container {
       flex-direction: row;
       text-align: left;
@@ -6322,70 +6324,52 @@ section.top-gainer-section {
   }
   
   .HE_hero-content {
-      order: 1;
+      align-items: flex-start;
+      text-align: left;
+      order: 2;
   }
   
   .HE_hero-image {
-      order: 2;
+      order: 1;
       flex: 0 0 400px;
       width: auto;
       max-width: 400px;
   }
   
+  .HE_feature-item {
+      justify-content: flex-start;
+  }
+  
+  .HE_cta-buttons {
+      justify-content: flex-start;
+      max-width: 100%;
+  }
+  
+  .HE_btn {
+      flex: 0 1 auto; /* Reset flex for desktop */
+      min-width: auto; /* Reset min-width for desktop */
+  }
+}
+
+@media (min-width: 992px) {
   .HE_hero-title {
-      font-size: 1.8rem; /* Adjusted from 2.2rem */
+      font-size: 2.2rem;
   }
   
   .HE_hero-subtitle {
-      max-width: 100%;
-      font-size: 0.9rem; /* Adjusted from 1rem */
-  }
-  
-  .HE_feature-item {
-      justify-content: flex-start;
-  }
-  
-  .HE_cta-buttons {
-      justify-content: flex-start;
-  }
-}
-
-@media (max-width: 850px) {
-  .HE_hero-image {
-      flex: 0 0 350px;
-  }
-  
-  .HE_hero-image img {
-      max-width: 350px;
-  }
-  
-  .HE_hero-title {
-      font-size: 1.6rem; /* Adjusted from 2rem */
-  }
-}
-
-@media (max-width: 768px) {
-  .HE_hero-container {
-      flex-direction: column;
-      text-align: center;
-  }
-  
-  .HE_feature-item {
-      justify-content: center;
-  }
-  
-  .HE_cta-buttons {
-      justify-content: center;
+      max-width: 90%;
   }
   
   .HE_hero-image {
-      flex: 0 0 auto;
-      width: 80%;
-      max-width: 400px;
+      flex: 0 0 450px;
+      max-width: 450px;
   }
-  
-  .HE_hero-title {
-      font-size: 1.5rem; /* Adjusted from 1.8rem */
+}
+
+@media (min-width: 1200px) {
+  .HE_hero-image {
+      flex: 0 0 500px;
+      max-width: 500px;
   }
 }
 
@@ -6397,7 +6381,7 @@ section.top-gainer-section {
   }
   
   .HE_hero-title {
-      font-size: 1.4rem; /* Adjusted from 1.6rem */
+      font-size: 1.4rem;
   }
   
   .HE_hero-image {
@@ -6408,15 +6392,22 @@ section.top-gainer-section {
   .HE_cta-buttons {
       flex-direction: column;
       gap: 0.8rem;
+      max-width: 100%;
   }
   
   .HE_btn {
       width: 100%;
+      padding: 0.9rem 1.5rem; /* Increased padding for mobile */
+      font-size: 1rem; /* Slightly larger font for mobile */
   }
 }
 
 @media (max-width: 400px) {
   .HE_hero-title {
-      font-size: 1.3rem; /* Adjusted from 1.4rem */
+      font-size: 1.3rem;
+  }
+  
+  .HE_btn {
+      padding: 1rem 1.5rem; /* Even larger padding for very small screens */
   }
 }
