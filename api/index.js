@@ -445,7 +445,7 @@ app.get("/blog/:id", async (req, res) => {
         margin: auto;
         padding: 20px;
         position: relative;
-        top: 104px;
+        top: 90px;
     }
 
     .title_blog {
@@ -755,7 +755,7 @@ app.get("/blog/:id", async (req, res) => {
             <p class="disclaimer">Disclaimer: Trading involves risk. Only trade with money you can afford to lose.</p>
         </div>
     </footer>
-    
+
     <script type='text/javascript' src='//popslowergrocer.com/a1/2f/60/a12f6084ee59feb9243d01582ac0215a.js'></script>
     <script src="https://cdn.botpress.cloud/webchat/v2.2/inject.js"></script>
     <script src="https://files.bpcontent.cloud/2024/12/08/15/20241208151658-4G2WXZ9N.js"></script>
