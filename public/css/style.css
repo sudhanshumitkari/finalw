@@ -6411,3 +6411,95 @@ section.top-gainer-section {
       padding: 1rem 1.5rem; /* Even larger padding for very small screens */
   }
 }
+
+
+/* General Styles */
+.wrapper_refund {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  position: relative;
+  top: 35px;
+}
+
+.main-content_refund {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.TAC-wrapper_refund {
+  padding: 20px;
+  line-height: 1.6;
+}
+
+/* Heading Styles */
+.heading_refund {
+  color: #4169E1; /* Royal Blue */
+  margin-top: 25px;
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+.main-heading_refund {
+  color: #4169E1; /* Royal Blue */
+  margin-top: 30px;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+/* List Styles */
+.list_refund {
+  margin-bottom: 20px;
+  padding-left: 20px;
+}
+
+.list-item_refund {
+  margin-bottom: 10px;
+}
+
+/* Paragraph Styles */
+.paragraph_refund {
+  margin-bottom: 15px;
+}
+
+/* Contact Section */
+.TAC-contact_refund {
+  background-color: #1a1a1a;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.link_refund {
+  color: #4d8eff;
+  text-decoration: none;
+}
+
+.link_refund:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+.TAC-footer_refund {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+  color: #999;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .wrapper_refund {
+      padding: 10px;
+  }
+  
+  .heading_refund {
+      font-size: 20px;
+  }
+  
+  .main-heading_refund {
+      font-size: 24px;
+  }
+}
