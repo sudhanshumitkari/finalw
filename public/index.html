@@ -628,53 +628,7 @@
         </div>
     </div>
 
-    <div id="adsterra-responsive" style="max-width: 100%; text-align: center; overflow: hidden;">
-        <script type="text/javascript">
-            atOptions = {
-                'key': '5a83a5f10102b54f9ffc99a55247c8a6',
-                'format': 'iframe',
-                'height': 60,
-                'width': 468,
-                'params': {}
-            };
 
-            function loadAd() {
-                let screenWidth = window.innerWidth;
-                let adContainer = document.getElementById("adsterra-responsive");
-
-                if (screenWidth < 768) {
-                    // Mobile View
-                    atOptions.width = Math.min(320, screenWidth - 20); // Keep ad inside screen
-                    atOptions.height = 50;
-                } else {
-                    // Desktop View
-                    atOptions.width = 468;
-                    atOptions.height = 60;
-                }
-
-                // Clear previous ad script before appending a new one
-                adContainer.innerHTML = "";
-
-                let script = document.createElement("script");
-                script.type = "text/javascript";
-                script.src = "//www.highperformanceformat.com/5a83a5f10102b54f9ffc99a55247c8a6/invoke.js";
-                adContainer.appendChild(script);
-            }
-
-            window.onload = loadAd;
-            window.onresize = loadAd; // Reload ad when window resizes
-        </script>
-
-        <!-- Extra CSS for responsive max-width -->
-        <style>
-            #adsterra-responsive iframe {
-                max-width: 100% !important;
-                height: auto !important;
-                display: block;
-                margin: auto;
-            }
-        </style>
-    </div>
 
 
     <!-- <section id="secure-payment-section">

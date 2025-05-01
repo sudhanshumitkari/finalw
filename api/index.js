@@ -418,7 +418,6 @@ app.get("/blog/:id", async (req, res) => {
       <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-  <script type='text/javascript' src='//popslowergrocer.com/d7/a5/37/d7a537c36191a8e6e2e1c15c1c65383e.js'></script>
 
     <title>${blog.title}</title>
  <style>
@@ -756,7 +755,6 @@ app.get("/blog/:id", async (req, res) => {
         </div>
     </footer>
 
-    <script type='text/javascript' src='//popslowergrocer.com/a1/2f/60/a12f6084ee59feb9243d01582ac0215a.js'></script>
     <script src="https://cdn.botpress.cloud/webchat/v2.2/inject.js"></script>
     <script src="https://files.bpcontent.cloud/2024/12/08/15/20241208151658-4G2WXZ9N.js"></script>
     <!-- Firebase SDK as modules -->
