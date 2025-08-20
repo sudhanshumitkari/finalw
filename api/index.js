@@ -173,9 +173,7 @@ const blogSchema = new mongoose.Schema(
 );
 const Blog = mongoose.model("Blog", blogSchema);
 
-// ✅ Upload Blog API
-// ✅ Upload Blog API
-// ✅ Upload Blog API (Fixed Carryover Issue)
+
 // ✅ Upload Blog API (Added Author Placeholder)
 app.post("/api/blogs", upload.fields([{ name: "image" }, { name: "additionalImages" }]), async (req, res) => {
   try {
