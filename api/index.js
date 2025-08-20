@@ -741,7 +741,7 @@ app.get("/blog/:id", async (req, res) => {
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-phone-alt"></i>
-                        <a href="tel:+919022052814">+91 9022052814</a>
+                        <a href="tel:+917020343001">+91 7020343001</a>
                     </div>
                 </div>
             </div>

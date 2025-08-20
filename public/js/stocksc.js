@@ -1,7 +1,18 @@
-// Firebase configuration
-import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore.js";
+// Import Firebase modules
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+import { 
+  getFirestore, 
+  doc, setDoc, deleteDoc, updateDoc, 
+  addDoc, collection, getDoc 
+} from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+import { 
+  getAuth, 
+  signInWithEmailAndPassword,
+  setPersistence,
+  browserSessionPersistence
+} from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
 
+// Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyAj7KsQSJ5lETAEw5ztBFq4ZlxhUJUSbVg",
   authDomain: "profit11-app.firebaseapp.com",
@@ -13,9 +24,29 @@ const firebaseConfig = {
   measurementId: "G-Z5T40Q7PV8"
 };
 
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const stockDocRef = doc(db, "stocks", "stocksdoc");
+const auth = getAuth(app);
+const firestore = getFirestore(app);
+
+// Admin credentials (replace with your actual admin credentials)
+const ADMIN_EMAIL = "profit11.in@gmail.com";
+const ADMIN_PASSWORD = "proFit11@2024";
+
+// Set authentication persistence
+setPersistence(auth, browserSessionPersistence)
+  .then(() => {
+    // Sign in with admin credentials
+    return signInWithEmailAndPassword(auth, ADMIN_EMAIL, ADMIN_PASSWORD);
+  })
+  .then((userCredential) => {
+    console.log("Admin authentication successful");
+    // Initialize your app after successful authentication
+    initApp();
+  })
+  .catch((error) => {
+    console.error("Authentication error:", error);
+  });
 
 // DOM Elements
 const indianStocksGrid = document.getElementById("Indian_stocks-grid");
@@ -41,7 +72,16 @@ let filteredTopGainers = [];
 let topLosers = [];
 let filteredTopLosers = [];
 
-async function fetchStocksFromFirebase() {
+// Initialize the app after authentication
+function initApp() {
+  const stockDocRef = doc(firestore, "stocks", "stocksdoc");
+  fetchStocksFromFirebase(stockDocRef);
+  
+  // Set up event listeners
+  setupEventListeners();
+}
+
+async function fetchStocksFromFirebase(stockDocRef) {
   try {
     const docSnap = await getDoc(stockDocRef);
     if (docSnap.exists()) {
@@ -144,66 +184,64 @@ function renderStocks(grid, stockList, limit, type) {
   }
 }
 
-// Initialize
-fetchStocksFromFirebase();
+function setupEventListeners() {
+  indianStocksShowMore.addEventListener("click", () => {
+    indianStocksDisplayed += 8;
+    renderStocks(indianStocksGrid, filteredIndianStocks, indianStocksDisplayed, "indian");
+  });
 
-// Event Listeners
-indianStocksShowMore.addEventListener("click", () => {
-  indianStocksDisplayed += 8;
-  renderStocks(indianStocksGrid, filteredIndianStocks, indianStocksDisplayed, "indian");
-});
+  indianStocksShowLess.addEventListener("click", () => {
+    indianStocksDisplayed = 8;
+    renderStocks(indianStocksGrid, filteredIndianStocks, indianStocksDisplayed, "indian");
+  });
 
-indianStocksShowLess.addEventListener("click", () => {
-  indianStocksDisplayed = 8;
-  renderStocks(indianStocksGrid, filteredIndianStocks, indianStocksDisplayed, "indian");
-});
+  indianStocksSearch.addEventListener("input", (event) => {
+    const query = event.target.value.toLowerCase();
+    filteredIndianStocks = allStocks.filter(stock => 
+      stock.name.toLowerCase().includes(query) || 
+      stock.symbol.toLowerCase().includes(query)
+    );
+    indianStocksDisplayed = 8;
+    renderStocks(indianStocksGrid, filteredIndianStocks, indianStocksDisplayed, "indian");
+  });
 
-indianStocksSearch.addEventListener("input", (event) => {
-  const query = event.target.value.toLowerCase();
-  filteredIndianStocks = allStocks.filter(stock => 
-    stock.name.toLowerCase().includes(query) || 
-    stock.symbol.toLowerCase().includes(query)
-  );
-  indianStocksDisplayed = 8;
-  renderStocks(indianStocksGrid, filteredIndianStocks, indianStocksDisplayed, "indian");
-});
+  topGainerSearch.addEventListener("input", (event) => {
+    const query = event.target.value.toLowerCase();
+    filteredTopGainers = topGainers.filter(stock => 
+      stock.name.toLowerCase().includes(query) || 
+      stock.symbol.toLowerCase().includes(query)
+    );
+    topGainersDisplayed = 8;
+    renderStocks(topGainerGrid, filteredTopGainers, topGainersDisplayed, "gainer");
+  });
 
-topGainerSearch.addEventListener("input", (event) => {
-  const query = event.target.value.toLowerCase();
-  filteredTopGainers = topGainers.filter(stock => 
-    stock.name.toLowerCase().includes(query) || 
-    stock.symbol.toLowerCase().includes(query)
-  );
-  topGainersDisplayed = 8;
-  renderStocks(topGainerGrid, filteredTopGainers, topGainersDisplayed, "gainer");
-});
+  topGainerShowMore.addEventListener("click", () => {
+    topGainersDisplayed += 8;
+    renderStocks(topGainerGrid, filteredTopGainers, topGainersDisplayed, "gainer");
+  });
 
-topGainerShowMore.addEventListener("click", () => {
-  topGainersDisplayed += 8;
-  renderStocks(topGainerGrid, filteredTopGainers, topGainersDisplayed, "gainer");
-});
+  topGainerShowLess.addEventListener("click", () => {
+    topGainersDisplayed = 8;
+    renderStocks(topGainerGrid, filteredTopGainers, topGainersDisplayed, "gainer");
+  });
 
-topGainerShowLess.addEventListener("click", () => {
-  topGainersDisplayed = 8;
-  renderStocks(topGainerGrid, filteredTopGainers, topGainersDisplayed, "gainer");
-});
+  topLoserSearch.addEventListener("input", (event) => {
+    const query = event.target.value.toLowerCase();
+    filteredTopLosers = topLosers.filter(stock => 
+      stock.name.toLowerCase().includes(query) || 
+      stock.symbol.toLowerCase().includes(query)
+    );
+    topLosersDisplayed = 8;
+    renderStocks(topLoserGrid, filteredTopLosers, topLosersDisplayed, "loser");
+  });
 
-topLoserSearch.addEventListener("input", (event) => {
-  const query = event.target.value.toLowerCase();
-  filteredTopLosers = topLosers.filter(stock => 
-    stock.name.toLowerCase().includes(query) || 
-    stock.symbol.toLowerCase().includes(query)
-  );
-  topLosersDisplayed = 8;
-  renderStocks(topLoserGrid, filteredTopLosers, topLosersDisplayed, "loser");
-});
+  topLoserShowMore.addEventListener("click", () => {
+    topLosersDisplayed += 8;
+    renderStocks(topLoserGrid, filteredTopLosers, topLosersDisplayed, "loser");
+  });
 
-topLoserShowMore.addEventListener("click", () => {
-  topLosersDisplayed += 8;
-  renderStocks(topLoserGrid, filteredTopLosers, topLosersDisplayed, "loser");
-});
-
-topLoserShowLess.addEventListener("click", () => {
-  topLosersDisplayed = 8;
-  renderStocks(topLoserGrid, filteredTopLosers, topLosersDisplayed, "loser");
-});
+  topLoserShowLess.addEventListener("click", () => {
+    topLosersDisplayed = 8;
+    renderStocks(topLoserGrid, filteredTopLosers, topLosersDisplayed, "loser");
+  });
+}
