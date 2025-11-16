@@ -270,7 +270,7 @@ header.scrolled {
 /* Marquee Content */
 .marquee-content {
   display: inline-flex;
-  animation: scroll 100s linear infinite;
+  animation: scroll 150s linear infinite;
   /* Continuous scrolling */
   gap: 50px;
   /* Add spacing between items */
