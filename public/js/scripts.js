@@ -59,98 +59,93 @@ function fetchStockData() {
   getDoc(stockDocRef).then((docSnap) => {
     if (docSnap.exists()) {
       const stocksList = docSnap.data().stocksList;
+
       marqueeContent.innerHTML = ""; // Clear previous content
 
       stocksList.forEach((stock) => {
-        // CLEAN NAME FOR FRONTEND (remove NSE_EQ:)
-        const stockSymbolClean = stock.stockSymbol.replace("NSE_EQ:", "");
-
-        // ORIGINAL SYMBOL FOR IMAGE LOOKUP
-        const stockSymbol = stock.stockSymbol;
-
+        const stockSymbol = stock.stockSymbol;  // Already clean name
         const ltp = stock.ltp;
         const changePercent = parseFloat(stock.changePercent).toFixed(2);
 
-        // IMAGE MAP
+        // IMAGE MAP — CLEAN NAMES ONLY
         const stockImages = {
-          "NSE_EQ:ADANIENT": "/images/companylogo/ADANIENT.png",
-          "NSE_EQ:ADANIPORTS": "/images/companylogo/ADANIPORTS.png",
-          "NSE_EQ:APOLLOHOSP": "/images/companylogo/APOLLOHOSP.png",
-          "NSE_EQ:ASIANPAINT": "/images/companylogo/ASIANPAINT.png",
-          "NSE_EQ:AXISBANK": "/images/companylogo/AXISBANK.png",
-          "NSE_EQ:BAJAJ-AUTO": "/images/companylogo/BAJAJ-AUTO.png",
-          "NSE_EQ:BAJAJFINSV": "/images/companylogo/BAJAJFINSV.png",
-          "NSE_EQ:BAJFINANCE": "/images/companylogo/BAJFINANCE.png",
-          "NSE_EQ:BEL": "/images/companylogo/BEL.png",
-          "NSE_EQ:BHARTIARTL": "/images/companylogo/BHARTIARTL.png",
-          "NSE_EQ:BPCL": "/images/companylogo/BPCL.png",
-          "NSE_EQ:BRITANNIA": "/images/companylogo/BRITANNIA.png",
-          "NSE_EQ:CIPLA": "/images/companylogo/CIPLA.png",
-          "NSE_EQ:COALINDIA": "/images/companylogo/COALINDIA.png",
-          "NSE_EQ:DRREDDY": "/images/companylogo/DRREDDY.png",
-          "NSE_EQ:EICHERMOT": "/images/companylogo/EICHERMOT.png",
-          "NSE_EQ:GRASIM": "/images/companylogo/GRASIM.jpeg",
-          "NSE_EQ:HCLTECH": "/images/companylogo/HCLTECH.png",
-          "NSE_EQ:HDFCBANK": "/images/companylogo/HDFCBANK.png",
-          "NSE_EQ:HDFCLIFE": "/images/companylogo/HDFCLIFE.png",
-          "NSE_EQ:HEROMOTOCO": "/images/companylogo/HEROMOTOCO.png",
-          "NSE_EQ:HINDUNILVR": "/images/companylogo/HINDUNILVR.png",
-          "NSE_EQ:HINDALCO": "/images/companylogo/HINDALCO.jpeg",
-          "NSE_EQ:ICICIBANK": "/images/companylogo/ICICIBANK.png",
-          "NSE_EQ:INDUSINDBK": "/images/companylogo/INDUSINDBK.png",
-          "NSE_EQ:INFY": "/images/companylogo/INFY.png",
-          "NSE_EQ:ITC": "/images/companylogo/ITC.png",
-          "NSE_EQ:JSWSTEEL": "/images/companylogo/JSWSTEEL.png",
-          "NSE_EQ:KOTAKBANK": "/images/companylogo/KOTAKBANK.png",
-          "NSE_EQ:LT": "/images/companylogo/LT.png",
-          "NSE_EQ:M&M": "/images/companylogo/M&M.png",
-          "NSE_EQ:MARUTI": "/images/companylogo/MARUTI.png",
-          "NSE_EQ:NESTLEIND": "/images/companylogo/NESTLEIND.png",
-          "NSE_EQ:NTPC": "/images/companylogo/NTPC.png",
-          "NSE_EQ:ONGC": "/images/companylogo/ONGC.jpg",
-          "NSE_EQ:POWERGRID": "/images/companylogo/POWERGRID.png",
-          "NSE_EQ:RELIANCE": "/images/companylogo/RELIANCE.png",
-          "NSE_EQ:SBILIFE": "/images/companylogo/SBILIFE.jpg",
-          "NSE_EQ:SBIN": "/images/companylogo/SBIN.png",
-          "NSE_EQ:SHRIRAMFIN": "/images/companylogo/SHRIRAMFIN.png",
-          "NSE_EQ:SUNPHARMA": "/images/companylogo/SUNPHARMA.png",
-          "NSE_EQ:TATACONSUM": "/images/companylogo/TATACONSUM.jpg",
-          "NSE_EQ:TATAMOTORS": "/images/companylogo/TATAMOTORS.jpg",
-          "NSE_EQ:TATASTEEL": "/images/companylogo/TATASTEEL.png",
-          "NSE_EQ:TCS": "/images/companylogo/TCS.png",
-          "NSE_EQ:TECHM": "/images/companylogo/TECHM.jpg",
-          "NSE_EQ:TITAN": "/images/companylogo/TITAN.png",
-          "NSE_EQ:TRENT": "/images/companylogo/TRENT.png",
-          "NSE_EQ:ULTRACEMCO": "/images/companylogo/ULTRACEMCO.png",
-          "NSE_EQ:WIPRO": "/images/companylogo/WIPRO.png",
-          "NSE_EQ:IOC": "/images/companylogo/IOC.png",
-          "NSE_EQ:ADANIENSOL": "/images/companylogo/adanieng.jpg",
-          "NSE_EQ:ADANIGREEN": "/images/companylogo/adaniGREEN.png",
-          "NSE_EQ:DABUR": "/images/companylogo/DABUR.png",
-          "NSE_EQ:INDUSTOWER": "/images/companylogo/INDUSTOWER.webp",
-          "NSE_EQ:SHREECEM": "/images/companylogo/SHREECEM.jpg",
-          "NSE_EQ:HINDZINC": "/images/companylogo/HINDZINC.png",
-          "NSE_EQ:LUPIN": "/images/companylogo/LUPIN.png",
-          "NSE_EQ:JUBLFOOD": "/images/companylogo/JUBLFOOD.jpg",
-          "NSE_EQ:ASHOKLEY": "/images/companylogo/ASHOKLEY.jpg",
-          "NSE_EQ:GAIL": "/images/companylogo/GAIL.png",
-          "NSE_EQ:AUROPHARMA": "/images/companylogo/AUROPHARMA.png"
+          "ADANIENT": "/images/companylogo/ADANIENT.png",
+          "ADANIPORTS": "/images/companylogo/ADANIPORTS.png",
+          "APOLLOHOSP": "/images/companylogo/APOLLOHOSP.png",
+          "ASIANPAINT": "/images/companylogo/ASIANPAINT.png",
+          "AXISBANK": "/images/companylogo/AXISBANK.png",
+          "BAJAJ-AUTO": "/images/companylogo/BAJAJ-AUTO.png",
+          "BAJAJFINSV": "/images/companylogo/BAJAJFINSV.png",
+          "BAJFINANCE": "/images/companylogo/BAJFINANCE.png",
+          "BEL": "/images/companylogo/BEL.png",
+          "BHARTIARTL": "/images/companylogo/BHARTIARTL.png",
+          "BPCL": "/images/companylogo/BPCL.png",
+          "BRITANNIA": "/images/companylogo/BRITANNIA.png",
+          "CIPLA": "/images/companylogo/CIPLA.png",
+          "COALINDIA": "/images/companylogo/COALINDIA.png",
+          "DRREDDY": "/images/companylogo/DRREDDY.png",
+          "EICHERMOT": "/images/companylogo/EICHERMOT.png",
+          "GRASIM": "/images/companylogo/GRASIM.jpeg",
+          "HCLTECH": "/images/companylogo/HCLTECH.png",
+          "HDFCBANK": "/images/companylogo/HDFCBANK.png",
+          "HDFCLIFE": "/images/companylogo/HDFCLIFE.png",
+          "HEROMOTOCO": "/images/companylogo/HEROMOTOCO.png",
+          "HINDUNILVR": "/images/companylogo/HINDUNILVR.png",
+          "HINDALCO": "/images/companylogo/HINDALCO.jpeg",
+          "ICICIBANK": "/images/companylogo/ICICIBANK.png",
+          "INDUSINDBK": "/images/companylogo/INDUSINDBK.png",
+          "INFY": "/images/companylogo/INFY.png",
+          "ITC": "/images/companylogo/ITC.png",
+          "JSWSTEEL": "/images/companylogo/JSWSTEEL.png",
+          "KOTAKBANK": "/images/companylogo/KOTAKBANK.png",
+          "LT": "/images/companylogo/LT.png",
+          "M&M": "/images/companylogo/M&M.png",
+          "MARUTI": "/images/companylogo/MARUTI.png",
+          "NESTLEIND": "/images/companylogo/NESTLEIND.png",
+          "NTPC": "/images/companylogo/NTPC.png",
+          "ONGC": "/images/companylogo/ONGC.jpg",
+          "POWERGRID": "/images/companylogo/POWERGRID.png",
+          "RELIANCE": "/images/companylogo/RELIANCE.png",
+          "SBILIFE": "/images/companylogo/SBILIFE.jpg",
+          "SBIN": "/images/companylogo/SBIN.png",
+          "SHRIRAMFIN": "/images/companylogo/SHRIRAMFIN.png",
+          "SUNPHARMA": "/images/companylogo/SUNPHARMA.png",
+          "TATACONSUM": "/images/companylogo/TATACONSUM.jpg",
+          "TATAMOTORS": "/images/companylogo/TATAMOTORS.jpg",
+          "TATASTEEL": "/images/companylogo/TATASTEEL.png",
+          "TCS": "/images/companylogo/TCS.png",
+          "TECHM": "/images/companylogo/TECHM.jpg",
+          "TITAN": "/images/companylogo/TITAN.png",
+          "TRENT": "/images/companylogo/TRENT.png",
+          "ULTRACEMCO": "/images/companylogo/ULTRACEMCO.png",
+          "WIPRO": "/images/companylogo/WIPRO.png",
+          "IOC": "/images/companylogo/IOC.png",
+          "ADANIENSOL": "/images/companylogo/adanieng.jpg",
+          "ADANIGREEN": "/images/companylogo/adaniGREEN.png",
+          "DABUR": "/images/companylogo/DABUR.png",
+          "INDUSTOWER": "/images/companylogo/INDUSTOWER.webp",
+          "SHREECEM": "/images/companylogo/SHREECEM.jpg",
+          "HINDZINC": "/images/companylogo/HINDZINC.png",
+          "LUPIN": "/images/companylogo/LUPIN.png",
+          "JUBLFOOD": "/images/companylogo/JUBLFOOD.jpg",
+          "ASHOKLEY": "/images/companylogo/ASHOKLEY.jpg",
+          "GAIL": "/images/companylogo/GAIL.png",
+          "AUROPHARMA": "/images/companylogo/AUROPHARMA.png"
         };
 
-        // DEFAULT IMAGE FIXED HERE
         const stockImage = stockImages[stockSymbol] || "/images/default.png";
 
-        // Change color logic
+        // Price color logic
         const changeClass =
           changePercent > 0 ? "positive" : changePercent < 0 ? "negative" : "";
         const arrow =
           changePercent > 0 ? "▲" : changePercent < 0 ? "▼" : "";
 
-        // Final HTML
         const stockItem = `
           <span>
-            <img src="${stockImage}" class="stock-image" onerror="this.src='/images/default.png'">
-            ${stockSymbolClean}
+            <img src="${stockImage}" class="stock-image" 
+                 onerror="this.src='/images/default.png'">
+            ${stockSymbol}
             <span class="price ${changeClass}">${ltp}</span>
             ${arrow} <span class="change ${changeClass}">${changePercent}%</span>
           </span>
@@ -158,15 +153,16 @@ function fetchStockData() {
 
         marqueeContent.innerHTML += stockItem;
       });
+
     } else {
-      console.error("No such document!");
       marqueeContent.innerHTML = "<span>No stock data available</span>";
     }
   }).catch((error) => {
-    console.error("Error fetching stock data: ", error);
-    marqueeContent.innerHTML = `<span style="color: red;">Error loading stock data: ${error.message}</span>`;
+    marqueeContent.innerHTML =
+      `<span style="color: red;">Error loading stock data: ${error.message}</span>`;
   });
 }
+
 
 
 
